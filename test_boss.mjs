@@ -1,0 +1,4 @@
+// node test_boss.mjs : how a sharp player does on each boss with the cards a player would have when arriving
+import {fresh,step,K} from './sim.js';import * as M from './meta.js';
+const N=+process.argv[2]||60,lvs=n=>Object.fromEntries(Object.keys(K).map(k=>[k,n]));
+for(const[L,lv]of[[10,5],[15,6],[20,7],[25,8],[30,8.5],[40,9.5]]){const D=M.levelDef(L),o=[];for(const A0 of[.5,1]){let w=0,c=0;for(let i=0;i<N;i++){const l=Math.floor(lv)+(Math.random()<lv%1?1:0),G=fresh({auto:1,q:D.q,boss:1,A1:D.A,lv:lvs(l),elv:lvs(D.e),tl:l,etl:D.e,deck:['grimm','bone','kage','havoc','brunt','shade','meteor','frost'],edeck:D.deck});Object.assign(G,{A0,q0:1.1,fast:3});while(!G.over){G.think[0]=Math.min(G.think[0],.9);step(G,.05);G.ev.length=0}w+=G.over==='win';c+=G.over!=='win'&&G.w[5].hp<G.w[5].mx*.5}o.push((A0<1?'decent ':'sharp ')+Math.round(w/N*100)+'% (close losses '+Math.round(c/N*100)+'%)')}console.log('boss',L,'them',D.e,'you',lv,'|',o.join(' | '))}

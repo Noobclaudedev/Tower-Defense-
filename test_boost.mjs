@@ -1,0 +1,4 @@
+// node test_boost.mjs [matches] : win rate on a level with no booster, each booster, and Fast energy at other strengths
+import {fresh,step,K} from './sim.js';import * as M from './meta.js';
+const N=+process.argv[2]||120,lvs=n=>Object.fromEntries(Object.keys(K).map(k=>[k,n]));
+for(const[L,lv]of[[13,5],[15,6]]){const D=M.levelDef(L),o=[];for(const[n,b]of[['none',{}],['full',{full:1}],['fast 45s',{hot:45}],['fast 30s',{hot:30}],['shield',{ward:1}],['full+fast',{full:1,hot:45}]]){let w=0;for(let i=0;i<N;i++){const G=fresh({auto:1,q:D.q,boss:D.boss,lv:lvs(lv),elv:lvs(D.e),tl:lv,etl:D.e,deck:['grimm','havoc','bone','kage','brunt','shade','meteor','frost'],edeck:D.deck,...b});Object.assign(G,{A0:0,q0:1.1,fast:3});while(!G.over){G.think[0]=Math.min(G.think[0],.9);step(G,.05);G.ev.length=0}w+=G.over==='win'}o.push(n+' '+Math.round(w/N*100)+'%')}console.log('level',L,'their cards',D.e,'yours',lv,':',o.join(' | '))}
