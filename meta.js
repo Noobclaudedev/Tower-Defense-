@@ -11,8 +11,11 @@ export const levelOf=xp=>{let l=1;while(l<PMAX&&xp>=xpNeed(l)){xp-=xpNeed(l);l++
 export const capOf=pl=>Math.min(TOP,3+Math.floor(pl/2));   // highest card level this player level allows
 export const capAt=c=>Math.max(1,(c-3)*2);                   // player level needed for card level c
 export const coinMul=pl=>1+.02*(pl-1);
-// losing still pays: up to half the level's coins, by how much damage you did to their towers (0 to 1)
-export const lossCoins=(V,dmg)=>Math.round(Math.max(40,(100+25*V.i)*(.2+.5*Math.min(1,dmg))*(V.boss?1.25:1)));
+// Frontier defeats still provide comeback income; on a beaten level a loss must not outpay a win.
+export const lossCoins=(V,dmg,replay=false)=>{
+ const relief=Math.round(Math.max(40,(100+25*V.i)*(.2+.5*Math.max(0,Math.min(1,dmg)))*(V.boss?1.25:1)));
+ return replay?Math.min(relief,Math.floor(V.re*.75)):relief;
+};
 export const COMEBACK=3;                                      // every third loss in a row on a level gives a Silver chest
 export const winXp=(i,st,first)=>Math.round((40+4*i+15*st)*(first?1:.4));
 // card upgrades: coins and copies
@@ -30,7 +33,7 @@ export const RIVAL=[1,1,2,2,3, 4,4,5,5,6, 5,6,6,7,7, 7,7,8,7,8, 8,8,8,8,9, 8,9,9
 export const curve=i=>i<=20?RIVAL[i-1]:8+2.2*Math.log(i/20);
 export const GAP={n:1,h:1.5,b:2};
 // Levels 4-15 match your cards (+ a little); 16-20 blend into the fixed curve; 21+ follow the curve with the safety net.
-export const rivalLv=(V,a)=>{if(V.i<2)return V.e;if(V.i<4)return Math.round(easier(Math.max(V.e,a))*10)/10;const od=Math.max(V.e,a+(V.boss?.7:V.hard?.4:.1)),nw=Math.min(TOP,V.e,a+(V.boss?GAP.b:V.hard?GAP.h:GAP.n)),r=V.i<=15?od:V.i<=20?od+(nw-od)*(V.i-15)/5:nw;return Math.round(easier(Math.max(1,Math.min(TOP,r)-Math.min(2,.3*(V.f||0))))*10)/10};
+export const rivalLv=(V,a)=>{if(V.i<2)return V.e;if(V.i<4)return Math.round(easier(Math.max(V.e,a))*10)/10;const od=Math.max(V.e,a+(V.boss?.7:V.hard?.4:.1)),nw=Math.min(TOP,V.e,a+(V.boss?GAP.b:V.hard?GAP.h:GAP.n)),r=V.i<=15?od:V.i<=20?od+(nw-od)*(V.i-15)/5:nw;return Math.round(easier(Math.max(1,Math.min(TOP,r)-Math.min(2.8,.3*(V.f||0)+.25*Math.max(0,(V.f||0)-4))))*10)/10};
 // v31: rivals a little weaker (EASE x their stat multiplier), tuned so win rates rise about 10 points. 0.9 was far too much.
 export const EASE=.985;const easier=l=>Math.max(1,1+(EASE*(1+.08*(l-1))-1)/.08);
 // a fractional level becomes a mix of whole card levels, so 8.6 means some cards at 8 and most at 9
@@ -43,15 +46,32 @@ export const deckAt=(i,boss,hard,fail=0)=>{const n=RK.length,r=rng(i*104729+7);r
 // rival decks follow the same rule as the player's: one hero at most. Extra heroes are swapped for the next non-hero cards
 // from the ranked deck list, and evolutions only name cards that are still in the deck. (v34, RT-06)
 export const oneHero=d=>{let h=0;const o=[];for(const k of d){if(!K[k]||o.includes(k))continue;if(K[k].hero){if(h)continue;h=1}o.push(k)}for(const D of RK)for(const k of D)if(o.length<8&&!o.includes(k)&&!K[k].hero)o.push(k);return o.slice(0,8)};
-export const levelDef=(i,fail=0)=>{const D=levelDef0(i,tidyN(fail));D.deck=oneHero(D.deck);D.evo=(D.evo||[]).filter(k=>D.deck.includes(k));return D};
+export const levelDef=(i,fail=0)=>{const D=levelDef0(i,tidyN(fail));D.deck=oneHero(D.deck);if(i===50&&fail<3&&D.deck.includes('shade')&&!D.deck.includes('grimm'))D.deck=D.deck.map(k=>k==='shade'?'grimm':k);D.evo=(D.evo||[]).filter(k=>D.deck.includes(k));return D};
 const levelDef0=(i,fail=0)=>{const boss=i%5===0,hard=isHard(i),w=Math.ceil(i/5)-1;return{i,boss,hard,w,n:NAMES[i-1],q:Math.max(.05,(i<2?.1:i<=4?.18+.09*(i-2):i<=10?.42+.035*(i-5)+(boss?.07:hard?.04:0):i<=20?.62+.035*(i-11)+(boss?.09:hard?.04:0):Math.min(1.3,1+.006*(i-20)+(boss?.08:hard?.04:0)))-Math.min(.12,fail*.02)),e:Math.round((curve(i)+(i>20?(boss?.8:hard?.5:0):0))*10)/10,f:fail,coins:(100+25*i)*(boss?2:1),re:Math.round((100+25*i)*(boss?2:1)*.08)*5,skin:boss?w+1:0,unlock:UNLOCK[i]||'',deck:i>20?deckAt(i,boss,hard,fail):boss?BOSS[i]:deckFor(i),evo:i>30&&fail<3?(i>20?deckAt(i,boss,hard,fail):boss?BOSS[i]:deckFor(i)).slice(0,Math.min(3,Math.floor((i-21)/10))):[],A:i<2?undefined:1,tw:i>24?TWIST[i%5]:''}};
 // worlds 9 to 12 bend the rules on some levels
 export const TWIST={1:'',2:'rush',3:'',4:'heavy',0:''};export const TWISTS={rush:['Double energy','Energy fills twice as fast for both sides.'],heavy:['Thick walls','Every tower has 40% more health.']};
 // star drops: one box, 1 to 5 stars. Each tap before opening can add a star.
 export const DROP={1:{n:'1-star drop',coins:70,cards:5,xp:10,gems:0,wild:0,b:.08,c:['#b9783f','#7c4a22','#e8c48e']},2:{n:'2-star drop',coins:160,cards:11,xp:18,gems:0,wild:0,b:.25,c:['#a9b9cf','#66758d','#eef5ff']},3:{n:'3-star drop',coins:360,cards:24,xp:32,gems:0,wild:3,b:.55,shd:.5,c:['#ffcb3a','#b87a0a','#fff0b0']},4:{n:'4-star drop',coins:760,cards:48,xp:55,gems:1,wild:10,b:1,shd:2,c:['#b46bff','#5b2bb8','#ffd86a']},5:{n:'5-star drop',coins:1600,cards:95,xp:90,gems:4,wild:25,b:2,shd:5,c:['#46e8ff','#1762b8','#ffe26a']}},CHEST=DROP;
 export const TAPS=4,UPG=[0,.33,.27,.2,.15];                 // chance each tap moves 1->2, 2->3, 3->4, 4->5
-export const DAILY=5;                                      // drops from wins per day (first clears and bosses always give one)
+export const DAILY=5;                                      // replay win drops per day; first clears always earn one
 export const dropsToday=S=>S.dd?.d===day()?S.dd.n:0;
+// First wins, including first boss clears, remain guaranteed; all replays use one shared cap.
+export const winDropDue=(first,used)=>!!first||used<DAILY;
+export function takeWinDrop(S,V,first){
+ const used=dropsToday(S);if(!winDropDue(first,used))return 0;
+ if(!first)S.dd={d:day(),n:used+1};
+ return startStars(V,first);
+}
+// Events progress XP and quests without inflating campaign stars or granting uncapped large payouts.
+export const eventPay=(L,win)=>({coins:win?Math.min(220,80+Math.max(0,L-3)*3):Math.min(65,25+Math.max(0,L-3)),xp:win?Math.min(60,40+Math.floor(L/3)):15});
+export function matchQuestProgress(S,G,win,stars=0,event=false){
+ if(win)bump(S,'win');
+ const towers=G.w.filter(w=>w.s&&w.hp<=0).length;
+ bump(S,'tower',towers);bump(S,'play',G.pc||0);bump(S,'spell',G.ps||0);
+ if(!event)bump(S,'star',stars);
+ if(win&&G.w[5]?.hp<=0)bump(S,'castle');
+ if(event&&win)bump(S,'event');
+}
 export const startStars=(V,first)=>V.boss&&first?3:V.boss||V.hard&&first?2:1;
 export const tapUp=(s,r=Math.random)=>s<5&&r()<UPG[s]?s+1:s;
 // star gates: the first level of each world from 11 on needs this many stars
@@ -83,9 +103,9 @@ export const payCopies=(S,k,n)=>{const h=S.sh[k]||0,w=Math.max(0,n-h);S.sh[k]=Ma
 // add XP; returns the player levels reached
 export function addXp(S,n){const a=levelOf(S.xp).l;S.xp+=n;const b=levelOf(S.xp).l,up=[];for(let l=a+1;l<=b;l++){S.gems+=LGEM;up.push(l)}return up}
 // quests
-export const QUEST={win:['Win 2 matches',2,90],tower:['Knock down 5 towers',5,90],star:['Earn 5 stars in matches',5,110],chest:['Open 2 drops',2,80],play:['Play 25 cards',25,80],spell:['Play 5 spells',5,90],up:['Upgrade a card',1,80]};
+export const QUEST={win:['Win 2 matches',2,90],tower:['Knock down 5 towers',5,90],star:['Earn 5 stars in matches',5,110],chest:['Open 2 drops',2,80],play:['Play 25 cards',25,80],spell:['Play 5 spells',5,90],up:['Upgrade a card',1,80],castle:['Destroy 2 rival castles',2,110],event:['Win a weekly event match',1,100]};
 export const day=(d=new Date)=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
-export function quests(S){const d=day();if(S.qd!==d){const r=rng(d%2147483+77);for(let i=0;i<5;i++)r();const p=Object.keys(QUEST).filter(q=>q!=='win'),a=['win'];while(a.length<3){const k=p.splice(r()*p.length|0,1)[0];a.push(k)}S.qd=d;S.qs=a.map(k=>({k,n:0,got:0}));S.qb=0}return S.qs}
+export function quests(S){const d=day();if(S.qd!==d){const r=rng(d%2147483+77);for(let i=0;i<5;i++)r();const p=Object.keys(QUEST).filter(q=>q!=='win'&&(q!=='event'||S.L>=3)),a=['win'];while(a.length<3){const k=p.splice(r()*p.length|0,1)[0];a.push(k)}S.qd=d;S.qs=a.map(k=>({k,n:0,got:0}));S.qb=0}return S.qs}
 export const bump=(S,k,n=1)=>{for(const q of quests(S))if(q.k===k)q.n=Math.min(QUEST[k][1],q.n+n)};
 export const stars=S=>Object.values(S.st).reduce((a,b)=>a+b,0);
 // old saves: keep every level, star, coin and upgrade; work out XP and unlocks from what was already beaten

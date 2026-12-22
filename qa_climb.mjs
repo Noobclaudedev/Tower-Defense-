@@ -19,7 +19,7 @@ for(let r=0;r<RUNS;r++){const S={coins:150,lv:{},st:{},L:1,cur:1,v:6};M.migrate(
    if(st){S.st[L]=st;S.coins+=Math.round(V.coins*M.coinMul(pl));M.addXp(S,M.winXp(L,st,true));if(V.unlock&&!S.got.includes(V.unlock)){S.got.push(V.unlock);S.lv[V.unlock]=Math.max(1,Math.round(avg0)-1);S.deck=best(S)}(S.rd??={})[L]=M.replayOf(V,o);drop(S,M.startStars(V,true));S.L=L+1;up(S);break}
    S.fail++;S.coins+=Math.round(M.lossCoins(V,dm)*M.coinMul(pl));M.addXp(S,20);if(S.fail%M.COMEBACK===0)drop(S,2);up(S);
    // grind: after every second loss, replay a beaten level (with its stored rival) for coins, XP and a capped drop
-   if(L>2&&S.fail%2===0){const j=L-1-(S.fail%3);if(j>=1){const g=play(S,j,7e6+100003*r+101*L+a);tick();grind++;if(g.st){S.coins+=Math.round(g.V.re*M.coinMul(pl));M.addXp(S,M.winXp(j,g.st,false));if(dayDrops<M.DAILY||g.V.boss){dayDrops++;drop(S,M.startStars(g.V,false))}}up(S)}}
+   if(L>2&&S.fail%2===0){const j=L-1-(S.fail%3);if(j>=1){const g=play(S,j,7e6+100003*r+101*L+a);tick();grind++;if(g.st){S.coins+=Math.round(g.V.re*M.coinMul(pl));M.addXp(S,M.winXp(j,g.st,false));if(M.winDropDue(false,dayDrops)){dayDrops++;drop(S,M.startStars(g.V,false))}}up(S)}}
    if(a>=CAP)break}
   per.push({level:L,attempts:a,grind,won:!!S.st[L],cardAvg:+avg0.toFixed(2),rivalLv:M.levelInfo(S,L).e,playerLevel:M.levelOf(S.xp).l,coins:S.coins});process.stdout.write(`${L}:${a}${S.st[L]?'':'X'} `);if(!S.st[L])break}
  res.push({run:r,reached:Math.max(0,...Object.keys(S.st).map(Number)),matches,per});console.log('\nrun',r,'reached level',res[r].reached,'in',matches,'matches')}

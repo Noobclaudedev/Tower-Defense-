@@ -277,3 +277,11 @@ body[data-m=home] #home,body[data-m=pause] #pause,body[data-m=again] #again,body
 :is(#home,#pause,#again,#end,#sts,#cfm) .cta.poor{
  background:var(--menu-panel)!important;color:var(--menu-muted)!important;border-color:var(--menu-edge)!important;box-shadow:none!important;filter:none!important
 }
+
+/* Keep the recovery screen accessible even when the WebGL canvas is unavailable. */
+#gpu-recovery{position:fixed;inset:0;z-index:120;background:#0b1226ed;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));font-family:system-ui,sans-serif}
+#gpu-recovery[hidden]{display:none}
+#gpu-recovery .bx{display:grid;gap:12px;max-width:420px;background:#152142;border:1px solid #3a4d70;border-radius:16px;color:#f4f7ff;padding:20px;text-align:center}
+#gpu-recovery h2{font:800 23px/1.15 system-ui,sans-serif}
+#gpu-recovery p{color:#b8c5db;line-height:1.4}
+#gpu-recovery .cta{background:#83e36c!important;color:#102510!important;font:750 17px/1.2 system-ui,sans-serif!important;min-height:44px}
