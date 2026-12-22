@@ -19,4 +19,5 @@ ok(M.saveProblem(null)!==''&&M.saveProblem('x')!==''&&M.saveProblem([1])!=='','r
  const f=M.fixDeck(['brine','moss','brine','zzz','grimm'],ow);ok(M.deckOk(f,ow)&&f[0]==='brine'&&f.includes('grimm'),'deck repair keeps valid cards and the first hero only')}
 // the old streak rule reset after a missed day; the game no longer uses it, the one schedule pauses instead
 ok(M.streakNext({str:{d:20261218,n:4}},20261221)===1,'(legacy rule still resets; kept only for the migration above)');
+{const s=good();s.v=13;s.inbox=[];s.lv.imp=6;s.lv.oldcard=3;s.sh.cub=2;ok(M.saveProblem(s)==='','a stray token or old card name in card levels does not reject the whole save');M.migrate(s);ok(!('imp' in s.lv)&&!('oldcard' in s.lv)&&!('cub' in s.sh)&&s.lv.grimm===9,'stray keys are removed on load, real card levels kept')}
 console.log(bad?bad+' failed':'all passed');process.exit(bad?1:0)

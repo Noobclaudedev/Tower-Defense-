@@ -281,3 +281,6 @@ Ads: /tmp/rec/build_ads2.py (Ad_D_whitepaper best). Source recording upload Reco
 - persistence.js commitSave (main first, backups best-effort); claimInbox candidate-then-commit; stricter save and replay-snapshot checks; visual-refresh.css; review.html is local-only (not in dist).
 - Checked here: npm test 3/3, test:integrity 68/68, flow 19/19, inbox all, 0 console errors, layout 5 sizes clean, v12 save keeps level 23. sim.js unchanged.
 - Open items from their report: durable transactions for every earn/spend (P0), deeper backup fuzzing, planner snapshot consistency, real-device performance with the 10 MB page.
+
+## Version 36 — Dec 21
+- tx() transactions for every earn/spend, save retry, fuzz-hardened saves (stray keys ignored, counters tidied, damaged save kept), planner scores from the snapshot. See CHANGES_v36.md.

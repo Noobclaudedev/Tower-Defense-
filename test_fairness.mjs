@@ -21,6 +21,8 @@ function plan(perm){seed(77);const g=fresh({lv:lv(6),elv:lv(6),tl:6,etl:6,deck:[
  g.u.push();let P=null,n=0;while(n++<4000){step(g,1/60);if(!P&&g.plan)P=g.plan;if(P&&g.plan!==P)break}return P&&{b:JSON.stringify(P.b),sc:JSON.stringify(P.sc)}}
 {const a=plan(0),b=plan(1);ok(a&&b&&a.b===b.b&&a.sc===b.sc,'same board and seed, player hand shuffled: rival picks the same play with the same scores')}
 {seed(9);const g=fresh({lv:lv(6),elv:lv(6),tl:6,etl:6,q:1.1});g.bot=[false,true];g.A1=1;g.lag=0;g.t2=5;let n=0;while(!g.plan&&n++<2000)step(g,1/60);const P=g.plan;g.w[0].hp=0;step(g,1/60);ok(P&&g.plan!==P&&g.pst.fall>=1,'a plan made before a tower fell is dropped and the rival falls back to its quick play')}
+function plan2(poke){seed(31);const g=fresh({lv:lv(6),elv:lv(6),tl:6,etl:6,q:1.1});g.bot=[false,true];g.A1=1;g.lag=0;g.t2=5;let P=null,n=0;while(n++<4000){if(P&&poke){g.en[1]=Math.min(10,g.en[1]+.7);g.pln=[n,n]}step(g,1/60);if(!P&&g.plan)P=g.plan;if(P&&g.plan!==P)break}return P&&JSON.stringify(P.sc)}
+{const a=plan2(0),b=plan2(1);ok(a&&a===b,'the live match changing while the rival plans does not change its scores (all scored from one snapshot)')}
 // RT-03 / RT-07 shared setup and exact replays
 {const S={L:30,cur:27,lv:lv(8),st:{},fail:0,deck:[...BASE],evo:[],got:[]};const V=M.levelInfo(S,27),o=M.matchOpts(S,V,{r:()=>.5});ok(V.tw==='rush'&&o.tw==='rush'&&fresh(o).rate[0]===2.8/2,'level 27 rush twist reaches the match through the shared setup')
  const V2=M.levelInfo(S,29),g2=fresh(M.matchOpts(S,V2,{r:()=>.5})),g0=fresh({...M.matchOpts(S,V2,{r:()=>.5}),tw:''});ok(V2.tw==='heavy'&&g2.w[0].mx===Math.round(g0.w[0].mx*1.4),'level 29 heavy twist: towers 40% tougher')}
