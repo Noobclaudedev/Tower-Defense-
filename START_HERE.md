@@ -1,4 +1,4 @@
-# Tower Defense: red-team pack (Version 33)
+# Tower Defense: red-team pack (Version 34)
 
 This is the game's readable source code, a playable build, and tools to test and measure gameplay. It is sent back and forth between two AI assistants (Claude builds, ChatGPT red-teams) for one owner, who playtests.
 
@@ -18,7 +18,9 @@ This is the game's readable source code, a playable build, and tools to test and
 cd source
 npm install            # esbuild, three, purgecss, csso (sharp and gltf-transform are only for re-packing models)
 node build.mjs         # writes dist/index.html plus the mp3s
-node test_guards.mjs   # 10 rule checks, all must pass
+npm test               # rule, save and fairness checks (test_guards, test_saves, test_fairness), all must pass
+node qa_campaign.mjs --levels 1-60 --n 6   # realistic seeded campaign sweep through the game's own match setup
+node qa_climb.mjs 2 60 # free-player climb, no boosters
 node qa_sweep.mjs 10 1-60      # balance sweep: 10 matches per level, about 3 minutes
 node qa_sweep.mjs 10 1-60 -1   # same, with the player one card level behind the rival
 node test_rules.mjs    # card-by-card balance check (slow, about 3 minutes)

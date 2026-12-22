@@ -264,3 +264,14 @@ Ads: /tmp/rec/build_ads2.py (Ad_D_whitepaper best). Source recording upload Reco
 - Red-team pack for ChatGPT: /home/claude/redteam/TowerDefense_v33_RedTeam_Pack.zip (START_HERE.md, PROMPT_FOR_CHATGPT.txt, CHANGES_TEMPLATE.md, play/, source/, qa/). Returns come back as CHANGES.md + changed source files + qa_report.json.
 - New tools: test_guards.mjs (10 rule checks), qa_sweep.mjs (headless balance sweep). Baseline even-level bot win rate: L1-10 80%, 11-20 46%, 21-30 40%, 31-40 47%, 41-50 48%, 51-60 18%.
 - Tests: flow 19 PASS, 0 console errors, unlocks/daily/event OK, stress median 0.30 ms / 99% 7.3 ms, guards pass, v31-style save keeps level, coins, gems, XP, stars.
+
+## GitHub and Vercel — Dec 21
+- Repo: github.com/babylemonader/Tower-Defense- (branch main). First commit 873327b = Version 33. vercel.json: npm ci, node build.mjs, output dist.
+- Local clone: /home/claude/tower-defense-. Future versions: copy source there, commit, push; Vercel redeploys on each push.
+
+## Version 34 — Dec 21 (from the ChatGPT red-team report on v33)
+- Pass A: saved reward inbox (save.inbox, grant/credit/dropLater): drops are saved when earned, decided then, credited once; resume on startup. Save checks in meta (saveProblem/deckOk/fixDeck), save v13 migration (inbox, rd, one login schedule). keep() validates, rotates only good backups, warns once on failure. One daily schedule (dly); pop-up claims it. Claim all via claimDaily/claimQuest. Purchase confirm dialog ask() replaces tap-twice. Season carry-over grants every drop.
+- Pass B: shared match setup meta.levelInfo/matchOpts/replayOf used by game and QA; twists in sim.twist; seeded rng for tests (sim.seed/rng). Fair planner (fairView snapshot, common random numbers, stale-plan fallback, per-frame 2 ms budget, G.pst stats). eff() for evolved spells. act() guards, heroUp (one hero of a kind on field), oneHero rival decks and drafts. Exact replays (save.rd), frontier-only loss reset (G.front), play log uses G.bst. clearCombat for tiebreak/revive; planner Wellspring check.
+- Pass C: QA tools qa_campaign.mjs (realistic, seeded), qa_sweep_old.mjs (old mode seeded), qa_climb.mjs (free climb). Results in qa/. No balance changes: L50 boss skill ease tested and reverted (deck is the cause; owner decision). Free climbs reach 60 with no boosters.
+- Pass D: test_layout.py 5 sizes clean; Skip/title overlap fixed. Frame work median 0.20 / 99% 5.9 ms.
+- Tests: npm test (guards, saves, fairness), test_app.py flow 19/19 (exits non-zero on failure), test_inbox.py 17/17. CHANGES.md has the full write-up.

@@ -13,5 +13,5 @@ ok(!play(G,0,7,90,400)&&G.hand[0].join()===h0,'bad card slot rejected');
 {const g=mk();g.en[0]=10;const i=g.hand[0].findIndex(k=>K[k].spell);ok(i<0||play(g,0,i,180,40),'spells can still hit the rival castle')}
 {const g=mk();g.t=0;g.ot=1;g.tb=1;g.w[0].hp=0;g.w[3].hp=50;for(const w of g.w)if(w.hp>0&&w!==g.w[3])w.hp=5000;for(let i=0;i<60&&!g.over;i++)step(g,.05);ok(g.over==='win','tiebreak ignores towers that were already down')}
 {const g=mk();g.sim=1;g.A1=1;g.think[1]=-1;g.t2=99;g.lag=0;step(g,.05);ok(!g.plan,'a what-if simulation never starts another plan')}
-for(let i=1;i<=M.MAXL;i++){const d=M.levelDef(i);if(!(d.q>0&&d.q<=1.3)||new Set(d.deck).size!==8){ok(false,'level '+i+' definition');break}}ok(true,'all '+M.MAXL+' levels have valid difficulty and 8 different cards');
+{let bl=[];for(let i=1;i<=M.MAXL;i++){const d=M.levelDef(i);if(!(d.q>0&&d.q<=1.3)||new Set(d.deck).size!==8)bl.push(i)}ok(!bl.length,'all '+M.MAXL+' levels have valid difficulty and 8 different cards'+(bl.length?' (bad: '+bl.join(',')+')':''))}
 console.log(bad?bad+' failed':'all passed');process.exit(bad?1:0)

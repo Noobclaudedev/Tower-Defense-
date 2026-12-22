@@ -1,5 +1,6 @@
 """python3 test_app.py look|flow|stress|music   (one harness for everything on screen)"""
 import sys
+FAILS=[]
 from t import run
 from PIL import Image
 OLD="{v:7,xp:700,gems:60,coins:900,L:10,cur:10,st:{1:3,2:2,3:3,4:2,5:3,6:3,7:2,8:1,9:2},skins:[0,1],skin:0,lv:{volt:3,kage:4,brunt:4},got:['brunt','balm','bramble'],deck:['grimm','shade','havoc','volt','kage','brunt','meteor','frost'],sh:{kage:9},dry:{},cy:3,slots:[],free:0,sc:1,qd:0,wins:9,fail:2}"
@@ -38,7 +39,7 @@ def look(pg):
     over=t.J("[...document.querySelectorAll('button,h2,b')].filter(b=>b.offsetParent&&b.scrollWidth>b.clientWidth+3).map(b=>(b.id||b.className||b.tagName)+':'+b.textContent.slice(0,20)).join(' | ')");print('text overflow:',over or 'none')
     sheet(t.shots,f'look{W}.png',W,H,5)
 def flow(pg):
-    t=T(pg,'f_');t.W=390;ck=lambda n,v:print('PASS' if v else 'FAIL',n)
+    t=T(pg,'f_');t.W=390;ck=lambda n,v:(print('PASS' if v else 'FAIL',n),None if v else FAILS.append(n))
     t.load('');ck('new player: no popups, tutorial ready',not t.J("__t.RV.on"));t.tap('#go');t.T(40);ck('tutorial opens',t.J("__t.TUT.i")==0);t.S('tut1');t.tap('#tub');t.T(4);t.tap('#tub');t.T(4);ck('asks for Grimm',t.J("__t.G.hand[0][0]")=='grimm');t.S('tut2')
     t.tap('#h0');t.pg.mouse.click(100,400);t.T(4);ck('Grimm placed',t.J("__t.G.u.some(u=>u.k=='grimm')"));t.T(50);t.tap('#tub');t.T(4);t.tap('#h0');t.pg.mouse.click(100,420);t.T(70);ck('defend step',t.J("__t.TUT.i")==5);t.tap('#h1');t.pg.mouse.click(100,420);t.T(8);t.tap('#tub');t.T(4);ck('tutorial finished',t.J("__t.save.tut")==1 and t.J("__t.TUT.i")==-1)
     t.load(OLD);ck('daily reward shows',t.J("__t.RV.cur?.type")=='day');c=t.J("__t.save.coins");t.skip();ck('daily coins paid',t.J("__t.save.coins")==c+100);t.load("{...__t.save}");ck('not twice a day',not t.J("__t.RV.on"))
@@ -46,8 +47,8 @@ def flow(pg):
     t.tap('#bts [data-b=full]');t.tap('#bts [data-b=free]');t.tap('#bts [data-b=hot]');ck('third booster refused',t.J("__t.BST.size")==2);n=t.J("__t.save.bst.full");t.tap('#go');t.T(60);ck('full start and free meteor',t.J("__t.G.en[0]")>=9.9 and t.J("__t.G.free")=='meteor' and t.J("__t.save.bst.full")==n-1)
     t.tap('#frb');t.pg.mouse.click(100,200);t.T(3);ck('free meteor cast, no energy spent',t.J("__t.G.free")=='' and t.J("__t.G.en[0]")>=9.9);ck('boss starts level',t.J("__t.G.en[1]")<8)
     c=t.J("__t.save.coins");t.J("G=__t.G;G.rv=1;G.w[4].hp=0;G.w[5].hp*=.4;G.w[2].hp=0;G.over='lose';__t.tick(.02)");t.mode('end');print('  loss at boss 10 pays',t.J("__t.save.coins")-c,'coins | fails',t.J("__t.save.fail"));t.pg.wait_for_timeout(2800);t.fx();ck('third loss gives a chest',t.J("__t.RV.cur?.type")=='chest');t.skip()
-    t.J("__t.home('C')");t.tap('#r-kage');t.J("document.getElementById('cdd').open=true");t.tap('#fts [data-f=frost]');t.T(5);t.tap('#fbuy');t.tap('#fbuy');ck('outfit bought and worn',t.J("__t.save.fit.kage")=='frost');t.tap('#dks [data-d="1"]');t.tap('#r-balm');t.tap('#us');t.tap('#r-volt');t.tap('#dks [data-d="0"]');ck('decks saved',t.J("__t.save.deck.includes('volt')&&__t.save.decks[1].includes('balm')"))
-    t.J("__t.save.coins=5000;__t.save.gems=90;__t.save.bst.hot=1");t.tap('#tsh');t.tap('#tws [data-t=gold]');t.tap('#tws [data-t=gold]');t.tap('#bsh [data-b=hot]');t.tap('#bsh [data-b=hot]');ck('shop purchases',t.J("__t.save.tow=='gold'&&__t.save.bst.hot>=2"));t.T(5);t.tap('#tbt');t.tap('#go');t.T(60);t.S('gold');ck('battle runs after purchases',t.J("document.body.dataset.m")=='play')
+    t.J("__t.home('C')");t.tap('#r-kage');t.J("document.getElementById('cdd').open=true");t.tap('#fts [data-f=frost]');t.T(5);t.tap('#fbuy');t.tap('#cfy');ck('outfit bought and worn',t.J("__t.save.fit.kage")=='frost');t.tap('#dks [data-d="1"]');t.tap('#r-balm');t.tap('#us');t.tap('#r-volt');t.tap('#dks [data-d="0"]');ck('decks saved',t.J("__t.save.deck.includes('volt')&&__t.save.decks[1].includes('balm')"))
+    t.J("__t.save.coins=5000;__t.save.gems=90;__t.save.bst.hot=1");t.tap('#tsh');t.tap('#tws [data-t=gold]');t.tap('#cfy');t.tap('#bsh [data-b=hot]');t.tap('#cfy');ck('shop purchases',t.J("__t.save.tow=='gold'&&__t.save.bst.hot>=2"));t.T(5);t.tap('#tbt');t.tap('#go');t.T(60);t.S('gold');ck('battle runs after purchases',t.J("document.body.dataset.m")=='play')
     sheet(t.shots,'flow.png',390,780,3)
 def stress(pg):
     print(pg.evaluate("""()=>{window.__nr=1;const M=__t.M,S=__t.save;S.tut=1;S.L=40;S.got=Object.values(M.UNLOCK);S.fit={kage:'lava',grimm:'void'};const out=[],ts=[];for(const L of [6,12,20,30,40]){S.cur=L;S.deck=L%4?[...S.got]:['grimm','shade','volt','kage','balm','mortar','gaff','frost'];__t.battle();const G=__t.G;G.bot=[true,true];let n=0;while(!G.over&&n++<2800){const t=performance.now();__t.tick(.04);ts.push(performance.now()-t)}out.push(L+' '+G.pl+' '+(G.over||'running'));__t.home('B')}ts.sort((a,b)=>a-b);return out.join(', ')+' | frame work ms median '+ts[ts.length>>1].toFixed(2)+' 99% '+ts[ts.length*.99|0].toFixed(2)+' worst '+ts.at(-1).toFixed(1)}"""))
@@ -79,3 +80,5 @@ w=sys.argv[1]
 if w=='look':
     W,H=(int(sys.argv[2]),int(sys.argv[3])) if len(sys.argv)>3 else (390,780);run(look,w=W,h=H,d=1)
 else:run({'flow':flow,'stress':stress,'music':music,'art':art,'fits':fits,'moves':moves}[w],**({'w':1240,'h':380} if w=='art' else {}),d=1)
+
+if FAILS:print(len(FAILS),'failed');sys.exit(1)

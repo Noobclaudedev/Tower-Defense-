@@ -123,3 +123,15 @@
 .cta.poor:not(#go){background:#2a3566!important;color:#cdd6ff!important;border-color:#3b4f9a!important;box-shadow:none!important}
 .alt{background:linear-gradient(180deg,#1f2d63,#16214b)!important;border:1px solid #4a5fc0!important;color:#fff!important;font-family:var(--disp)!important;font-weight:400!important;text-transform:uppercase}
 #tC h2,#tR h2,#tP h2,.sth h2{font-family:var(--disp)!important;font-weight:400!important;letter-spacing:.02em}
+
+/* purchase confirm (v34) */
+#cfm{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#050a1ccc;padding:20px}
+#cfm[hidden]{display:none}
+#cfm .bx{width:min(340px,100%);background:linear-gradient(180deg,#16224d,#0d1536);border:2px solid #5a6fd6;border-radius:18px;padding:18px;text-align:center;box-shadow:0 0 30px #4a5fff55}
+#cfm h2{font:400 24px/1.1 var(--disp);text-transform:uppercase;color:#fff;margin:4px 0 8px}
+#cfm .kk{font:400 12px/1 var(--disp);text-transform:uppercase;color:#9fb0ff;letter-spacing:.06em}
+#cfm .ds{color:#dfe6ff;font-weight:700;margin-bottom:14px}
+#cfm .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* v34: the drop title no longer runs under Skip on small phones */
+#rev .rin>h2{padding:0 72px;font-size:clamp(28px,9vw,44px);overflow-wrap:anywhere}
+#rev .skp{top:calc(env(safe-area-inset-top) + 8px);right:8px}

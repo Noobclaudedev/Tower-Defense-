@@ -1,0 +1,1221 @@
+{
+ "mode": "free-player climb, no boosters, lower-bound income",
+ "runs": 2,
+ "maxAttemptsPerLevel": 40,
+ "res": [
+  {
+   "run": 0,
+   "reached": 60,
+   "matches": 151,
+   "per": [
+    {
+     "level": 1,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 1,
+     "rivalLv": 1,
+     "playerLevel": 2,
+     "coins": 22
+    },
+    {
+     "level": 2,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 1.88,
+     "rivalLv": 1.7,
+     "playerLevel": 3,
+     "coins": 14
+    },
+    {
+     "level": 3,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 2.5,
+     "rivalLv": 2.3,
+     "playerLevel": 4,
+     "coins": 19
+    },
+    {
+     "level": 4,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 2.88,
+     "rivalLv": 2.8,
+     "playerLevel": 5,
+     "coins": 9
+    },
+    {
+     "level": 5,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 3.13,
+     "rivalLv": 3.6,
+     "playerLevel": 5,
+     "coins": 271
+    },
+    {
+     "level": 6,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 3.88,
+     "rivalLv": 3.8,
+     "playerLevel": 6,
+     "coins": 70
+    },
+    {
+     "level": 7,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 4.25,
+     "rivalLv": 4.1,
+     "playerLevel": 7,
+     "coins": 136
+    },
+    {
+     "level": 8,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 4.38,
+     "rivalLv": 4.8,
+     "playerLevel": 7,
+     "coins": 47
+    },
+    {
+     "level": 9,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 4.88,
+     "rivalLv": 4.8,
+     "playerLevel": 8,
+     "coins": 55
+    },
+    {
+     "level": 10,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 5,
+     "rivalLv": 5.7,
+     "playerLevel": 8,
+     "coins": 299
+    },
+    {
+     "level": 11,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 5.25,
+     "rivalLv": 5.1,
+     "playerLevel": 9,
+     "coins": 117
+    },
+    {
+     "level": 12,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 5.5,
+     "rivalLv": 5.7,
+     "playerLevel": 9,
+     "coins": 300
+    },
+    {
+     "level": 13,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 5.63,
+     "rivalLv": 5.8,
+     "playerLevel": 10,
+     "coins": 999
+    },
+    {
+     "level": 14,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 5.63,
+     "rivalLv": 6.4,
+     "playerLevel": 10,
+     "coins": 1889
+    },
+    {
+     "level": 15,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 5.63,
+     "rivalLv": 6.7,
+     "playerLevel": 11,
+     "coins": 2932
+    },
+    {
+     "level": 16,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 5.75,
+     "rivalLv": 5.8,
+     "playerLevel": 11,
+     "coins": 2862
+    },
+    {
+     "level": 17,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 6.25,
+     "rivalLv": 6.7,
+     "playerLevel": 12,
+     "coins": 2855
+    },
+    {
+     "level": 18,
+     "attempts": 5,
+     "grind": 2,
+     "won": true,
+     "cardAvg": 6.38,
+     "rivalLv": 6.5,
+     "playerLevel": 13,
+     "coins": 4477
+    },
+    {
+     "level": 19,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 6.88,
+     "rivalLv": 6.4,
+     "playerLevel": 13,
+     "coins": 5592
+    },
+    {
+     "level": 20,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 6.88,
+     "rivalLv": 6.8,
+     "playerLevel": 14,
+     "coins": 5125
+    },
+    {
+     "level": 21,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 7.5,
+     "rivalLv": 7.5,
+     "playerLevel": 15,
+     "coins": 5768
+    },
+    {
+     "level": 22,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 7.63,
+     "rivalLv": 7.9,
+     "playerLevel": 15,
+     "coins": 6806
+    },
+    {
+     "level": 23,
+     "attempts": 5,
+     "grind": 2,
+     "won": true,
+     "cardAvg": 7.63,
+     "rivalLv": 7.3,
+     "playerLevel": 16,
+     "coins": 9213
+    },
+    {
+     "level": 24,
+     "attempts": 3,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 7.75,
+     "rivalLv": 7.5,
+     "playerLevel": 16,
+     "coins": 10675
+    },
+    {
+     "level": 25,
+     "attempts": 3,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 7.75,
+     "rivalLv": 8.4,
+     "playerLevel": 17,
+     "coins": 11247
+    },
+    {
+     "level": 26,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 8,
+     "rivalLv": 8.3,
+     "playerLevel": 17,
+     "coins": 12434
+    },
+    {
+     "level": 27,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 8,
+     "rivalLv": 8.4,
+     "playerLevel": 17,
+     "coins": 12928
+    },
+    {
+     "level": 28,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 8.13,
+     "rivalLv": 8.9,
+     "playerLevel": 18,
+     "coins": 14489
+    },
+    {
+     "level": 29,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 8.13,
+     "rivalLv": 8.5,
+     "playerLevel": 18,
+     "coins": 15814
+    },
+    {
+     "level": 30,
+     "attempts": 3,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 8.13,
+     "rivalLv": 8.8,
+     "playerLevel": 19,
+     "coins": 18684
+    },
+    {
+     "level": 31,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 8.25,
+     "rivalLv": 8.7,
+     "playerLevel": 19,
+     "coins": 20319
+    },
+    {
+     "level": 32,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 8.25,
+     "rivalLv": 8.7,
+     "playerLevel": 19,
+     "coins": 21995
+    },
+    {
+     "level": 33,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 8.25,
+     "rivalLv": 8.4,
+     "playerLevel": 20,
+     "coins": 22289
+    },
+    {
+     "level": 34,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 8.5,
+     "rivalLv": 8,
+     "playerLevel": 20,
+     "coins": 23380
+    },
+    {
+     "level": 35,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 8.75,
+     "rivalLv": 9.7,
+     "playerLevel": 21,
+     "coins": 26611
+    },
+    {
+     "level": 36,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 8.75,
+     "rivalLv": 9,
+     "playerLevel": 21,
+     "coins": 29152
+    },
+    {
+     "level": 37,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 8.75,
+     "rivalLv": 9.1,
+     "playerLevel": 22,
+     "coins": 27500
+    },
+    {
+     "level": 38,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 9,
+     "rivalLv": 9.6,
+     "playerLevel": 22,
+     "coins": 29224
+    },
+    {
+     "level": 39,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 8.88,
+     "rivalLv": 8.3,
+     "playerLevel": 23,
+     "coins": 32125
+    },
+    {
+     "level": 40,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 9,
+     "rivalLv": 9.1,
+     "playerLevel": 23,
+     "coins": 36676
+    },
+    {
+     "level": 41,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 9.25,
+     "rivalLv": 9.3,
+     "playerLevel": 24,
+     "coins": 38523
+    },
+    {
+     "level": 42,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 9.25,
+     "rivalLv": 9.3,
+     "playerLevel": 24,
+     "coins": 40751
+    },
+    {
+     "level": 43,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 9.25,
+     "rivalLv": 9.6,
+     "playerLevel": 24,
+     "coins": 41067
+    },
+    {
+     "level": 44,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 9.5,
+     "rivalLv": 8.5,
+     "playerLevel": 25,
+     "coins": 43571
+    },
+    {
+     "level": 45,
+     "attempts": 5,
+     "grind": 2,
+     "won": true,
+     "cardAvg": 9.63,
+     "rivalLv": 9.1,
+     "playerLevel": 26,
+     "coins": 51955
+    },
+    {
+     "level": 46,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 9.75,
+     "rivalLv": 9.5,
+     "playerLevel": 26,
+     "coins": 51843
+    },
+    {
+     "level": 47,
+     "attempts": 3,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 9.88,
+     "rivalLv": 9,
+     "playerLevel": 27,
+     "coins": 56967
+    },
+    {
+     "level": 48,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 9.88,
+     "rivalLv": 9.2,
+     "playerLevel": 27,
+     "coins": 62282
+    },
+    {
+     "level": 49,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 9.88,
+     "rivalLv": 9.4,
+     "playerLevel": 27,
+     "coins": 64946
+    },
+    {
+     "level": 50,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 9.88,
+     "rivalLv": 9.6,
+     "playerLevel": 28,
+     "coins": 66865
+    },
+    {
+     "level": 51,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 10.25,
+     "rivalLv": 9.8,
+     "playerLevel": 28,
+     "coins": 69231
+    },
+    {
+     "level": 52,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 10.25,
+     "rivalLv": 8.9,
+     "playerLevel": 29,
+     "coins": 74038
+    },
+    {
+     "level": 53,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 10.25,
+     "rivalLv": 10.3,
+     "playerLevel": 29,
+     "coins": 76496
+    },
+    {
+     "level": 54,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 10.25,
+     "rivalLv": 9.6,
+     "playerLevel": 30,
+     "coins": 79684
+    },
+    {
+     "level": 55,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 10.25,
+     "rivalLv": 10.7,
+     "playerLevel": 30,
+     "coins": 84887
+    },
+    {
+     "level": 56,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 10.25,
+     "rivalLv": 9.1,
+     "playerLevel": 31,
+     "coins": 88017
+    },
+    {
+     "level": 57,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 10.5,
+     "rivalLv": 9.7,
+     "playerLevel": 31,
+     "coins": 91191
+    },
+    {
+     "level": 58,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 10.5,
+     "rivalLv": 10.5,
+     "playerLevel": 31,
+     "coins": 93905
+    },
+    {
+     "level": 59,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 10.5,
+     "rivalLv": 9.2,
+     "playerLevel": 32,
+     "coins": 98827
+    },
+    {
+     "level": 60,
+     "attempts": 5,
+     "grind": 2,
+     "won": true,
+     "cardAvg": 10.63,
+     "rivalLv": 9.7,
+     "playerLevel": 32,
+     "coins": 105425
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "reached": 60,
+   "matches": 171,
+   "per": [
+    {
+     "level": 1,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 1,
+     "rivalLv": 1,
+     "playerLevel": 2,
+     "coins": 30
+    },
+    {
+     "level": 2,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 1.88,
+     "rivalLv": 1.7,
+     "playerLevel": 3,
+     "coins": 22
+    },
+    {
+     "level": 3,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 2.5,
+     "rivalLv": 2.3,
+     "playerLevel": 4,
+     "coins": 49
+    },
+    {
+     "level": 4,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 3,
+     "rivalLv": 2.9,
+     "playerLevel": 5,
+     "coins": 67
+    },
+    {
+     "level": 5,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 3.38,
+     "rivalLv": 3.8,
+     "playerLevel": 5,
+     "coins": 38
+    },
+    {
+     "level": 6,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 3.88,
+     "rivalLv": 3.8,
+     "playerLevel": 6,
+     "coins": 26
+    },
+    {
+     "level": 7,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 4.25,
+     "rivalLv": 4.1,
+     "playerLevel": 7,
+     "coins": 204
+    },
+    {
+     "level": 8,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 4.63,
+     "rivalLv": 4.8,
+     "playerLevel": 7,
+     "coins": 153
+    },
+    {
+     "level": 9,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 4.88,
+     "rivalLv": 4.8,
+     "playerLevel": 8,
+     "coins": 124
+    },
+    {
+     "level": 10,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 4.88,
+     "rivalLv": 5.4,
+     "playerLevel": 8,
+     "coins": 430
+    },
+    {
+     "level": 11,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 5.25,
+     "rivalLv": 5.1,
+     "playerLevel": 9,
+     "coins": 626
+    },
+    {
+     "level": 12,
+     "attempts": 3,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 5.38,
+     "rivalLv": 5.1,
+     "playerLevel": 9,
+     "coins": 0
+    },
+    {
+     "level": 13,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 5.5,
+     "rivalLv": 5.7,
+     "playerLevel": 10,
+     "coins": 625
+    },
+    {
+     "level": 14,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 5.63,
+     "rivalLv": 6.7,
+     "playerLevel": 10,
+     "coins": 503
+    },
+    {
+     "level": 15,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 5.88,
+     "rivalLv": 6.4,
+     "playerLevel": 11,
+     "coins": 1464
+    },
+    {
+     "level": 16,
+     "attempts": 3,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 6,
+     "rivalLv": 6.1,
+     "playerLevel": 12,
+     "coins": 2965
+    },
+    {
+     "level": 17,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 6,
+     "rivalLv": 6.7,
+     "playerLevel": 12,
+     "coins": 3525
+    },
+    {
+     "level": 18,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 6.13,
+     "rivalLv": 7.2,
+     "playerLevel": 12,
+     "coins": 3930
+    },
+    {
+     "level": 19,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 6.38,
+     "rivalLv": 6.7,
+     "playerLevel": 13,
+     "coins": 3311
+    },
+    {
+     "level": 20,
+     "attempts": 5,
+     "grind": 2,
+     "won": true,
+     "cardAvg": 6.63,
+     "rivalLv": 6.5,
+     "playerLevel": 14,
+     "coins": 3846
+    },
+    {
+     "level": 21,
+     "attempts": 3,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 7.13,
+     "rivalLv": 7.2,
+     "playerLevel": 14,
+     "coins": 5182
+    },
+    {
+     "level": 22,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 7.25,
+     "rivalLv": 7.9,
+     "playerLevel": 15,
+     "coins": 6201
+    },
+    {
+     "level": 23,
+     "attempts": 7,
+     "grind": 3,
+     "won": true,
+     "cardAvg": 7,
+     "rivalLv": 6.7,
+     "playerLevel": 16,
+     "coins": 7992
+    },
+    {
+     "level": 24,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 7.38,
+     "rivalLv": 7.2,
+     "playerLevel": 16,
+     "coins": 10018
+    },
+    {
+     "level": 25,
+     "attempts": 7,
+     "grind": 3,
+     "won": true,
+     "cardAvg": 7.5,
+     "rivalLv": 7.2,
+     "playerLevel": 17,
+     "coins": 12858
+    },
+    {
+     "level": 26,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 7.88,
+     "rivalLv": 8.3,
+     "playerLevel": 18,
+     "coins": 14041
+    },
+    {
+     "level": 27,
+     "attempts": 5,
+     "grind": 2,
+     "won": true,
+     "cardAvg": 7.88,
+     "rivalLv": 7.2,
+     "playerLevel": 18,
+     "coins": 17818
+    },
+    {
+     "level": 28,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 8.13,
+     "rivalLv": 8.9,
+     "playerLevel": 19,
+     "coins": 17610
+    },
+    {
+     "level": 29,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 8.25,
+     "rivalLv": 8.5,
+     "playerLevel": 19,
+     "coins": 18829
+    },
+    {
+     "level": 30,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 8.25,
+     "rivalLv": 9.4,
+     "playerLevel": 19,
+     "coins": 18837
+    },
+    {
+     "level": 31,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 8.63,
+     "rivalLv": 8.4,
+     "playerLevel": 20,
+     "coins": 21048
+    },
+    {
+     "level": 32,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 8.63,
+     "rivalLv": 8.7,
+     "playerLevel": 20,
+     "coins": 22492
+    },
+    {
+     "level": 33,
+     "attempts": 3,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 8.63,
+     "rivalLv": 8.7,
+     "playerLevel": 21,
+     "coins": 23083
+    },
+    {
+     "level": 34,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 8.75,
+     "rivalLv": 8,
+     "playerLevel": 21,
+     "coins": 25685
+    },
+    {
+     "level": 35,
+     "attempts": 3,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 8.88,
+     "rivalLv": 9.1,
+     "playerLevel": 22,
+     "coins": 28996
+    },
+    {
+     "level": 36,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 9.13,
+     "rivalLv": 9,
+     "playerLevel": 22,
+     "coins": 30519
+    },
+    {
+     "level": 37,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 9.13,
+     "rivalLv": 9.1,
+     "playerLevel": 23,
+     "coins": 30684
+    },
+    {
+     "level": 38,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 9.25,
+     "rivalLv": 9.3,
+     "playerLevel": 23,
+     "coins": 31826
+    },
+    {
+     "level": 39,
+     "attempts": 3,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 9.25,
+     "rivalLv": 8.6,
+     "playerLevel": 23,
+     "coins": 32228
+    },
+    {
+     "level": 40,
+     "attempts": 3,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 9.38,
+     "rivalLv": 9.4,
+     "playerLevel": 24,
+     "coins": 36629
+    },
+    {
+     "level": 41,
+     "attempts": 3,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 9.5,
+     "rivalLv": 8.7,
+     "playerLevel": 24,
+     "coins": 40505
+    },
+    {
+     "level": 42,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 9.5,
+     "rivalLv": 9,
+     "playerLevel": 25,
+     "coins": 43601
+    },
+    {
+     "level": 43,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 9.5,
+     "rivalLv": 9.6,
+     "playerLevel": 25,
+     "coins": 46569
+    },
+    {
+     "level": 44,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 9.5,
+     "rivalLv": 9.1,
+     "playerLevel": 26,
+     "coins": 49014
+    },
+    {
+     "level": 45,
+     "attempts": 7,
+     "grind": 3,
+     "won": true,
+     "cardAvg": 9.5,
+     "rivalLv": 8.5,
+     "playerLevel": 26,
+     "coins": 56597
+    },
+    {
+     "level": 46,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 9.75,
+     "rivalLv": 9.2,
+     "playerLevel": 27,
+     "coins": 59573
+    },
+    {
+     "level": 47,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 9.75,
+     "rivalLv": 8.7,
+     "playerLevel": 27,
+     "coins": 62480
+    },
+    {
+     "level": 48,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 9.88,
+     "rivalLv": 10.1,
+     "playerLevel": 28,
+     "coins": 63514
+    },
+    {
+     "level": 49,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 10,
+     "rivalLv": 9.4,
+     "playerLevel": 28,
+     "coins": 66561
+    },
+    {
+     "level": 50,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 10,
+     "rivalLv": 9.6,
+     "playerLevel": 29,
+     "coins": 75146
+    },
+    {
+     "level": 51,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 10,
+     "rivalLv": 8.9,
+     "playerLevel": 29,
+     "coins": 79926
+    },
+    {
+     "level": 52,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 10,
+     "rivalLv": 8.9,
+     "playerLevel": 30,
+     "coins": 77439
+    },
+    {
+     "level": 53,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 10.5,
+     "rivalLv": 10,
+     "playerLevel": 30,
+     "coins": 77446
+    },
+    {
+     "level": 54,
+     "attempts": 2,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 10.63,
+     "rivalLv": 9.6,
+     "playerLevel": 30,
+     "coins": 80372
+    },
+    {
+     "level": 55,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 10.63,
+     "rivalLv": 10.7,
+     "playerLevel": 31,
+     "coins": 79625
+    },
+    {
+     "level": 56,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 10.88,
+     "rivalLv": 10,
+     "playerLevel": 31,
+     "coins": 82264
+    },
+    {
+     "level": 57,
+     "attempts": 1,
+     "grind": 0,
+     "won": true,
+     "cardAvg": 10.88,
+     "rivalLv": 10,
+     "playerLevel": 31,
+     "coins": 85244
+    },
+    {
+     "level": 58,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 10.88,
+     "rivalLv": 9.6,
+     "playerLevel": 32,
+     "coins": 91073
+    },
+    {
+     "level": 59,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 10.88,
+     "rivalLv": 9.2,
+     "playerLevel": 32,
+     "coins": 96601
+    },
+    {
+     "level": 60,
+     "attempts": 4,
+     "grind": 1,
+     "won": true,
+     "cardAvg": 10.88,
+     "rivalLv": 10,
+     "playerLevel": 33,
+     "coins": 102467
+    }
+   ]
+  }
+ ]
+}

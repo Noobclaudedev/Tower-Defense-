@@ -1,10 +1,15 @@
 {
-  "name": "g",
+  "name": "tower-defense",
   "version": "1.0.0",
-  "description": "",
+  "description": "Tower Defense: a lane-battle browser game (Three.js)",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node build.mjs",
+    "test": "node test_guards.mjs && node test_saves.mjs && node test_fairness.mjs",
+    "test:browser": "python3 test_app.py flow && python3 test_inbox.py && python3 test_layout.py",
+    "qa": "node qa_campaign.mjs --levels 1-60 --n 6",
+    "qa:old": "node qa_sweep_old.mjs 10 1-60",
+    "qa:climb": "node qa_climb.mjs 2 60"
   },
   "keywords": [],
   "author": "",

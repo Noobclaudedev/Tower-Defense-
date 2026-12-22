@@ -46,7 +46,10 @@ const heal=(G,o,n)=>{if(o.hp<=0||o.hp>=o.mx)return 0;const a=Math.min(n,o.mx-o.h
 // what each of the player's cards did this match, for medals: damage for most, their own job for the rest
 export const JOB={balm:'health healed',well:'energy made',frost:'enemies frozen'};
 const did=(G,s,k,n)=>{if(!s&&k&&!G.sim){if(k==='imp')k='morrow';if(k==='cub')k='colossus';G.dk[k]=(G.dk[k]||0)+n}};
-const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),rnd=Math.random,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// seeded randomness for repeatable tests; live play keeps Math.random
+export const mulberry=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+let rnd=Math.random;export const seed=s=>{rnd=s==null?Math.random:mulberry(s)};export const rng=()=>rnd();
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const shuf=a=>{a=[...a];for(let i=a.length;i-->1;){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const tower=(id,s,x,y,big,m)=>({id,s,x,y,tw:1,big,hp:Math.round((big?2900:1750)*m),mx:Math.round((big?2900:1750)*m),rad:big?30:22,cd:0,fz:0,m});
 // how a rival fights this match. One is picked at random every time, and it can change its mind once.
@@ -66,21 +69,26 @@ function read(G,s,o){const[i,x,y]=o,k=G.hand[s][i],d=K[k],me=s?-1:1,own=(y-R)*me
  if(d.spell){const hit=G.u.filter(u=>u.s!==s&&!u.decoy&&Math.hypot(u.x-x,u.y-y)<d.rad).reduce((n,u)=>n+worth(u),0);if(hit<d.c*.9&&!(k==='meteor'&&G.w.some(w=>w.s!==s&&w.hp>0&&Math.hypot(w.x-x,w.y-y)<d.rad)))v-=250}
  return v}
 function planTaste(G,s,o){if(!s||!o)return 0;const[i,x,y]=o,k=G.hand[s][i],l=x<180?0:1,atk=(y-R)*-1<95&&!K[k].spell;let v=0;if(G.pl==='rush')v=atk&&l===G.side?90:0;if(G.pl==='wall')v=atk?-60:K[k].bl?110:20;if(G.pl==='push')v=K[k].tw||K[k].hp>700?110:0;if(G.pl==='split'&&atk)v=G.lastL===l?-70:80;return v+(rnd()-.5)*70}
-export function fresh(o={}){const L=[o.lv||{},o.elv||{}],m=[mul(o.tl),mul(o.etl)],q=[o.deck||BASE,o.edeck||BASE].map(shuf);
+export function fresh(o={}){return twist(fresh0(o),o.tw)}
+function fresh0(o){const L=[o.lv||{},o.elv||{}],m=[mul(o.tl),mul(o.etl)],q=[o.deck||BASE,o.edeck||BASE].map(shuf);
  return{ln:[o.pln?[...o.pln]:[0,0],[0,0]],TL:[o.tl||1,o.etl||1],A1:o.A1,stage:o.stage||0,E:[o.evo||[],o.eevo||[]],au:{},pl:o.pl||PLANS[rnd()*PLANS.length|0],side:rnd()*2|0,lag:rnd()*2.2,bst:{hot:o.hot||0},free:o.free||'',kd:{},tk:{},dk:{},leak:0,id:10,t:MATCH,ot:0,en:[o.full?10:5,5],rate:[2.8,rateOf(o.q??.5)],q:o.q??.5,bot:[!!o.auto,true],think:[2,2],want:[6,6],L,hand:q.map(a=>a.slice(0,4)),dq:q.map(a=>a.slice(4)),over:'',why:'',ev:[],fi:[],dealt:[0,0],u:[],p:[],z:[],
  w:[tower(1,0,90,425,0,m[0]),tower(2,0,270,425,0,m[0]),tower(3,0,180,480,1,m[0]),tower(4,1,90,95,0,m[1]),tower(5,1,270,95,0,m[1]),tower(6,1,180,40,1,m[1]*(o.boss?1.3:1))].map(w=>(o.ward&&!w.s&&(w.wd=w.wx=Math.round(w.mx*.5)),w))}}
+// level twists live in the rules, so the game and the tests play the same match: rush = double energy for both, heavy = thick walls
+export function twist(G,tw){if(tw==='rush')G.rate=G.rate.map(q=>q/2);if(tw==='heavy')for(const w of G.w){w.hp=w.mx=Math.round(w.mx*1.4)}G.tw=tw||'';return G}
 export function freeCast(G,x,y){const k=G.free;if(!k||G.over||G.tb||!onBoard(x,y))return false;G.free='';G.z.push({k,s:0,x,y,t:.7,m:mul(Math.max(1,G.TL[0])),id:G.id++});G.kd[G.id-1]=k;G.ev.push({e:'cast',k,s:0,x,y});return true}
 const all=G=>[...G.u,...G.w].filter(o=>o.hp>0);
-function add(G,k,s,x,y,dl=0){const d=K[k],m=mul(G.L[s][k])*(G.E?.[s]?.includes(k)?1.1:1);G.kd[G.id]=k;G.u.push({id:G.id++,k,s,x:clamp(x,14,W-14),y:clamp(y,24,H-12),hp:d.hp*m,mx:d.hp*m,m,rad:d.rad,cd:.05,in:.38+dl+(d.dig?1.1:0),dig:d.dig?1:0,n:0,slow:0,fz:0,st:0,run:0,tk:k==='gaff'?.4:1.2,wd:k==='aegis'?ab(G,s,'aegis'):0,bl:d.bl,tok:d.tok,sh:0,used:0,born:G.t2||0,dash:0,ang:s?0:Math.PI,mv:0,at:0})}
+export const eff=(G,s,k)=>mul(G.L[s][k])*(G.E?.[s]?.includes(k)?1.1:1);
+function add(G,k,s,x,y,dl=0){const d=K[k],m=eff(G,s,k);G.kd[G.id]=k;G.u.push({id:G.id++,k,s,x:clamp(x,14,W-14),y:clamp(y,24,H-12),hp:d.hp*m,mx:d.hp*m,m,rad:d.rad,cd:.05,in:.38+dl+(d.dig?1.1:0),dig:d.dig?1:0,n:0,slow:0,fz:0,st:0,run:0,tk:k==='gaff'?.4:1.2,wd:k==='aegis'?ab(G,s,'aegis'):0,bl:d.bl,tok:d.tok,sh:0,used:0,born:G.t2||0,dash:0,ang:s?0:Math.PI,mv:0,at:0})}
 const onBoard=(x,y)=>Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=360&&y>=0&&y<=520;
-export function canDrop(G,s,k,x,y){if(!K[k]||!onBoard(x,y))return false;if(K[k].spell)return true;if(Math.abs(y-R)<32)return false;if(K[k].dig)return true;if(s===0){if(y>=R+32)return true;const l=x<180?0:1;return G.w[3+l].hp<=0&&y>=150}if(y<=R-32)return true;return G.w[x<180?0:1].hp<=0&&y<=370}
+export const heroUp=(G,s,k)=>!!K[k]?.hero&&G.u.some(u=>u.s===s&&u.k===k&&u.hp>0);
+export function canDrop(G,s,k,x,y){if(!K[k]||!onBoard(x,y)||heroUp(G,s,k))return false;if(K[k].spell)return true;if(Math.abs(y-R)<32)return false;if(K[k].dig)return true;if(s===0){if(y>=R+32)return true;const l=x<180?0:1;return G.w[3+l].hp<=0&&y>=150}if(y<=R-32)return true;return G.w[x<180?0:1].hp<=0&&y<=370}
 // every check happens before anything is spent or recorded
 export function play(G,s,i,x,y){if(!G||(s!==0&&s!==1)||!Number.isInteger(i)||i<0||i>3||!onBoard(x,y))return false;
  const k=G.hand[s][i],d=K[k];if(!d||G.tb||G.over||G.en[s]<d.c||!canDrop(G,s,k,x,y))return false;
  if(d.bl){const w=G.w.find(w=>w.hp>0&&Math.hypot(w.x-x,w.y-y)<w.rad+14);if(w){y=w.y-(s?-1:1)*(w.rad+20);if(!canDrop(G,s,k,x,y))return false}}
  if(!G.sim){(G.seen??=[new Set,new Set])[s].add(k);if(!d.spell)(G.ln??=[[0,0],[0,0]])[s][x<180?0:1]++}
  if(s)G.lastL=x<180?0:1;G.en[s]-=d.c;G.hand[s][i]=G.dq[s].shift();G.dq[s].push(k);
- if(d.spell){G.z.push({k,s,x,y,t:k==='meteor'?.7:k==='bramble'?.3:.2,m:mul(G.L[s][k]),id:G.id++});G.kd[G.id-1]=k;G.ev.push({e:'cast',k,s,x,y})}
+ if(d.spell){G.z.push({k,s,x,y,t:k==='meteor'?.7:k==='bramble'?.3:.2,m:eff(G,s,k),id:G.id++});G.kd[G.id-1]=k;G.ev.push({e:'cast',k,s,x,y})}
  else{const n=d.num||1;for(let j=0;j<n;j++)add(G,k,s,x+(n>1?[-12,12,0][j]:0),y+(n>1?[-8,-8,11][j]:0),j*.08);G.ev.push({e:'spawn',k,s,x,y})}return true}
 function wake(G,c){c.on=1;c.cd=2.5;G.ev.push({e:'wake',s:c.s,x:c.x,y:c.y})}
 function hurt(G,o,d,s,by,blast){if(o.hp<=0)return;if(!o.tw){if(G.u.some(g=>g.sh>0&&g.s===o.s&&Math.hypot(g.x-o.x,g.y-o.y)<DOME))d*=.5;if(o.fz>0&&blast!==2)d*=1.5}if(o.wd>0){const b=Math.min(o.wd,d);o.wd-=b;d-=b;if(o.wd<=0){G.ev.push({e:'ward',x:o.x,y:o.y,s:o.s,u:o.tw?0:o.id});if(o.k==='aegis'){o.rage=1;au(G,o.s,'aegis')}}}const r=Math.min(o.hp,d);o.hp-=d;{const k=G.kd[by];if(k&&!JOB[k])did(G,s,k,r)}if(o.tw&&!o.s){const k=G.kd[by]||(blast?'spell':'');if(k)G.tk[k]=(G.tk[k]||0)+r}G.dealt[s]+=r;G.ev.push({e:'hurt',id:o.id,x:o.x,y:o.y,d,s:o.s,tw:o.tw});
@@ -97,7 +105,7 @@ function goal(G,u){const e=G.w.filter(w=>w.s!==u.s),l=u.x<180?0:1,t=e[l].hp>0?e[
 function sep(A,dt){const U=A.filter(u=>u.hp>0&&!u.tw&&!(u.in>0)&&!u.leap&&!u.pull&&!u.dig),f=Math.min(1,dt*10);for(let i=0;i<U.length;i++){const a=U[i];for(let j=i+1;j<U.length;j++){const b=U[j];if(a.bl&&b.bl)continue;const dx=b.x-a.x,dy=b.y-a.y,r=(a.rad+b.rad)*.72,d2=dx*dx+dy*dy;if(d2>=r*r)continue;const d=Math.sqrt(d2),nx=d>.01?dx/d:(a.id<b.id?1:-1),ny=d>.01?dy/d:0,o=(r-d)*f,ma=a.bl?1e9:a.rad*a.rad,mb=b.bl?1e9:b.rad*b.rad,wa=mb/(ma+mb),wb=ma/(ma+mb);if(!a.bl){a.x=clamp(a.x-nx*o*wa,12,348);a.y-=ny*o*wa}if(!b.bl){b.x=clamp(b.x+nx*o*wb,12,348);b.y+=ny*o*wb}}}}
 // heroes: one per deck, with a power the player taps (costs energy, then cools down)
 export const heroOf=(G,s)=>G.u.find(u=>u.s===s&&K[u.k].hero&&u.hp>0&&!(u.in>0)&&!u.decoy);
-export function act(G,s){const h=heroOf(G,s);if(!h||h.acd>0)return false;const d=K[h.k];if(G.en[s]<d.ac)return false;G.en[s]-=d.ac;h.acd=d.acd;const m=h.m,foes=G.u.filter(u=>u.s!==s&&u.hp>0&&!u.decoy&&!(u.in>0)&&!u.dig);au(G,s,h.k);
+export function act(G,s){if(!G||G.over||G.tb||(s!==0&&s!==1))return false;const h=heroOf(G,s);if(!h||h.acd>0)return false;const d=K[h.k];if(G.en[s]<d.ac)return false;G.en[s]-=d.ac;h.acd=d.acd;const m=h.m,foes=G.u.filter(u=>u.s!==s&&u.hp>0&&!u.decoy&&!(u.in>0)&&!u.dig);au(G,s,h.k);
  if(h.k==='brine'){let t=foes.filter(u=>!u.tw).sort((a,b)=>Math.hypot(a.x-h.x,a.y-h.y)-Math.hypot(b.x-h.x,b.y-h.y))[0],a=t?Math.atan2(t.x-h.x,t.y-h.y):(s?0:Math.PI);const L=60,x0=h.x,y0=h.y;let x1=clamp(x0+Math.sin(a)*L,14,346),y1=clamp(y0+Math.cos(a)*L,24,H-12);if(Math.abs(y1-R)<28&&Math.abs(x1-LX[x1<180?0:1])>16)y1=R+(y0<R?-30:30);for(const u of foes){if(u.tw||u.bl)continue;const px=u.x-x0,py=u.y-y0,dx=x1-x0,dy=y1-y0,l2=dx*dx+dy*dy||1,t2=clamp((px*dx+py*dy)/l2,0,1),cx=x0+dx*t2,cy=y0+dy*t2;if(Math.hypot(u.x-cx,u.y-cy)<u.rad+h.rad+6){hurt(G,u,ab(G,s,'brine'),s,h.id);u.st=Math.max(u.st,1);const n=Math.hypot(u.x-cx,u.y-cy)||1;u.x=clamp(u.x+(u.x-cx)/n*18+Math.sin(a)*10,12,348);u.y=clamp(u.y+(u.y-cy)/n*18+Math.cos(a)*10,24,H-12)}}h.x=x1;h.y=y1;h.ang=a;G.ev.push({e:'act',k:h.k,id:h.id,x:x0,y:y0,x2:x1,y2:y1,s})}
  else if(h.k==='moss'){const T=foes.filter(u=>Math.hypot(u.x-h.x,u.y-h.y)<135).sort((a,b)=>b.hp-a.hp).slice(0,3);for(const u of T){hurt(G,u,ab(G,s,'moss'),s,h.id);if(!u.tw)u.st=Math.max(u.st,.7)}G.ev.push({e:'act',k:h.k,id:h.id,x:h.x,y:h.y,s,pts:T.map(u=>[u.x,u.y])})}
  else if(h.k==='fang'){const v=ab(G,s,'fang')/100;for(const u of G.u)if(u.s===s&&u.hp>0&&Math.hypot(u.x-h.x,u.y-h.y)<100){u.hst=5;u.hv=v}for(const u of foes){if(u.tw||u.bl)continue;const dx=u.x-h.x,dy=u.y-h.y,z=Math.hypot(dx,dy);if(z<75){const n=z||1;u.x=clamp(u.x+dx/n*24,12,348);u.y=clamp(u.y+dy/n*24,24,H-12);if(Math.abs(u.y-R)<26)u.y=R+(dy>0?28:-28);u.st=Math.max(u.st,.5)}}G.ev.push({e:'act',k:h.k,id:h.id,x:h.x,y:h.y,s})}
@@ -136,7 +144,7 @@ export function score(G,s){let v=0;for(const w of G.w){const q=w.s===s?1:-1,h=Ma
 export function options(G,s){const L=[null],me=s?-1:1,foe=G.u.filter(u=>u.s!==s&&!u.decoy),mine=G.u.filter(u=>u.s===s&&!u.bl),own=y=>(y-R)*me,e=G.w.filter(w=>w.s!==s);
  for(let i=0;i<4;i++){const k=G.hand[s][i],d=K[k];if(G.en[s]<d.c)continue;const add=(x,y)=>{x=clamp(x,16,344);y=clamp(y,24,500);if(canDrop(G,s,k,x,y))L.push([i,x,y])};
   if(d.spell){const c=foe.filter(u=>!(u.in>0)).sort((a,b)=>worth(b)-worth(a)).slice(0,3);for(const u of c)add(u.x,u.y+(u.mv>0&&k!=='frost'?(u.s?1:-1)*K[u.k].sp*.45:0));if(k==='meteor')for(const w of e)if(w.hp>0&&w.hp<w.mx*.3)add(w.x,w.y);continue}
-  if(k==='well'){if(!mine.some(u=>u.k==='well'))add(G.w[s?3:0].hp>0?105:255,R+me*205);continue}
+  if(k==='well'){if(!G.u.some(u=>u.s===s&&u.k==='well'&&u.hp>0))add(G.w[s?3:0].hp>0?105:255,R+me*205);continue}
   const th=foe.filter(u=>own(u.y)>-70).sort((a,b)=>own(b.y)-own(a.y)).slice(0,2);for(const u of th){const l=LX[u.x<180?0:1];add(u.x,R+me*clamp(own(u.y)+(d.rg>30?80:22),36,205));if(d.rg>30||d.bl)add(l*.6+72,R+me*clamp(own(u.y)+60,60,200))}
   if(d.dig)for(const w of e)if(w.hp>0&&!w.big)add(w.x+(w.x<180?14:-14),w.y+me*(w.rad+16));
   if(d.bl)continue;for(const l of[0,1]){add(LX[l],R+me*40);add(LX[l]*.9+18,R+me*(d.tw?190:120));if(e[l].hp<=0)add(LX[l],R-me*55)}
@@ -145,10 +153,22 @@ export function options(G,s){const L=[null],me=s?-1:1,foe=G.u.filter(u=>u.s!==s&
 const LOOK=130,CHUNK=34; // 13 seconds ahead, worked out in small slices so a frame never waits on it
 // in the browser the rival's planning gets at most 2 ms of each frame, so crowded battles stay smooth and taps feel instant
 const NOW=()=>performance.now(),BUD=typeof window!=='undefined'?2:0;
-function ponder(G,s,n){const P=G.plan,t0=BUD&&NOW();while(n-->0&&(!BUD||NOW()-t0<BUD)){if(!P.g){if(P.i>=P.L.length){G.plan=null;if(P.b){const[i,x,y]=P.b;if(G.hand[s][i]===P.h[i])play(G,s,i,x,y)}return}
-  const o=P.L[P.i];P.g=copy(G);P.n=0;if(o&&(G.hand[s][o[0]]!==P.h[o[0]]||!play(P.g,s,...o))){P.g=null;P.i++;continue}P.g.think=[99,99];{P.g.bot=[s===1,s===0];P.g.think[1-s]=.6;P.g.q=Math.max(P.g.q,.8)}}
- const g=P.g;for(let c=CHUNK;c-->0&&P.n<LOOK&&!g.over;P.n++){step(g,.1);g.ev.length=0;if(BUD&&(c&3)===0&&NOW()-t0>BUD)break}
- if(P.n>=LOOK||g.over){const o=P.L[P.i];let v=score(g,s);if(g.over)v+=g.over===(s?'lose':'win')?2e4:-2e4;v+=o?(rnd()-.5)*P.noise+planTaste(G,s,o)+read(G,s,o):(G.en[s]>=9?-450:G.en[s]>=7?-120:P.wait*.4)+planWait(G,s);if(v>P.bs){P.bs=v;P.b=o}P.g=null;P.i++}}}
+// the 2 ms is shared by every fixed tick in one screen frame, not given to each tick
+let W0=0,WU=0;const budget=()=>{const t=NOW();if(t-W0>14){W0=t;WU=0}return Math.max(0,BUD-WU)};
+const alive=G=>G.w.filter(w=>w.hp>0).length;
+// what the rival is allowed to know: the board, energy and cards the player has already shown. The player's real hand and
+// next cards are replaced by a guess built only from cards they have played, padded with the public starter set.
+export function fairView(G,s){const g=copy(G),o=1-s,seen=[...(G.seen?.[o]||[])].filter(k=>K[k]&&!K[k].tok),pool=[...seen,...BASE.filter(k=>!seen.includes(k))].slice(0,8);g.hand[o]=pool.slice(0,4);g.dq[o]=pool.slice(4,8);return g}
+const stat=G=>G.pst??={n:0,fall:0,ms:[]};
+// every option is tried from the same frozen snapshot with the same random numbers, so options are compared fairly
+function ponder(G,s,n){const P=G.plan;if(G.t2-P.t0>4||alive(G)!==P.tw){G.plan=null;stat(G).fall++;return bot(G,s)}
+ const t0=NOW(),lim=BUD?budget():Infinity,r0=rnd;
+ try{while(n-->0&&(!BUD||NOW()-t0<lim)){if(!P.g){if(P.i>=P.L.length){G.plan=null;stat(G).n++;if(P.b){const[i,x,y]=P.b;if(!(G.hand[s][i]===P.h[i]&&play(G,s,i,x,y))){stat(G).fall++;bot(G,s)}}return}
+  const o=P.L[P.i];P.g=copy(P.snap);P.r=mulberry(P.seed);P.n=0;rnd=P.r;const okp=!o||play(P.g,s,...o);rnd=r0;if(!okp){P.g=null;P.i++;continue}P.g.think=[99,99];{P.g.bot=[s===1,s===0];P.g.think[1-s]=.6;P.g.q=Math.max(P.g.q,.8)}}
+ const g=P.g;rnd=P.r;for(let c=CHUNK;c-->0&&P.n<LOOK&&!g.over;P.n++){step(g,.1);g.ev.length=0;if(BUD&&(c&3)===0&&NOW()-t0>lim)break}rnd=r0;
+ if(P.n>=LOOK||g.over){const o=P.L[P.i];let v=score(g,s);if(g.over)v+=g.over===(s?'lose':'win')?2e4:-2e4;v+=o?(rnd()-.5)*P.noise+planTaste(G,s,o)+read(G,s,o):(G.en[s]>=9?-450:G.en[s]>=7?-120:P.wait*.4)+planWait(G,s);if(v>P.bs){P.bs=v;P.b=o}(P.sc??=[]).push(Math.round(v));P.g=null;P.i++}}}finally{rnd=r0;const d=NOW()-t0;if(BUD)WU+=d;const S=stat(G);S.ms.push(d);if(S.ms.length>400)S.ms.shift()}}
+// clears fighters, shots, pending spells, ground effects and any half-made rival plan (tiebreak, revive, exit)
+export function clearCombat(G,keep){if(keep){G.u=G.u.filter(keep)}else G.u=[];G.p=[];G.z=[];G.fi=[];G.plan=null}
 export const boost=G=>G.ot?(G.t<=60?3:2):G.t<=60?2:1;
 function skill(G,o,dt,A){const k=o.k,up=(t,c)=>{if(o.tk<=0){o.tk=t;c()}};
  if(o.bl){o.hp-=dt*o.mx/ab(G,o.s,'mortar')*(k==='well'?28/30:1);if(o.hp<=0){G.ev.push({e:'die',id:o.id,k,x:o.x,y:o.y,s:o.s});return}if(k==='well'&&o.tk<=0){const n=ab(G,o.s,'well');o.tk+=30/n;did(G,o.s,'well',1);G.en[o.s]=Math.min(10,G.en[o.s]+1);au(G,o.s,'well');G.ev.push({e:'mint',id:o.id,x:o.x,y:o.y,s:o.s})}}
@@ -157,7 +177,7 @@ function skill(G,o,dt,A){const k=o.k,up=(t,c)=>{if(o.tk<=0){o.tk=t;c()}};
  else if(k==='morrow')up(ab(G,o.s,'morrow'),()=>{for(const q of[-1,1]){add(G,'imp',o.s,o.x+q*15,o.y+(o.s?9:-9),.35);const u=G.u[G.u.length-1],m=o.m;u.m=m;u.hp=u.mx=K.imp.hp*m}G.ev.push({e:'raise',x:o.x,y:o.y,s:o.s});au(G,o.s,'morrow',2)});
  else if(k==='gaff'&&o.tk<=0){let q=null,m=128;for(const e of A)if(!e.tw&&!e.bl&&!e.decoy&&!e.leap&&e.s!==o.s&&e.hp>0&&e.in<=0&&e.k!=='grimm'){const z=dist(e,o);if(z>34&&z<m){m=z;q=e}}if(q){o.tk=6;const a=Math.atan2(q.x-o.x,q.y-o.y);let x=o.x+Math.sin(a)*(o.rad+q.rad+3),y=o.y+Math.cos(a)*(o.rad+q.rad+3);if(Math.abs(y-R)<26)x=clamp(x,LX[x<180?0:1]-15,LX[x<180?0:1]+15);q.pull={x0:q.x,y0:q.y,x1:x,y1:y,t:0,by:o.id,st:ab(G,o.s,'gaff')-.15};q.zap=null;o.ang=a;o.at=.35;o.cd=.4;au(G,o.s,'gaff');G.ev.push({e:'hook',id:o.id,to:q.id,x:o.x,y:o.y,x2:q.x,y2:q.y,s:o.s})}}}
 export function step(G,dt){if(G.over)return;if(!G.sim&&G.t<95&&!G.turn){G.turn=1;if(rnd()<.45){G.pl=PLANS[rnd()*PLANS.length|0];G.side=rnd()*2|0}}if(G.tb)G.t=0;else G.t-=dt;G.t2=(G.t2||0)+dt;const x=boost(G);if(!G.sim&&G.bot[1]&&(!G.bot[0]||G.adapt))adapt(G,dt);
- if(!G.tb)for(const s of[0,1]){if(!s&&G.en[0]>=10)G.leak+=dt;G.en[s]=Math.min(10,G.en[s]+dt/G.rate[s]*x*(!s&&G.bst.hot>G.t2?1.6:1)*(s?G.ex||1:1));if(s&&G.t2<G.lag)continue;if(G.plan&&G.plan.s===s){ponder(G,s,G.fast||1);continue}if(G.bot[s]&&(G.think[s]-=dt)<0){G.think[s]=((s?Math.max(.25,2.1-1.85*G.q):.5)+rnd()*(s?Math.max(.4,1.6-1.2*G.q):.6))*(s?G.tx||1:1);const A=(s?G.A1:G.A0)??(s?clamp((G.q-.12)/.95,0,.8):0);if(rnd()<A&&!G.sim&&!G.plan)G.plan={s,L:options(G,s),h:[...G.hand[s]],i:0,b:null,bs:-1e9,wait:150,noise:420*(1-A)};else bot(G,s)}}
+ if(!G.tb)for(const s of[0,1]){if(!s&&G.en[0]>=10)G.leak+=dt;G.en[s]=Math.min(10,G.en[s]+dt/G.rate[s]*x*(!s&&G.bst.hot>G.t2?1.6:1)*(s?G.ex||1:1));if(s&&G.t2<G.lag)continue;if(G.plan&&G.plan.s===s){ponder(G,s,G.fast||1);continue}if(G.bot[s]&&(G.think[s]-=dt)<0){G.think[s]=((s?Math.max(.25,2.1-1.85*G.q):.5)+rnd()*(s?Math.max(.4,1.6-1.2*G.q):.6))*(s?G.tx||1:1);const A=(s?G.A1:G.A0)??(s?clamp((G.q-.12)/.95,0,.8):0);if(rnd()<A&&!G.sim&&!G.plan)G.plan={s,L:options(G,s),h:[...G.hand[s]],i:0,b:null,bs:-1e9,wait:150,noise:420*(1-A),snap:fairView(G,s),seed:rnd()*4294967296>>>0,t0:G.t2||0,tw:alive(G)};else bot(G,s)}}
  const A=all(G);sep(A,dt);for(const u of A)if(u.acd>0)u.acd-=dt;for(const s of[0,1])if(G.bot[s]&&!G.sim)heroBrain(G,s);
  for(const o of A){if(o.hp<=0)continue;if(o.fz>0){o.fz-=dt;continue}if(o.st>0){o.st-=dt;continue}o.cd-=dt;
   if(o.tw){
@@ -205,4 +225,4 @@ export function step(G,dt){if(G.over)return;if(!G.sim&&G.t<95&&!G.turn){G.turn=1
  if(a||b)G.over=a&&b?'draw':a?'lose':'win';
  else if(G.ot&&df&&!G.tb)G.over=df>0?'win':'lose',G.why='First tower in overtime wins it.';
  else if(G.tb){const d=dt*260,alive=G.w.filter(w=>w.hp>0);for(const w of alive)w.hp-=d;const L=s=>Math.min(...alive.filter(w=>w.s===s).map(w=>w.hp)),l0=L(0),l1=L(1);if(Math.min(l0,l1)<=0){G.over=Math.abs(l0-l1)<1?'draw':l0>l1?'win':'lose';G.why='Decided by tiebreaker: the weakest surviving tower fell first.'}}
- else if(G.t<=0){if(df)G.over=df>0?'win':'lose',G.why='Time ran out with more crowns on one side.';else if(!G.ot){G.ot=1;G.t=OVER;G.ev.push({e:'ot'})}else{const a=G.w.filter(w=>w.hp>0);G.tb=1;G.t=0;G.u=[];G.p=[];G.z=[];for(const w of a)w.on=1;G.ev.push({e:'tb'})}}}
+ else if(G.t<=0){if(df)G.over=df>0?'win':'lose',G.why='Time ran out with more crowns on one side.';else if(!G.ot){G.ot=1;G.t=OVER;G.ev.push({e:'ot'})}else{const a=G.w.filter(w=>w.hp>0);G.tb=1;G.t=0;clearCombat(G);for(const w of a)w.on=1;G.ev.push({e:'tb'})}}}
