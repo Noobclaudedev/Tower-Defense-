@@ -11,7 +11,7 @@ ok(M.saveProblem(null)!==''&&M.saveProblem('x')!==''&&M.saveProblem([1])!=='','r
  ok(s.dly&&s.dly.n===5&&s.dly.c===0,'old pop-up streak day 4 carries into the one schedule as day 5, nothing granted');ok(M.saveProblem(s)==='','migrated save passes the checks');
  const t=JSON.parse(JSON.stringify(s));M.migrate(t);ok(JSON.stringify(t)===JSON.stringify(s),'migrating twice changes nothing')}
 {const s=good();s.dly={d:1,n:3,c:1};M.migrate(s);ok(s.dly.n===3,'an existing Rewards-tab schedule is kept as it is')}
-{const s=good();s.inbox=[{id:'a',o:{coins:1}},{nope:1},null];s.v=13;delete s.v;s.v=12;M.migrate(s);ok(s.inbox.length===1,'broken inbox entries dropped, good ones kept')}
+{const s=good();s.inbox=[{id:'a',t:1,seq:[1,1,1,1],o:{coins:1,gems:0,xp:0,wild:0,shd:0,cards:{},bst:'',bst2:''}},{nope:1},null];s.v=13;delete s.v;s.v=12;M.migrate(s);ok(s.inbox.length===1,'broken inbox entries dropped, good ones kept')}
 // very old save (v6) still migrates
 {const s={v:6,L:9,lv:{grimm:3},st:{1:3,2:3,3:2,4:1,5:1,6:2,7:1,8:1},coins:500};M.migrate(s);ok(M.saveProblem(s)===''&&s.L===9&&s.deck.length===8,'a version 6 save migrates and passes')}
 // decks

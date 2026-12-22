@@ -275,3 +275,9 @@ Ads: /tmp/rec/build_ads2.py (Ad_D_whitepaper best). Source recording upload Reco
 - Pass C: QA tools qa_campaign.mjs (realistic, seeded), qa_sweep_old.mjs (old mode seeded), qa_climb.mjs (free climb). Results in qa/. No balance changes: L50 boss skill ease tested and reverted (deck is the cause; owner decision). Free climbs reach 60 with no boosters.
 - Pass D: test_layout.py 5 sizes clean; Skip/title overlap fixed. Frame work median 0.20 / 99% 5.9 ms.
 - Tests: npm test (guards, saves, fairness), test_app.py flow 19/19 (exits non-zero on failure), test_inbox.py 17/17. CHANGES.md has the full write-up.
+
+## Version 35 — Dec 21 (ChatGPT art + red-team delta, applied on v34)
+- 36 illustrated portraits (6 fighters x default + 5 outfits), 3/4/5-star chest sprites, vault background, reward icons (art/portraits, art/chests, art/reward_*). Embedded via build defines HD_ART/HD_CHESTS. Page about 10 MB.
+- persistence.js commitSave (main first, backups best-effort); claimInbox candidate-then-commit; stricter save and replay-snapshot checks; visual-refresh.css; review.html is local-only (not in dist).
+- Checked here: npm test 3/3, test:integrity 68/68, flow 19/19, inbox all, 0 console errors, layout 5 sizes clean, v12 save keeps level 23. sim.js unchanged.
+- Open items from their report: durable transactions for every earn/spend (P0), deeper backup fuzzing, planner snapshot consistency, real-device performance with the 10 MB page.

@@ -1,0 +1,69 @@
+PASS current empty and healthy migrated saves validate
+PASS rejects null coins
+PASS rejects missing coins
+PASS rejects fractional levels
+PASS rejects fractional stars
+PASS rejects missing owned cards
+PASS rejects null inventory
+PASS rejects missing reward sequence
+PASS rejects negative reward amount
+PASS rejects null reward XP
+PASS rejects unknown booster
+PASS rejects unknown reward card
+PASS rejects duplicate inbox ID
+PASS invalid replay falls back to a valid deterministic rival
+PASS failed primary write keeps inbox and balances exactly unchanged
+PASS retry commits once; second claim cannot pay again
+PASS backup quota failure cannot block a valid primary write
+PASS NaN cannot become null in persisted currency
+PASS grimm portrait is 512 × 512 WebP
+PASS kage portrait is 512 × 512 WebP
+PASS havoc portrait is 512 × 512 WebP
+PASS volt portrait is 512 × 512 WebP
+PASS bone portrait is 512 × 512 WebP
+PASS aegis portrait is 512 × 512 WebP
+PASS built offline page embeds portraits and no external game script
+PASS 3 star shut sprite is 512px transparent WebP
+PASS 3 star shut sprite included in build
+PASS 3 star open sprite is 512px transparent WebP
+PASS 3 star open sprite included in build
+PASS 4 star shut sprite is 512px transparent WebP
+PASS 4 star shut sprite included in build
+PASS 4 star open sprite is 512px transparent WebP
+PASS 4 star open sprite included in build
+PASS 5 star shut sprite is 512px transparent WebP
+PASS 5 star shut sprite included in build
+PASS 5 star open sprite is 512px transparent WebP
+PASS 5 star open sprite included in build
+PASS grimm gild is a distinct native 512px WebP
+PASS grimm frost is a distinct native 512px WebP
+PASS grimm lava is a distinct native 512px WebP
+PASS grimm void is a distinct native 512px WebP
+PASS grimm champ is a distinct native 512px WebP
+PASS kage gild is a distinct native 512px WebP
+PASS kage frost is a distinct native 512px WebP
+PASS kage lava is a distinct native 512px WebP
+PASS kage void is a distinct native 512px WebP
+PASS kage champ is a distinct native 512px WebP
+PASS havoc gild is a distinct native 512px WebP
+PASS havoc frost is a distinct native 512px WebP
+PASS havoc lava is a distinct native 512px WebP
+PASS havoc void is a distinct native 512px WebP
+PASS havoc champ is a distinct native 512px WebP
+PASS volt gild is a distinct native 512px WebP
+PASS volt frost is a distinct native 512px WebP
+PASS volt lava is a distinct native 512px WebP
+PASS volt void is a distinct native 512px WebP
+PASS volt champ is a distinct native 512px WebP
+PASS bone gild is a distinct native 512px WebP
+PASS bone frost is a distinct native 512px WebP
+PASS bone lava is a distinct native 512px WebP
+PASS bone void is a distinct native 512px WebP
+PASS bone champ is a distinct native 512px WebP
+PASS aegis gild is a distinct native 512px WebP
+PASS aegis frost is a distinct native 512px WebP
+PASS aegis lava is a distinct native 512px WebP
+PASS aegis void is a distinct native 512px WebP
+PASS aegis champ is a distinct native 512px WebP
+PASS bad optional cosmetic and selected map state is repaired
+68 passed

@@ -90,15 +90,46 @@ export const bump=(S,k,n=1)=>{for(const q of quests(S))if(q.k===k)q.n=Math.min(Q
 export const stars=S=>Object.values(S.st).reduce((a,b)=>a+b,0);
 // old saves: keep every level, star, coin and upgrade; work out XP and unlocks from what was already beaten
 // v34 save checks. A save is usable only if its core progress is sound. Small damage is repaired; progress is never invented.
-const okN=v=>v==null||Number.isFinite(v)&&v>=0,isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
-export function saveProblem(o){if(!isObj(o))return'not a save';if(!Number.isInteger(o.L)||o.L<1||o.L>MAXL)return'map level';if(!isObj(o.lv))return'card levels';if(Object.values(o.lv).some(v=>!Number.isFinite(v)||v<1||v>TOP))return'a card level';if(!isObj(o.st))return'stars';if(Object.values(o.st).some(v=>!Number.isFinite(v)||v<0||v>3))return'a star count';for(const k of['coins','gems','xp','wild','shd'])if(!okN(o[k]))return k;if(o.inbox!=null&&!Array.isArray(o.inbox))return'reward inbox';return''}
+const okN=v=>v==null||Number.isFinite(v)&&v>=0,isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o),count=v=>Number.isSafeInteger(v)&&v>=0,card=k=>KEYS.includes(k);
+const cardCounts=o=>isObj(o)&&Object.entries(o).every(([k,v])=>card(k)&&count(v));
+export function inboxEntryOK(x){
+ if(!isObj(x)||typeof x.id!=='string'||!x.id||!Number.isInteger(x.t)||x.t<1||x.t>5||!Array.isArray(x.seq)||x.seq.length!==TAPS||!isObj(x.o))return false;
+ let prev=x.t;for(const n of x.seq){if(!Number.isInteger(n)||n<prev||n>Math.min(5,prev+1))return false;prev=n}
+ const o=x.o;return ['coins','gems','xp','wild','shd'].every(k=>count(o[k]))&&cardCounts(o.cards)&&['bst','bst2'].every(k=>o[k]===''||Object.hasOwn(BOOST,o[k]));
+}
+export function saveProblem(o){
+ if(!isObj(o))return'not a save';if(!Number.isInteger(o.L)||o.L<1||o.L>MAXL)return'map level';
+ if(!isObj(o.lv))return'card levels';if(Object.entries(o.lv).some(([k,v])=>!card(k)||!Number.isInteger(v)||v<1||v>TOP))return'a card level';
+ if(!isObj(o.st))return'stars';if(Object.entries(o.st).some(([k,v])=>!/^\d+$/.test(k)||+k<1||+k>MAXL||!Number.isInteger(v)||v<0||v>3))return'a star count';
+ for(const k of['coins','gems','xp','wild','shd'])if(!okN(o[k])||(o.v>=13&&!count(o[k])))return k;
+ if(o.inbox!=null&&!Array.isArray(o.inbox))return'reward inbox';
+ if(o.v>=13){
+  if(!Array.isArray(o.got)||!o.got.every(card))return'owned cards';
+  if(!Array.isArray(o.deck))return'deck';
+  if(!cardCounts(o.sh)||!cardCounts(o.dry))return'card counters';
+  if(!isObj(o.bst)||Object.entries(o.bst).some(([k,v])=>!Object.hasOwn(BOOST,k)||!count(v)))return'boosters';
+  if(!Array.isArray(o.inbox)||!o.inbox.every(inboxEntryOK)||new Set(o.inbox.map(x=>x.id)).size!==o.inbox.length)return'reward inbox';
+ }
+ return''
+}
 export const deckOk=(d,owned)=>Array.isArray(d)&&d.length===8&&new Set(d).size===8&&d.every(k=>K[k]&&!K[k].tok&&(!owned||owned.includes(k)))&&d.filter(k=>K[k].hero).length<=1;
 // keep every valid card already in the deck, then fill from owned cards, one hero at most
 export function fixDeck(d,owned){const o=[];let h=0;for(const k of[...(Array.isArray(d)?d:[]),...BASE,...owned]){if(o.length>=8)break;if(!K[k]||K[k].tok||!owned.includes(k)||o.includes(k))continue;if(K[k].hero){if(h)continue;h=1}o.push(k)}return o}
 export function migrate(S){const g=toV7(S);if(S.v<8){S.v=8;S.mus=true;S.fit={};S.fitOwn=[];S.tow='stone';S.towOwn=['stone'];S.emo=['gg','lol'];S.bst={full:1,hot:1,ward:1,free:1};S.str={d:0,n:0};S.decks=[[...S.deck],null,null];S.dk=0;S.tut=Object.keys(S.st).length?1:0}if(S.v<9){S.v=9;const E={mad:300,cry:300,fire:600,clap:600,skull:900,crown:1500};for(const e of S.emo||[])S.coins+=E[e]||0;delete S.emo;S.cnt={};S.med={};S.stat={m:S.wins||0,w:S.wins||0,tw:0,cs:0,run:0,best:0,use:{}}}if(S.v<10){S.v=10;S.wild=0;S.dd={d:0,n:0};S.troph=[];S.gateFrom=S.L;for(let i=5;i<S.L;i+=5)if(S.st[i])S.troph.push(i);const T={wood:1,silver:2,gold:3,royal:4,star:3};S.oldDrops=(S.slots||[]).map(c=>T[c.t]||1);delete S.slots;delete S.cy}for(const l in UNLOCK)if(+l<S.L&&S.got&&!S.got.includes(UNLOCK[l])){S.got.push(UNLOCK[l]);S.sh[UNLOCK[l]]=(S.sh[UNLOCK[l]]||0)+2}
- if(S.v<12){S.v=12;S.evo=S.evo||[];S.shd=S.shd||0;S.aq=S.aq||{};S.aqt=S.aqt||{};S.dmgN=S.dmgN||0}if(S.v<13)toV13(S);if(S.v<11){S.v=11;for(const l in UNLOCK)if(+l<S.L&&!S.got.includes(UNLOCK[l])){S.got.push(UNLOCK[l]);S.sh[UNLOCK[l]]=(S.sh[UNLOCK[l]]||0)+2}}return g}
+ if(S.v<12){S.v=12;S.evo=S.evo||[];S.shd=S.shd||0;S.aq=S.aq||{};S.aqt=S.aqt||{};S.dmgN=S.dmgN||0}if(S.v<13)toV13(S);if(S.v<11){S.v=11;for(const l in UNLOCK)if(+l<S.L&&!S.got.includes(UNLOCK[l])){S.got.push(UNLOCK[l]);S.sh[UNLOCK[l]]=(S.sh[UNLOCK[l]]||0)+2}}// Normalize optional containers (also repairs partial older backups without touching earned progress).
+ for(const k of ['fit','cnt','med','aq','aqt','rd'])if(!isObj(S[k]))S[k]={};
+ for(const k of ['fitOwn','troph','evo'])if(!Array.isArray(S[k]))S[k]=[];
+ if(!Array.isArray(S.towOwn))S.towOwn=['stone'];if(!Array.isArray(S.skins))S.skins=[0];if(!Array.isArray(S.decks))S.decks=[[...S.deck],null,null];
+ if(!isObj(S.stat))S.stat={m:S.wins||0,w:S.wins||0,tw:0,cs:0,run:0,best:0,use:{}};
+ if(!isObj(S.stat.use))S.stat.use={};
+ if(!['stone','gold','night','candy'].includes(S.tow))S.tow='stone';
+ if(!Number.isInteger(S.cur)||S.cur<1||S.cur>MAXL)S.cur=S.L;
+ if(!Number.isInteger(S.skin)||S.skin<0||S.skin>12)S.skin=0;
+ for(const k in S.fit)if(!card(k)||!['gild','frost','lava','void','champ'].includes(S.fit[k]))delete S.fit[k];
+ if(!count(S.wins))S.wins=0;
+ return g}
 // v13 (game v34): reward inbox, one daily schedule, frontier losses kept apart from replays, replay snapshots
-function toV13(S){S.v=13;if(!Array.isArray(S.inbox))S.inbox=[];S.inbox=S.inbox.filter(x=>isObj(x)&&x.id&&isObj(x.o));
+function toV13(S){S.v=13;if(!Array.isArray(S.inbox))S.inbox=[];S.inbox=S.inbox.filter(inboxEntryOK);
  // the old pop-up streak (S.str) and the Rewards-tab schedule (S.dly) become one: keep whichever is further along, grant nothing
  if(!isObj(S.dly)&&isObj(S.str)&&S.str.n){S.dly={d:0,n:S.str.n%7+1,c:0}}if(isObj(S.str))S.str.old=1;
  if(!isObj(S.rd))S.rd={};
@@ -137,7 +168,8 @@ export const passDays=()=>30-Math.floor(Date.now()/864e5)%30;
 // ---- one match setup, shared by the game and the tests (v34, RT-03/RT-07). Pure: pass a save-like object.
 const deckAvg=S=>(S.deck||[]).reduce((n,k)=>n+lv(S,k),0)/8;
 // the rival for level i. A beaten level replays the exact rival it was beaten against (S.rd); older saves fall back to S.rl.
-export function levelInfo(S,i){const V=levelDef(i,i===S.L?(S.fail||0):0),rd=S.rd&&S.rd[i],r=S.rl&&S.rl[i];
+const validReplay=r=>isObj(r)&&Number.isFinite(r.e)&&r.e>=1&&r.e<=TOP&&Number.isFinite(r.q)&&r.q>=0&&r.q<=2&&deckOk(r.deck)&&Array.isArray(r.evo)&&r.evo.every(card)&&isObj(r.elv)&&r.deck.every(k=>Number.isInteger(r.elv[k])&&r.elv[k]>=1&&r.elv[k]<=TOP);
+export function levelInfo(S,i){const V=levelDef(i,i===S.L?(S.fail||0):0),raw=S.rd&&S.rd[i],rd=validReplay(raw)?raw:null,r=Number.isFinite(S.rl?.[i])&&S.rl[i]>=1&&S.rl[i]<=TOP?S.rl[i]:null;
  if(rd&&Array.isArray(rd.deck)){V.e=rd.e;V.q=rd.q;V.deck=[...rd.deck];V.evo=[...(rd.evo||[])];V.tw=rd.tw||'';V.elv=rd.elv||null}
  else if(r!=null)V.e=r;else if(i<S.L)V.e=Math.round(V.e*10)/10;else{try{V.e=rivalLv(V,deckAvg(S))}catch{}}
  V.fix=!!rd||r!=null||i<S.L;return V}

@@ -26,5 +26,5 @@ const ICO0={shard:sv('<defs><linearGradient id="is1" x1="0" y1="0" x2="1" y2="1"
 let UID=0;const uq=t=>{const n=++UID;return t.replace(/id="(\w+)"/g,`id="$1_${n}"`).replace(/url\(#(\w+)\)/g,`url(#$1_${n})`)};
 const live=o=>Object.defineProperties({},Object.fromEntries(Object.keys(o).map(k=>[k,{get:()=>uq(o[k]),enumerable:true}])));
 // v33: booster art from the shop mockup, used in menus, shop, pass and reward screens
-const BART={full:'full_start',hot:'fast_energy',ward:'tower_shield',free:'free_meteor'};for(const k in BART)BICO0[k]=`<span class="ar ar-${BART[k]}"></span>`;
+const BART={full:'full_start',hot:'reward_fast',ward:'tower_shield',free:'free_meteor'};for(const k in BART)BICO0[k]=`<span class="ar ar-${BART[k]}"></span>`;
 export const BICO=live(BICO0),ICO=live(ICO0);

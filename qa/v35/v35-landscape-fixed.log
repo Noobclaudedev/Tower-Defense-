@@ -1,0 +1,5 @@
+PASS 844x390 Skip does not overlap the chest title
+PASS 844x390 summary shows 12 correctly laid-out tiles and Continue
+PASS 844x390 both booster images have dimensions and embedded art
+PASS 844x390 fixture reward credited once rather than left pending
+all passed

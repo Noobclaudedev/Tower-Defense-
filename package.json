@@ -9,7 +9,9 @@
     "test:browser": "python3 test_app.py flow && python3 test_inbox.py && python3 test_layout.py",
     "qa": "node qa_campaign.mjs --levels 1-60 --n 6",
     "qa:old": "node qa_sweep_old.mjs 10 1-60",
-    "qa:climb": "node qa_climb.mjs 2 60"
+    "qa:climb": "node qa_climb.mjs 2 60",
+    "test:integrity": "node test_v35.mjs",
+    "test:visual": "python3 test_visual_v35.py"
   },
   "keywords": [],
   "author": "",
