@@ -1,0 +1,5 @@
+{"environment":"Playwright Chromium, simulated phone, software WebGL, files served from local disk. Not a real iPhone or a real network.",
+ "page_bytes":{"v38":10018752,"v39":5161028,"v39_gzip6":2737711,"v38_gzip6":6420088,"v39_hd_files":"42 files, 3.6 MB, loaded when first shown (portraits) or in the background (chests)"},
+ "startup_ms_local":{"v38":[9419,9424],"v39":[10674,9560],"note":"No local difference: local disk is instant and startup here is dominated by software-WebGL warm-up. The smaller page should help on a real network; not measured."},
+ "card_tap_ms_p50":{"v38":7.4,"v39":[2.3,3.5],"note":"the hidden 3D model is no longer rebuilt on each tap"},
+ "saves_per_30_card_taps":{"v38":0,"v39":0}}

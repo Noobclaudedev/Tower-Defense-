@@ -6,12 +6,13 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node test_guards.mjs && node test_saves.mjs && node test_fairness.mjs && node test_fuzz.mjs",
-    "test:browser": "python3 test_app.py flow && python3 test_inbox.py && python3 test_tx.py && python3 test_v38.py && python3 test_layout.py",
+    "test:browser": "python3 test_app.py flow && python3 test_inbox.py && python3 test_tx.py && python3 test_v38.py && python3 test_v39.py && python3 test_layout.py",
     "qa": "node qa_campaign.mjs --levels 1-60 --n 6",
     "qa:old": "node qa_sweep_old.mjs 10 1-60",
     "qa:climb": "node qa_climb.mjs 2 60",
     "test:integrity": "node test_v35.mjs",
-    "test:visual": "python3 test_visual_v35.py"
+    "test:visual": "python3 test_visual_v35.py",
+    "build:offline": "BUNDLE=1 node build.mjs"
   },
   "keywords": [],
   "author": "",

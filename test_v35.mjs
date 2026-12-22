@@ -26,14 +26,16 @@ for(const k of ['grimm','kage','havoc','volt','bone','aegis']){
  const m=await sharp('art/portraits/'+k+'.webp').metadata();
  test(k+' portrait is 512 × 512 WebP',()=>{assert.equal(m.width,512);assert.equal(m.height,512);assert.equal(m.format,'webp')});
 }
-test('built offline page embeds portraits and no external game script',()=>{const out=fs.readFileSync('dist/index.html','utf8');for(const k of ['grimm','kage','havoc','volt','bone','aegis'])assert(out.includes(fs.readFileSync('art/portraits/'+k+'.webp').toString('base64')));assert(!out.includes('src="game-v35.js"'))});
+// v39: art may be embedded (BUNDLE=1) or shipped as a byte-identical versioned file in dist/hd that the page names
+const inBuild=(out,file)=>{const buf=fs.readFileSync(file);if(out.includes(buf.toString('base64')))return true;const base=file.split('/').pop().slice(0,-5);return fs.existsSync('dist/hd')&&fs.readdirSync('dist/hd').some(f=>f.startsWith(base+'.')&&out.includes('hd/'+f)&&fs.readFileSync('dist/hd/'+f).equals(buf))};
+test('built offline page embeds portraits and no external game script',()=>{const out=fs.readFileSync('dist/index.html','utf8');for(const k of ['grimm','kage','havoc','volt','bone','aegis'])assert(inBuild(out,'art/portraits/'+k+'.webp'));assert(!out.includes('src="game-v35.js"'))});
 for(const tier of [3,4,5])for(const state of ['shut','open']){
  const file='art/chests/'+tier+'-'+state+'.webp',m=await sharp(file).metadata(),stat=await sharp(file).stats();
  test(tier+' star '+state+' sprite is 512px transparent WebP',()=>{assert.equal(m.width,512);assert.equal(m.height,512);assert(m.hasAlpha);assert.equal(stat.channels[3].min,0);assert.equal(stat.channels[3].max,255)});
- const built=fs.readFileSync('dist/index.html','utf8');test(tier+' star '+state+' sprite included in build',()=>assert(built.includes(fs.readFileSync(file).toString('base64'))));
+ const built=fs.readFileSync('dist/index.html','utf8');test(tier+' star '+state+' sprite included in build',()=>assert(inBuild(built,file)));
 }
 for(const k of ['grimm','kage','havoc','volt','bone','aegis'])for(const fit of ['gild','frost','lava','void','champ']){
- const path='art/portraits/'+k+'-'+fit+'.webp',m=await sharp(path).metadata();test(k+' '+fit+' is a distinct native 512px WebP',()=>{assert.equal(m.width,512);assert.equal(m.height,512);assert.equal(m.format,'webp');assert.notDeepEqual(fs.readFileSync(path),fs.readFileSync('art/portraits/'+k+'.webp'));assert(fs.readFileSync('dist/index.html','utf8').includes(fs.readFileSync(path).toString('base64')))});
+ const path='art/portraits/'+k+'-'+fit+'.webp',m=await sharp(path).metadata();test(k+' '+fit+' is a distinct native 512px WebP',()=>{assert.equal(m.width,512);assert.equal(m.height,512);assert.equal(m.format,'webp');assert.notDeepEqual(fs.readFileSync(path),fs.readFileSync('art/portraits/'+k+'.webp'));assert(inBuild(fs.readFileSync('dist/index.html','utf8'),path))});
 }
 test('bad optional cosmetic and selected map state is repaired',()=>{const S=fresh();S.fit={grimm:'invalid'};S.cur=0;S.skin=99;S.tow='bad';M.migrate(S);assert.deepEqual(S.fit,{});assert.equal(S.cur,S.L);assert.equal(S.skin,0);assert.equal(S.tow,'stone')});
 console.log(n+' passed');

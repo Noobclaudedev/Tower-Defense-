@@ -23,19 +23,18 @@ def f(pg):
     item=s['inbox'][0]
     # 2. close before opening
     reload();s=S();ok(s['gems']==g0-12 and len(s['inbox'])==1 and s['inbox'][0]['id']==item['id'],'after closing before opening: gems spent once, same drop still waiting')
-    ok(E("()=>document.querySelector('#rev').className.includes('chest')"),'the waiting drop opens by itself on restart')
+    E("()=>{__t.openInbox('one');0}");pg.wait_for_timeout(300);ok(E("()=>document.querySelector('#rev').className.includes('chest')"),'the waiting drop is still there after a restart and opens from Rewards (v39: drops wait instead of popping open)')
     # 3. close after two taps: same drop, same contents (no reroll)
     pg.click('#rev');pg.wait_for_timeout(150);pg.click('#rev');pg.wait_for_timeout(150);reload();s=S()
     ok(len(s['inbox'])==1 and json.dumps(s['inbox'][0]['o'],sort_keys=True)==json.dumps(item['o'],sort_keys=True),'after two taps and a restart: contents unchanged')
     # 4. open fully
-    coins0=s['coins'];pg.click('#skp');pg.wait_for_timeout(400);s=S()
+    E("()=>{__t.openInbox('one');0}");pg.wait_for_timeout(300);coins0=s['coins'];pg.click('#skp');pg.wait_for_timeout(400);s=S()
     ok(len(s['inbox'])==0 and s['coins']==coins0+item['o']['coins'],'opening credits the coins once and empties the inbox')
     reload();s2=S();ok(s2['coins']==s['coins'] and len(s2['inbox'])==0,'restart after opening: nothing granted twice')
     # 5. three queued drops, then a restart before any opens
     E("()=>{__t.openChest(1,'t');__t.openChest(2,'t');__t.openChest(3,'t');0}");reload();s=S();tot=sum(x['o']['coins'] for x in s['inbox']);c0=s['coins']
     ok(len(s['inbox'])==3,'three queued drops all survive a restart')
-    for _ in range(3):
-        pg.click('#skp');pg.wait_for_timeout(300);pg.click('#rev');pg.wait_for_timeout(300);pg.click('#rev');pg.wait_for_timeout(300)
+    E("()=>{__t.openInbox('all');0}");pg.wait_for_timeout(500);clear()
     s=S();ok(len(s['inbox'])==0 and s['coins']>=c0+tot,'all three open, each credited once')
     # 6. season carry-over: every carried drop, not just the biggest
     E("()=>{const S=__t.save;S.pcar=[{drop:2},{drop:2},{drop:3},{coins:50}];__t.passCarry();0}");s=S()

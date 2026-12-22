@@ -291,3 +291,6 @@ Ads: /tmp/rec/build_ads2.py (Ad_D_whitepaper best). Source recording upload Reco
 
 ## Version 38 — Dec 22 (ChatGPT v37 report core pass)
 - tx() skips unchanged writes; Deck/Rewards no tab swipe, one-finger swipes, off-board touches ignored; battle start = booster use + save.am marker in one tx, unsettled match refunds boosters on restart (owner policy), quit counts boosters used, comeback drop in the result save; 3D drawing skipped behind full menu panels (hid3/cover3). See CHANGES_v38.md, qa/v38.
+
+## Version 39 — Dec 22 (ChatGPT v38 review)
+- amOk/tidy for save.am; launch intent; settled() and unsaved() result gate; revive gems in the note and refunded (owner); pointer-id drags; snapshot checks am id + EVT; HD art split to dist/hd (BUNDLE=1 for offline); lazy Deck 3D model; Open all / Open one in Rewards (#ibr), drops wait, Play again skips openings. See CHANGES_v39.md, qa/v39.
