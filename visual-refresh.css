@@ -159,3 +159,121 @@ body[data-t=C] #sheet nav button i.ci{width:24px;height:24px}
 @media(orientation:portrait){body[data-t=C] #sheet:not(.deck-preview-open){top:max(82px,calc(env(safe-area-inset-top) + 64px))}}
 /* Replacement mode favors visibility of all eight targets over portrait height. */
 #tC.deck-swapping #deck-scroll #ros button{aspect-ratio:1.25;min-height:64px}
+
+/* V40 menu polish: native DOM text, one palette, and an opacity-only 200ms transition.
+   Preserve illustrated cards, rarity, resource colours, and battle styling. */
+:root{
+ --menu-bg:#0b1226;--menu-panel:#152142;--menu-edge:#3a4d70;
+ --menu-text:#f4f7ff;--menu-muted:#b8c5db;--menu-accent:#83e36c;
+ --menu-action-text:#102510;--menu-ease:cubic-bezier(.2,.7,.25,1);
+ --menu-time:200ms;
+}
+:is(#home,#pause,#again,#end,#sts,#cfm,#rev,#demo){
+ --disp:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ font-family:var(--disp);color:var(--menu-text);
+}
+:is(#home,#pause,#again,#end,#sts,#cfm,#rev,#demo) *{
+ font-family:var(--disp)!important;
+ -webkit-font-smoothing:antialiased;
+}
+:is(#home,#pause,#again,#end,#sts,#cfm,#rev,#demo) :is(h1,h2,h3,button,summary){font-weight:750!important;letter-spacing:normal}
+:is(#home,#pause,#again,#end,#sts,#cfm,#rev,#demo) :is(h1,h2,h3){font-style:normal;line-height:1.15;overflow-wrap:anywhere}
+:is(#home,#pause,#again,#end,#sts,#cfm,#rev,#demo) :is(button,summary){touch-action:manipulation}
+#sheet,#sheet nav,#sts,#cfm .bx,#pause .bx,#again .bx,#end .bx{
+ background:var(--menu-bg)!important;border-color:var(--menu-edge)!important;
+ box-shadow:0 8px 24px #0007!important;
+}
+#sheet nav{height:56px!important;padding:4px!important;gap:4px!important;border-radius:12px!important}
+#sheet nav button{height:46px!important;border:1px solid var(--menu-edge)!important;border-radius:9px!important;background:var(--menu-panel)!important;color:var(--menu-muted)!important;box-shadow:none!important;font-size:10px!important;line-height:1.15!important}
+#sheet nav button i.ci{width:24px;height:24px}
+#sheet nav button[aria-current=page]{border:1px solid var(--menu-accent)!important;background:#233c2c!important;color:var(--menu-text)!important;box-shadow:inset 0 -2px 0 var(--menu-accent)!important}
+#home>header{background:var(--menu-bg)!important;border-bottom:1px solid var(--menu-edge)}
+#home .pl,#home #plv,#home .ic,#home #how,#ldt,#shp button,#bsh button,#tws button,#deck-actions,#cfm .bx{
+ background:var(--menu-panel)!important;border-color:var(--menu-edge)!important;box-shadow:none!important;color:var(--menu-text);
+}
+#tws button[data-t][aria-pressed=true],#tws button[aria-pressed=true],#dks button[aria-pressed=true]{border-color:var(--menu-accent)!important}
+#bts button{border-color:var(--menu-edge)!important;background:var(--menu-panel)!important;box-shadow:none!important}
+#bts button[aria-pressed=true]{border-color:var(--menu-accent)!important;box-shadow:inset 0 0 0 1px var(--menu-accent)!important;transform:none}
+#tB .lh #ls,#ver,#bsh button div span,#cfm .kk,#cfm .ds{color:var(--menu-muted)!important}
+:is(#home,#pause,#again,#end,#sts,#cfm) .cta,#home #go{
+ background:var(--menu-accent)!important;color:var(--menu-action-text)!important;border:1px solid var(--menu-accent)!important;
+ box-shadow:inset 0 -2px 0 #10251038!important;text-shadow:none!important;
+}
+:is(#home,#pause,#again,#end,#sts,#cfm) .alt,#home #pnx,#home #upg{
+ background:var(--menu-panel)!important;color:var(--menu-text)!important;border:1px solid var(--menu-edge)!important;box-shadow:none!important;
+}
+:is(#home,#pause,#again,#end,#sts,#cfm,#rev,#demo) button{
+ transition:background-color var(--menu-time) var(--menu-ease),border-color var(--menu-time) var(--menu-ease),filter var(--menu-time) var(--menu-ease),opacity var(--menu-time) var(--menu-ease)!important;
+}
+@media(hover:hover){:is(#home,#pause,#again,#end,#sts,#cfm,#rev,#demo) button:not(:disabled):hover{filter:brightness(1.12)}}
+:is(#home,#pause,#again,#end,#sts,#cfm,#rev,#demo) :is(button,summary,[role=button]):focus-visible{
+ outline:2px solid var(--menu-accent)!important;outline-offset:-3px!important;
+}
+:is(#home,#pause,#again,#end,#sts,#cfm,#rev,#demo) button:not(:disabled):active{
+ transform:none!important;filter:brightness(.83);transition-duration:0ms!important;
+}
+:is(#home,#pause,#again,#end,#sts,#cfm,#rev,#demo) button:disabled{
+ opacity:.55!important;filter:saturate(.35);cursor:not-allowed;box-shadow:none!important;transform:none!important;
+}
+/* A selected panel becomes interactive synchronously; no animation timers or forced reflow. */
+@keyframes menu-enter{from{opacity:.72}to{opacity:1}}
+body[data-t=B] #tB,body[data-t=C] #tC,body[data-t=P] #tP,body[data-t=R] #tR,body[data-t=S] #tS{
+ animation:menu-enter var(--menu-time) var(--menu-ease);
+}
+body[data-m=home] #home,body[data-m=pause] #pause,body[data-m=again] #again,body[data-m=end] #end,#sts:not([hidden]),#cfm:not([hidden]){
+ animation:menu-enter var(--menu-time) var(--menu-ease);
+}
+#end .bx,#pause .bx,#again .bx{animation:none!important}
+#cfm,#sts,#pause,#again,#end{transition-property:opacity,display;transition-duration:var(--menu-time);transition-timing-function:var(--menu-ease);transition-behavior:allow-discrete}
+#cfm[hidden],#sts[hidden],body:not([data-m=pause]) #pause,body:not([data-m=again]) #again,body:not([data-m=end]) #end{
+ opacity:0;pointer-events:none;
+}
+#cfm:not([hidden]),#sts:not([hidden]),body[data-m=pause] #pause,body[data-m=again] #again,body[data-m=end] #end{opacity:1}
+#home #go b{font-style:normal!important;font-size:clamp(20px,5.5vw,26px)!important;font-weight:800!important}
+#home #go::before{display:none}
+#home #bts button small,#home #shp button b,#home #tws button b{white-space:normal;overflow-wrap:anywhere;line-height:1.15!important}
+#home #deck-actions button{line-height:1.15!important}
+#home #deck-actions #up{font-size:clamp(11px,3.1vw,14px)!important}
+#home #deck-actions #us,#home #deck-actions #wa{font-size:clamp(11px,3vw,14px)!important}
+#home #tC .card-cost{font-weight:800}
+#home #tC .card-level{font-weight:750}
+#home #gear,#home .snd{min-width:44px;min-height:44px}
+@media(max-width:380px){#home #gear,#home .snd{min-width:38px;min-height:38px}}
+/* The chest canvas has additional vertical headroom but the same width/art scale.
+   No CSS squash/overshoot or offscreen drop: the renderer alone moves the lid. */
+#rev.chest .cb{overflow:visible;margin:0;filter:none;position:relative}
+#rev.chest .cb canvas.ch{width:clamp(220px,90vw,440px)!important;height:auto!important;max-height:none;aspect-ratio:480/550;filter:none}
+#rev.chest .cb.drop,#rev.chest .cb.tp,#rev.chest .cb.opd,#rev.chest.shk .rin{animation:none!important;transform:none!important}
+#rev.chest .cb.drop::before{inset:0;transform:none;opacity:.42;background:radial-gradient(ellipse,color-mix(in srgb,var(--a) 70%,#fff),transparent 70%)}
+#rev.chest .cb.opd::before{opacity:.7;transition:opacity var(--menu-time) var(--menu-ease)}
+#rev.chest:has(#chc) .rin{overflow:visible;gap:clamp(4px,1vh,8px)}
+#rev.chest:has(#chc) .rin>h2{font-size:clamp(22px,7vw,34px);line-height:1.15;padding:8px 18px}
+#rev.chest:has(#chc) .skp{top:max(12px,env(safe-area-inset-top))!important}
+@media(max-height:670px){#rev.chest .cb canvas.ch{width:clamp(200px,70vw,300px)!important}}
+@media(orientation:landscape) and (max-height:540px){#rev.chest .cb canvas.ch{width:calc(28dvh * 480 / 440)!important;max-height:none;height:auto!important}#rev.chest:has(#chc) .rin>h2{font-size:24px;padding:4px 16px}}
+@media(prefers-reduced-motion:reduce){
+ :is(#home,#pause,#again,#end,#sts,#cfm,#rev,#demo),:is(#home,#pause,#again,#end,#sts,#cfm,#rev,#demo) *{animation:none!important;transition:none!important}
+}
+#home #deck-actions #up .deck-price .cn::before{width:12px;height:12px;margin:0;vertical-align:top}
+#sheet nav button.dot::after{font-weight:750!important;min-width:18px;width:auto;height:18px;padding:0 4px;border-radius:10px}
+/* Unify the remaining rewards/season surfaces; rarity and resource icons keep their colours. */
+#home :is(#dly,.rt,.psh,.pnb,.rn,.q,.xc,.dtd,.mr,.tog,#cdd,.gr>div){
+ background:var(--menu-panel)!important;border:1px solid var(--menu-edge)!important;box-shadow:none!important;color:var(--menu-text);
+}
+#home #dly .dd>div{background:var(--menu-bg);border:1px solid var(--menu-edge);border-radius:8px;font-weight:650}
+#home #dly .dd span{flex-direction:column;gap:3px}
+#home #dly .dd .on,#home :is(.rn.due,.xc.rdy,.mr.due){border-color:var(--menu-accent)!important;background:#233c2c!important;color:var(--menu-text)!important;box-shadow:none!important;animation:none!important}
+#home :is(.psh,.pnb,.rt) b{color:var(--menu-text)!important}
+#home :is(.psh,.pnb,.rt,.rn,.dtd,.mr,.xc) :is(small,span){color:var(--menu-muted)}
+#home :is(.evt,.rt) button{background:var(--menu-accent)!important;color:var(--menu-action-text)!important;border-color:var(--menu-accent)!important}
+#campaign-head>div{background:var(--menu-bg);border-radius:8px;padding:3px 7px;box-shadow:0 2px 8px #0005}
+#campaign-head h2{color:var(--menu-text);text-shadow:none}
+#campaign-progress{color:var(--menu-muted)}
+#home #cmp div span{white-space:normal;overflow-wrap:normal;line-height:1.15!important;text-align:center;font-weight:650!important}
+#home #cmp em strong{font-weight:750!important}
+#home :is(#shp button b,#bsh button b,#tws button b,#deck-actions #up,#dly .dh b){font-weight:750!important}
+#home .evt .evp{background:var(--menu-accent)!important;color:var(--menu-action-text)!important;box-shadow:none!important;font-weight:750!important}
+#home .rt .ri.star{color:var(--gold)!important}
+:is(#home,#pause,#again,#end,#sts,#cfm) .cta.poor{
+ background:var(--menu-panel)!important;color:var(--menu-muted)!important;border-color:var(--menu-edge)!important;box-shadow:none!important;filter:none!important
+}

@@ -1,0 +1,25 @@
+PASS 390x844 C rapid selection, nav fits, system font
+PASS 390x844 P rapid selection, nav fits, system font
+PASS 390x844 R rapid selection, nav fits, system font
+PASS 390x844 S rapid selection, nav fits, system font
+PASS 390x844 B rapid selection, nav fits, system font
+PASS 390x844 rapid modal close
+PASS 390x844 rapid Enter confirms once
+PASS 390x844 no exceptions
+PASS 320x568 C rapid selection, nav fits, system font
+PASS 320x568 P rapid selection, nav fits, system font
+PASS 320x568 R rapid selection, nav fits, system font
+PASS 320x568 S rapid selection, nav fits, system font
+PASS 320x568 B rapid selection, nav fits, system font
+PASS 320x568 rapid modal close
+PASS 320x568 rapid Enter confirms once
+PASS 320x568 no exceptions
+PASS 844x390 C rapid selection, nav fits, system font
+PASS 844x390 P rapid selection, nav fits, system font
+PASS 844x390 R rapid selection, nav fits, system font
+PASS 844x390 S rapid selection, nav fits, system font
+PASS 844x390 B rapid selection, nav fits, system font
+PASS 844x390 rapid modal close
+PASS 844x390 rapid Enter confirms once
+PASS 844x390 no exceptions
+24/24 passed

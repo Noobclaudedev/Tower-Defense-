@@ -294,3 +294,6 @@ Ads: /tmp/rec/build_ads2.py (Ad_D_whitepaper best). Source recording upload Reco
 
 ## Version 39 — Dec 22 (ChatGPT v38 review)
 - amOk/tidy for save.am; launch intent; settled() and unsaved() result gate; revive gems in the note and refunded (owner); pointer-id drags; snapshot checks am id + EVT; HD art split to dist/hd (BUNDLE=1 for offline); lazy Deck 3D model; Open all / Open one in Rewards (#ibr), drops wait, Play again skips openings. See CHANGES_v39.md, qa/v39.
+
+## Version 39 polish — Dec 22 (ChatGPT return)
+- Smoother 200 ms opacity-only tab and panel transitions, 56 px nav, new menu palette, native system font for menus (replaces Lilita One there), chest opening never cut off (taller stage, foot-aligned frames, lid-only rotation, particles kept on screen). game.js, visual-refresh.css. See CHANGES_v39_polish.md, qa/polish. Kept our vercel.json (hd cache rule).
