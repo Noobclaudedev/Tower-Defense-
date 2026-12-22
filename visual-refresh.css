@@ -285,3 +285,63 @@ body[data-m=home] #home,body[data-m=pause] #pause,body[data-m=again] #again,body
 #gpu-recovery h2{font:800 23px/1.15 system-ui,sans-serif}
 #gpu-recovery p{color:#b8c5db;line-height:1.4}
 #gpu-recovery .cta{background:#83e36c!important;color:#102510!important;font:750 17px/1.2 system-ui,sans-serif!important;min-height:44px}
+
+/* V40 reward reveal: art-forward, explicit actions, no full-screen flash. */
+#rev.chest{--reward:var(--a);grid-template-rows:minmax(0,1fr) auto;align-content:stretch;gap:8px;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#rev.chest .vault-backdrop{opacity:.52}
+#rev.chest::before{background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--a) 12%,transparent),transparent 64%);box-shadow:inset 0 0 70px #080b14;z-index:0}
+#rev.chest .rin{align-content:center;width:min(100%,600px);min-height:0;gap:8px;padding:44px 4px 8px}
+#rev.chest .rin>h2{font:400 clamp(24px,6vw,42px)/1.12 'Lilita One',system-ui,sans-serif!important;letter-spacing:.01em;box-shadow:none;background:none;border:0;padding:0 8px;color:#fff3d9}
+#rev.chest .cb{margin:0}
+#rev.chest .cb canvas.ch{width:min(88vw,440px,calc((100dvh - 250px) * 480 / 550))!important;max-width:100%;height:auto!important;aspect-ratio:480/550}
+#rev.chest .tl{font:700 14px/1.2 system-ui,sans-serif!important;color:#f5dfbc;background:none;padding:0}
+#rev.chest .charge{display:flex;gap:6px;width:min(210px,75%);height:6px}
+#rev.chest .charge i{flex:1;background:#71809b55;border-radius:4px;transition:background-color .18s}
+#rev.chest .charge i.lit{background:var(--a);box-shadow:0 0 10px color-mix(in srgb,var(--a) 65%,transparent)}
+#rev.chest .skp{min-height:44px;padding:0 12px;font-size:13px!important;background:#11192de8;box-shadow:0 2px 6px #0006}
+#rev.chest .tc{width:min(100%,380px);min-height:52px;border-radius:12px;background:linear-gradient(#a5f17b,#70cf4d);color:#12280d;border:1px solid #b5ff92;box-shadow:0 4px 0 #39792b,0 8px 20px #0007;font:400 20px/1.1 'Lilita One',system-ui,sans-serif!important;text-shadow:none;cursor:pointer}
+#rev.chest .tc:disabled{opacity:.65;cursor:wait}
+#rev.chest[data-save-blocked] .tc{background:#ffd28a;color:#2d2111}
+#rev.chest[data-phase=reward] .rin{gap:8px}
+#rev.chest .reveal-count{margin:0;font:700 13px/1.2 system-ui,sans-serif;color:#e9d6b1;letter-spacing:.04em}
+#rev.chest[data-phase=reward] .one{isolation:isolate;position:relative;min-height:0;width:min(80vw,380px);height:min(34dvh,300px);animation:reward-rise .18s ease-out both}
+#rev.chest .reward-halo{position:absolute;z-index:-1;inset:-12%;background:radial-gradient(ellipse,color-mix(in srgb,var(--reward) 50%,transparent),transparent 67%);pointer-events:none}
+#rev.chest[data-phase=reward] .one .bigc{width:auto;height:100%;aspect-ratio:.79;max-width:100%;border-radius:14px}
+#rev.chest[data-phase=reward] .one .bigc img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#rev.chest[data-phase=reward] .one .bigc b{display:none}
+#rev.chest[data-phase=reward] .one :is(.reward-icon,.bt2){width:auto;height:90%;aspect-ratio:1;border:0;background:transparent;box-shadow:none}
+#rev.chest[data-phase=reward] .amt{font:400 clamp(34px,9vw,58px)/1 'Lilita One',system-ui,sans-serif!important;color:#ffe2a1;animation:none}
+#rev.chest[data-phase=reward] .reward-title{font-size:clamp(21px,6vw,32px)!important}
+#rev.chest .sb2{margin:0;font-size:14px}
+#rev.chest .spoils-meta{font:700 13px/1.2 system-ui,sans-serif;color:#f6dca8;margin:0}
+#rev.chest.summary .rin{align-content:start;overflow:auto;padding:10px 5px 5px}
+#rev.chest.summary .spoils-heading h2{font:400 clamp(23px,6vw,34px)/1.1 'Lilita One',system-ui,sans-serif!important;border:0;background:transparent;box-shadow:none;padding:0}
+#rev.chest.summary .spoils-heading{gap:5px}
+#rev.chest.summary .its{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#rev.chest.summary .it{position:relative;aspect-ratio:.87;min-height:0;height:auto;grid-template-rows:minmax(0,1fr) auto auto;animation:reward-rise .18s ease-out both;animation-delay:var(--d)}
+#rev.chest.summary .it .ready-mark{position:absolute;top:5px;right:5px;background:#8cde64;color:#14321b;border-radius:5px;padding:2px 5px;font-size:12px}
+@keyframes reward-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-height:650px){#rev.chest .rin{gap:5px;padding-top:42px}#rev.chest[data-phase=reward] .one{height:min(33dvh,200px)}#rev.chest.summary .rin{padding-top:6px}}
+@media(orientation:landscape) and (max-height:540px){
+ #rev.chest .rin{padding:0 4px;gap:4px}
+ #rev.chest .cb canvas.ch{width:calc(42dvh * 480 / 550)!important}
+ #rev.chest[data-phase=reward] .one{height:31dvh}
+ #rev.chest[data-phase=reward] .amt{font-size:31px!important}
+ #rev.chest .tc{min-height:44px;font-size:17px!important}
+ #rev.chest.summary .rin{width:min(100%,790px);padding:0 4px}
+ #rev.chest.summary .its{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:90px}
+ #rev.chest.summary .it{height:90px;aspect-ratio:auto;grid-template-rows:44px 17px 12px}
+ #rev.chest .srow i{width:20px;height:20px}
+}
+@media(prefers-reduced-motion:reduce){#rev.chest[data-phase=reward] .one,#rev.chest.summary .it{animation:none!important}}
+/* Pause/settings: keep title and primary actions in view, scroll only options. */
+#pause{overflow:hidden;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#pause .bx{display:flex;flex-direction:column;max-height:100%;margin:auto;gap:8px;padding:14px}
+#pause .bx>h2{flex:none;margin:0;font-size:26px}
+#pause .pause-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 3px 4px;scrollbar-width:thin}
+#pause .tw{flex:none;display:grid;gap:8px;margin:0}
+#pause .tw button{min-height:44px;margin:0}
+/* Keep legacy landscape summary override from shrinking the primary action. */
+#rev.chest.summary .tc{min-height:44px}
+/* Non-modal toasts must not cover the drop title; save failures also have an inline retry. */
+body:has(#rev.chest.on) #note{z-index:6}

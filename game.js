@@ -26,7 +26,7 @@ const okSave=o=>!M.saveProblem(o);
 // No main save at all is simply a new player; a damaged one with no good backup starts fresh and says so.
 let DAMAGED=0;{let got=null;const main=saveStore.getItem('ps-save');for(const k of['ps-save','ps-save-1','ps-save-2','ps-save-3']){try{const o=JSON.parse(saveStore.getItem(k)||'null');if(okSave(o)){got=o;if(k!=='ps-save')save.rescued=k;break}}catch{}}
  if(main&&(!got||save.rescued)){DAMAGED=got?1:2;try{if(saveStore.getItem('ps-save-damaged')!==main)saveStore.setItem('ps-save-damaged',main)}catch{}}if(got)Object.assign(save,got)}
-const VER=39;const AMBAD='am' in save&&!M.amOk(save.am);const GRANT=M.migrate(save);{const ow=M.own(save);if(!M.deckOk(save.deck,ow))save.deck=M.fixDeck(save.deck,ow);if(Array.isArray(save.decks))save.decks=save.decks.map(d=>d&&(M.deckOk(d,ow)?d:M.fixDeck(d,ow)))}hap.on=save.hap!==0;if(save.big)document.documentElement.classList.add('big');
+const VER=40;const AMBAD='am' in save&&!M.amOk(save.am);const GRANT=M.migrate(save);{const ow=M.own(save);if(!M.deckOk(save.deck,ow))save.deck=M.fixDeck(save.deck,ow);if(Array.isArray(save.decks))save.decks=save.decks.map(d=>d&&(M.deckOk(d,ow)?d:M.fixDeck(d,ow)))}hap.on=save.hap!==0;if(save.big)document.documentElement.classList.add('big');
 // repair: if card levels were lost but map progress wasn't, give cards back a fair level for how far the player is
 {const D=save.deck||[],av=D.reduce((n,k)=>n+(save.lv?.[k]||1),0)/(D.length||1);if(save.L>=15&&av<3&&!save.fixLv){const pl=M.levelOf(save.xp||0).l,cap=M.capOf(pl),t=M.RIVAL[Math.min(M.RIVAL.length,save.L)-1]||1;for(const k of M.own(save))save.lv[k]=Math.max(save.lv[k]||1,Math.min(cap,D.includes(k)?t+1:t));save.fixLv=1;try{saveStore.setItem('ps-save',JSON.stringify(save))}catch{}}}save.L=Math.min(M.MAXL,Math.max(save.L,save.st[save.L]?save.L+1:1));
 useSettings(save);const RESC=save.rescued;delete save.rescued;
@@ -569,8 +569,8 @@ const mid=e=>{if(!e)return[innerWidth/2,innerHeight/2];const b=e.getBoundingClie
 const RV=[];function reveal(...a){if(txD&&tx.q){tx.q.push(...a);return}RV.push(...a);if(!RV.on)nextRv()}
 const rar=k=>M.UNLV[k]>=20?'epic':M.UNLV[k]?'rare':'',cardBox=(k,c='')=>`<div class="bigc ${rar(k)} ${c} ${(save.evo||[]).includes(k)?'evo':''}" style="--e:${ROLE[k][0]}"><img alt="" src="${K[k].img}"><b>${K[k].n}</b></div>`;
 const boostTile=b=>`<div class="bt2"><i>${BICO[b]}</i></div>`;
-function nextRv(){const b=$('rev');if(!RV.cur?.step&&DR.on)dropEnd();if(RV.cur?.step?.())return;const e=RV.cur=RV.shift();if(!e){RV.on=0;b.className='scr';if(mode==='home'){mapSig='';paintHome()}return}RV.on=1;RV.t=performance.now();b.className='scr on '+e.type;delete b.dataset.tier;delete b.dataset.saveBlocked;RVT[e.type](e,b);b.classList.add('go')}
-const frame2=(b,h,f='Tap to continue')=>b.innerHTML=`${b.classList.contains('chest')?'<div class="vault-backdrop ar ar-vault_background"></div>':''}<div class="sun"></div><div class="rin">${h}</div><p class="tc">${f}</p>`;
+function nextRv(){const b=$('rev');if(!RV.cur?.step&&DR.on)dropEnd();if(RV.cur?.step?.())return;const e=RV.cur=RV.shift();if(!e){RV.on=0;b.className='scr';if(mode==='home'){mapSig='';paintHome()}return}RV.on=1;RV.t=performance.now();b.className='scr on '+e.type;delete b.dataset.tier;delete b.dataset.saveBlocked;delete b.dataset.phase;RVT[e.type](e,b);b.classList.add('go')}
+const frame2=(b,h,f='Tap to continue')=>b.innerHTML=`${b.classList.contains('chest')?'<div class="vault-backdrop ar ar-vault_background"></div>':''}<div class="sun"></div><div class="rin">${h}</div>${b.classList.contains('chest')?`<button type="button" class="tc" data-reveal-action>${f}</button>`:`<p class="tc">${f}</p>`}`;
 // the drop on the reveal screen: a live 3D box that bounces, shakes harder with each tap and bursts open
 // Reserve vertical space for the full open silhouette at the original artwork scale.
 const CHEST_W=480,CHEST_H=550,CHEST_ART=440*1.04,CHEST_BASE=450;
@@ -605,17 +605,68 @@ const starRow=n=>`<div class="srow">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':
 const medal=n=>`<svg class="md m${n}" viewBox="0 0 40 48" aria-hidden="true"><path class="rb" d="M9 0h9l4 18h-9zM31 0h-9l-4 18h9z"/><circle cx="20" cy="31" r="15"/><circle class="in" cx="20" cy="31" r="11"/><path class="st" d="M20 23l2.500 5.300 5.700.7-4.200 4 1.100 5.700-5.100-2.800-5.100 2.800 1.100-5.700-4.200-4 5.700-.7z"/></svg>`,MN=['','Bronze','Silver','Gold'];
 const RVT={
  medal(e,b){b.style.setProperty('--a',['','#e08a4a','#cfdcf0','#ffd03a'][e.n]);const fl=!(K[e.k].spell||K[e.k].bl);frame2(b,`<p class="kk">${MN[e.n]} medal</p><div class="one mdl">${medal(e.n)}</div><h2>${K[e.k].n}</h2><p class="pill2">${e.n===1?'+200 coins':e.n===2?'A Gold chest':fl?'Champion outfit unlocked':'+30 gems and a Gold chest'}</p>`);setTimeout(()=>{if(RV.cur===e)pop(WW/2,HH*.4,80,e.n===3?GOLDS:CONF,700,{k:'star',z:14})},240);sfx.arm();setTimeout(sfx.win,240);buzz([20,40,60,40,90])},
- chest(e,b){const it=(save.inbox||[]).find(x=>x.id===e.id);if(!it){RV.cur=null;return nextRv()}let s=it.t,taps=0,o,L,i=-2;const C=()=>M.CHEST[s];b.style.setProperty('--a',C().c[0]);b.dataset.tier=s;frame2(b,`<button class="skp" id="skp">Skip</button><h2 id="dn">${C().n}</h2>${starRow(s)}<div class="cb drop"><canvas class="ch" id="chc" width="480" height="550"></canvas></div><p class="tl" id="tl">Tap ${M.TAPS} times</p>`,'Tap the drop');Object.assign(DR,{on:1,s,t:0,open:0,shk:0});sfx.spawn();setTimeout(()=>{if(RV.cur===e){sfx.heavy();pop(...mid(b.querySelector('.cb')),16,['#fff8',C().c[0]],260)}},330);
-  const fill=()=>{o=it.o;s=it.seq[it.seq.length-1]??s;const up=credit(it);if(!up){b.dataset.saveBlocked='1';b.querySelector('.tc').textContent='Save unavailable · tap to retry';return false}delete b.dataset.saveBlocked;RV.push(...up.map(l=>({type:'lvl',l})));
-   L=[{h:`<div class="lone reward-icon"><span class="ar ar-reward_coins"></span></div>`,n:'+'+fmt(o.coins),s:'Coins',c:GOLDS,k:'coin'}];if(o.gems)L.push({h:`<div class="lone reward-icon"><span class="ar ar-reward_gems"></span></div>`,n:'+'+o.gems,s:'Gems',c:['#b8ffe6','#35e0a1','#fff'],k:'star'});if(o.wild)L.push({h:`<div class="lone reward-icon wild-icon">${ICO.wild}</div>`,n:'+'+o.wild,label:'Wild copies',s:'Wild copies, for any card',c:['#ffffff','#c9b8ff','#ff9ad8'],k:'star',r:'epic'});if(o.shd)L.push({h:`<div class="lone reward-icon"><span class="ar ar-reward_shards"></span></div>`,n:'+'+o.shd,label:'Evo shards',s:'Evolution shards',c:['#fff','#ff9ad8','#ffd23a'],k:'star',r:'epic'});
-   for(const k in o.cards){const l=lvOf(k),n=M.copyCost(l),q=save.sh[k]||0;L.push({h:cardBox(k,'flip'),n:'+'+o.cards[k],label:K[k].n,s:l>=TOP?'Max level':`${q} / ${n} copies`,bar:Math.min(1,q/(n||1)),full:q>=n&&l<TOP,c:[ROLE[k][0],'#fff','#ffe14a'],k:'star',r:rar(k)})}for(const q of[o.bst,o.bst2])if(q)L.push({h:boostTile(q),n:'+1',label:M.BOOST[q].n,s:M.BOOST[q].n,c:['#ff9ad0','#fff','#b07cff'],k:'star'});return true};
-  e.step=()=>{if(taps<M.TAPS){taps++;const was=s;s=it.seq[taps-1]??s;b.style.setProperty('--g',taps);{const cb=b.querySelector('.cb');for(const[el,c]of[[cb,'tp'],[b,'shk']]){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}}DR.shk=.35+taps*.17;buzz(15+taps*10);noise(.18,600+taps*400,.06+taps*.025,0,1,'bandpass',900+taps*500);const cb=b.querySelector('.cb');pop(...mid(cb),6+taps*4,['#fff',C().c[0]],180+taps*60,{z:7});RV.t=performance.now()-260;
-    if(s>was){DR.s=s;DR.frz=.14;{const cb=b.querySelector('.cb');cb.querySelectorAll('.upg,.urg').forEach(q=>q.remove());cb.insertAdjacentHTML('beforeend',`<i class="urg"></i><b class="upg">${['','','Upgrade!','Big upgrade!','Huge!','LEGENDARY!'][s]}</b>`)}shake=0;b.style.setProperty('--a',C().c[0]);b.dataset.tier=s;b.querySelector('#dn').textContent=C().n;b.querySelector('.srow').outerHTML=starRow(s);b.querySelector(`.srow i:nth-child(${s})`).classList.add('nw');b.classList.remove('fl');void b.offsetWidth;b.classList.add('fl');pop(...mid(cb),40+s*10,[C().c[0],C().c[2],'#fff','#ffe14a'],520,{k:'star',z:12});[523,659,784,1047,1319].slice(0,s).forEach((f,j)=>tone(f,.18,'triangle',.1,f,j*.05));buzz([30,30,60]);RV.t=performance.now()+120}
-    $('tl').textContent=taps<M.TAPS?`${M.TAPS-taps} more`:'Tap to open';return true}
-   i++;if(i===-1){if(!fill()){i=-2;return true}b.querySelector('.tl').textContent='Drop opened';b.querySelector('.tc').textContent='Reveal rewards';DR.open=.001;DR.shk=0;b.classList.add('fl');const cb=b.querySelector('.cb');cb.classList.add('opd');pop(...mid(cb),50+s*18,[C().c[0],C().c[2],'#fff','#ffe14a'],560+s*40,{lift:160,k:'star',z:12});pop(...mid(cb),14+s*6,GOLDS,420,{lift:260,k:'coin',z:13});sfx.chest();buzz(50);RV.t=performance.now()+150;return true}
-   if(i===0)dropEnd();
-   if(i<L.length){const q=L[i];b.classList.remove('fl');frame2(b,`<div class="one ${q.r||''}">${q.h}</div><div class="amt">${q.n}</div><p class="sb2 ${q.full?'ful':''}">${q.full?'Ready to upgrade! ':''}${q.s}</p>${q.bar!==undefined?`<div class="xbar big"><i style="transform:scaleX(${q.bar})"></i></div>`:''}`,`${L.length-i-1} left`);const p=mid(b.querySelector('.one'));if(q.r)b.classList.add('rr');setTimeout(()=>{b.classList.remove('rr');pop(...p,q.r?56:26,q.c,q.r?600:400,{k:q.k,z:q.k==='coin'?13:10});if(q.r){sfx.read();buzz([20,30,50])}},q.r?420:90);sfx.coin(i);RV.t=performance.now()-(q.r?0:250);return true}
-   if(i===L.length){frame2(b,`<div class="spoils-heading"><p class="kk">Rewards secured</p><h2>${C().n}</h2>${starRow(s)}</div><div class="its">${L.map((q,j)=>`<div class="it" style="--d:${j*.045}s">${q.h}<b>${q.n}</b><small>${q.label||q.s}</small></div>`).join('')}</div>`,'Continue');b.classList.add('summary');pop(WW/2,HH*.4,40,CONF,520,{lift:120});sfx.paid();return true}return false}},
+ chest(e,b){
+  const it=(save.inbox||[]).find(x=>x.id===e.id);
+  if(!it){RV.cur=null;return nextRv()}
+  let s=it.t,taps=0,o,L=null,i=-2,timer=0;const C=()=>M.CHEST[s];
+  const tier=()=>{b.style.setProperty('--a',C().c[0]);b.dataset.tier=s};
+  const skip='<button type="button" class="skp" id="skp">Reveal all</button>';
+  const stop=()=>{clearTimeout(timer);timer=0;e.running=false};
+  b.dataset.phase='opening';tier();frame2(b,`${skip}<h2 id="dn">${C().n}</h2>${starRow(s)}<div class="cb drop"><canvas class="ch" id="chc" width="480" height="550"></canvas></div><p class="tl" id="tl" aria-live="polite">Ready to open</p><div class="charge" aria-label="Opening progress">${Array.from({length:M.TAPS},()=>'<i></i>').join('')}</div>`,'Open drop');
+  Object.assign(DR,{on:1,s,t:0,open:0,shk:0,frz:0,pop:0});sfx.spawn();
+  setTimeout(()=>{if(RV.cur===e&&i===-2&&!e.running){sfx.heavy();pop(...mid(b.querySelector('.cb')),16,['#fff8',C().c[0]],260)}},330);
+  const fill=()=>{
+   if(L)return true;
+   o=it.o;const up=credit(it);
+   if(!up){b.dataset.saveBlocked='1';b.querySelector('.tc').textContent='Retry saving';b.querySelector('.tc').disabled=false;return false}
+   delete b.dataset.saveBlocked;s=it.seq[it.seq.length-1]??s;RV.push(...up.map(l=>({type:'lvl',l})));tier();
+   L=[{h:'<div class="lone reward-icon"><span class="ar ar-reward_coins"></span></div>',n:'+'+fmt(o.coins),s:'Coins',c:GOLDS,k:'coin'}];
+   if(o.gems)L.push({h:'<div class="lone reward-icon"><span class="ar ar-reward_gems"></span></div>',n:'+'+o.gems,s:'Gems',c:['#b8ffe6','#35e0a1','#fff'],k:'star'});
+   if(o.wild)L.push({h:`<div class="lone reward-icon wild-icon">${ICO.wild}</div>`,n:'+'+o.wild,label:'Wild copies',s:'Wild copies, for any card',c:['#ffffff','#c9b8ff','#ff9ad8'],k:'star',r:'epic'});
+   if(o.shd)L.push({h:'<div class="lone reward-icon"><span class="ar ar-reward_shards"></span></div>',n:'+'+o.shd,label:'Evolution shards',s:'Evolution shards',c:['#fff','#ff9ad8','#ffd23a'],k:'star',r:'epic'});
+   for(const k in o.cards){const l=lvOf(k),n=M.copyCost(l),q=save.sh[k]||0;L.push({h:cardBox(k,'flip'),n:'+'+o.cards[k],label:K[k].n,s:l>=TOP?'Max level':`${q} / ${n} copies`,bar:Math.min(1,q/(n||1)),full:M.canUp(save,k),c:[ROLE[k][0],'#fff','#ffe14a'],k:'star',r:rar(k)})}
+   for(const q of[o.bst,o.bst2])if(q)L.push({h:boostTile(q),n:'+1',label:M.BOOST[q].n,s:M.BOOST[q].n,c:['#ff9ad0','#fff','#b07cff'],k:'star'});
+   return true
+  };
+  const summary=()=>{
+   if(!fill())return false;
+   stop();dropEnd();RP.length=0;taps=M.TAPS;i=L.length;b.classList.remove('fl','rr','shk');b.dataset.phase='summary';b.classList.add('summary');
+   const ready=L.filter(q=>q.full).length;
+   frame2(b,`<div class="spoils-heading"><p class="kk">Rewards secured</p><h2>${C().n}</h2><p class="spoils-meta">+${o.xp||0} XP${ready?' · '+ready+' upgrade'+(ready===1?'':'s')+' ready':''}</p></div><div class="its">${L.map((q,j)=>`<div class="it" style="--d:${j*.045}s">${q.h}<b>${q.n}</b><small>${q.label||q.s}</small>${q.full?'<span class="ready-mark" aria-label="Upgrade ready">▲</span>':''}</div>`).join('')}</div>`,'Continue');
+   pop(WW/2,HH*.4,30,CONF,350,{lift:100});sfx.paid();RV.t=performance.now()-260;return true
+  };
+  e.skip=()=>{stop();if(!summary()){b.querySelector('.tc').disabled=false;sfx.no()}};
+  e.step=()=>{
+   if(taps<M.TAPS){taps++;const was=s;s=it.seq[taps-1]??s;const cb=b.querySelector('.cb');b.style.setProperty('--g',taps);
+    DR.shk=.25+taps*.14;DR.s=s;buzz(15+taps*10);noise(.14,600+taps*400,.045+taps*.02,0,1,'bandpass',900+taps*500);
+    pop(...mid(cb),8+taps*4,['#fff',C().c[0]],160+taps*35,{z:7});
+    if(s>was){DR.frz=.09;tier();b.querySelector('#dn').textContent=C().n;b.querySelector('.srow').outerHTML=starRow(s);b.querySelector(`.srow i:nth-child(${s})`).classList.add('nw');pop(...mid(cb),18+s*5,[C().c[0],C().c[2],'#fff'],350,{k:'star',z:10});[523,659,784,1047,1319].slice(0,s).forEach((f,j)=>tone(f,.14,'triangle',.07,f,j*.045))}
+    b.querySelectorAll('.charge i').forEach((el,j)=>el.classList.toggle('lit',j<taps));$('tl').textContent=s>was?'Tier upgraded!':taps===M.TAPS?'Ready to reveal':`Opening · ${taps} of ${M.TAPS}`;
+    RV.t=performance.now()-260;return true
+   }
+   if(i===-2){if(!fill())return true;i=-1;b.querySelector('.tl').textContent='Drop opened';b.querySelector('.tc').textContent='Reveal rewards';DR.open=.001;DR.shk=0;const cb=b.querySelector('.cb');cb.classList.add('opd');
+    pop(...mid(cb),28+s*8,[C().c[0],C().c[2],'#fff','#ffe14a'],340+s*30,{lift:100,k:'star',z:10});sfx.chest();buzz(50);RV.t=performance.now();return true
+   }
+   i++;if(i===0)dropEnd();
+   if(i<L.length){const q=L[i];stop();b.dataset.phase='reward';b.classList.remove('fl','rr');b.style.setProperty('--reward',q.c[0]);
+    frame2(b,`${skip}<p class="reveal-count">Reward ${i+1} of ${L.length}</p><div class="one ${q.r||''}"><div class="reward-halo"></div>${q.h}</div><h2 class="reward-title">${q.label||q.s}</h2><div class="amt">${q.n}</div>${q.bar!==undefined?`<p class="sb2 ${q.full?'ful':''}">${q.full?'Upgrade ready · ':''}${q.s}</p><div class="xbar big"><i style="transform:scaleX(${q.bar})"></i></div>`:''}` ,i===L.length-1?'View all rewards':'Next reward');
+    const p=mid(b.querySelector('.one'));pop(...p,q.r?28:16,q.c,280,{k:q.k,z:q.k==='coin'?10:8});if(q.r){sfx.read();buzz([20,30,50])}else sfx.coin(i);
+    RV.t=performance.now()-220;return true
+   }
+   if(i===L.length)return summary();RP.length=0;return false
+  };
+  e.auto=()=>{
+   if(e.running||i!==-2)return false;
+   e.running=true;b.querySelector('.tc').textContent='Opening…';b.querySelector('.tc').disabled=true;
+   const advance=()=>{
+    if(RV.cur!==e||!e.running){stop();return}
+    e.step();
+    if(b.dataset.saveBlocked){stop();return}
+    if(i===-1){timer=setTimeout(()=>{if(RV.cur===e&&e.running)e.step()},calm?60:650);return}
+    timer=setTimeout(advance,calm?30:230)
+   };advance();return true
+  };
+ },
  evo(e,b){b.style.setProperty('--a','#ff6ad5');frame2(b,`<p class="kk">Evolved!</p><div class="one">${cardBox(e.k,'flip')}</div><h2>${K[e.k].n}</h2><p class="ds">10% more health and damage. Ability boost: ${AB[e.k].n.toLowerCase()} +50%.</p>`);setTimeout(()=>{if(RV.cur===e){pop(WW/2,HH*.42,90,['#ff6ad5','#ffd23a','#fff','#8a5cff'],760,{k:'star',z:14});b.classList.remove('fl');void b.offsetWidth;b.classList.add('fl')}},300);sfx.win();buzz([40,40,120])},
  trophy(e,b){b.style.setProperty('--a','#ffc53a');frame2(b,`<p class="kk">Boss trophy</p><div class="one"><div class="tro">${trophySvg(e.i)}</div></div><h2>${M.NAMES[e.i-1]}</h2><p class="ds">Beaten on level ${e.i}. See all your trophies under Medals and stats.</p>`);setTimeout(()=>{if(RV.cur===e)pop(WW/2,HH*.42,90,GOLDS,720,{k:'star',z:14})},250);sfx.win();buzz([40,40,90])},
  card(e,b){b.style.setProperty('--a',ROLE[e.k][0]);frame2(b,`<p class="kk">New card unlocked</p><div class="one ${rar(e.k)||'rare'}">${cardBox(e.k,'flip huge')}</div><p class="rl">${K[e.k].r}, ${K[e.k].c} energy</p><p class="ds"><b>${K[e.k].s}.</b> ${K[e.k].t}</p>`);setTimeout(()=>{if(RV.cur===e)pop(WW/2,HH*.4,70,[ROLE[e.k][0],'#fff','#ffe14a'],680,{k:'star',z:13})},280);sfx.arm();setTimeout(sfx.paid,260);buzz([20,40,60])},
@@ -766,7 +817,14 @@ function openInbox(m){const L=[...(save.inbox||[])];if(!L.length)return;if(m==='
  if(!n){sfx.no();return note('Not saved: this device refused to store it. Your drops are still waiting.')}sfx.paid();paintHome();reveal({type:'sum',n,t,left:L.length-n},...ups.map(l=>({type:'lvl',l})))}
 $('qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;initAudio();claimQuest(+b.dataset.q)};
 const claimQuest=(i,many)=>tx(()=>claimQuest0(i,many));function claimQuest0(i,many){const q=(save.qs||[])[i];if(!q||q.got||!M.QUEST[q.k]||q.n<M.QUEST[q.k][1])return false;q.got=1;save.coins+=M.QUEST[q.k][2];save.gems+=M.QGEM;const up=M.addXp(save,40);if(!many){note(`+${M.QUEST[q.k][2]} coins, +40 XP`);sfx.paid()}const all=save.qs.every(q=>q.got)&&!save.qb;if(all){save.qb=1;save.gems+=M.QBGEM;setTimeout(()=>note(`All quests done: +${M.QBGEM} gems and a 2-star drop`),900)}keep();if(!many)paintHome();if(up.length)reveal(...up.map(l=>({type:'lvl',l})));if(all)openChest(2,'quests');return true}
-$('rev').onclick=ev=>{if(ev.target.closest('#skp')){const e=RV.cur;if(e?.step){const qm=hap.on;hap.on=0;sfx.mute=1;let g=0;while(g++<60){const r=e.step();RV.t=0;if(!r||document.querySelector('#rev .its')||$('rev').dataset.saveBlocked)break}sfx.mute=0;hap.on=qm;$('rev').dataset.saveBlocked?sfx.no():sfx.paid()}return}if(performance.now()-RV.t<420)return;nextRv();if(!RV.on&&RV.after){const f=RV.after;RV.after=null;f()}};
+$('rev').onclick=ev=>{
+ const e=RV.cur;
+ if(ev.target.closest('#skp')&&e?.skip){e.skip();return}
+ if(e?.running)return;
+ if(ev.target.closest('[data-reveal-action]')&&e?.auto&&e.auto())return;
+ if(performance.now()-RV.t<420)return;
+ nextRv();if(!RV.on&&RV.after){const f=RV.after;RV.after=null;f()}
+};
 const openStats=()=>{initAudio();sfx.tap();paintStats();$('sts').hidden=false};$('plv').onclick=openStats;$('plv').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openStats()}});{const msg=t=>$('bkm').textContent=t,copyT=async(t,ok)=>{try{await navigator.clipboard.writeText(t);msg(ok)}catch{$('bkt').value=t;$('bkt').select();msg('Copy the text in the box above.')}};
  $('bkc').onclick=()=>{initAudio();sfx.tap();keep();copyT('PS1.'+btoa(unescape(encodeURIComponent(JSON.stringify(save)))),'Backup code copied. Keep it somewhere safe, like your notes app.')};
  $('lgc').onclick=()=>{initAudio();sfx.tap();copyT(JSON.stringify({game:'Tower Defense',v:VER,player:PL(),map:save.L,cards:Object.fromEntries(owned().map(k=>[k,lvOf(k)])),log:save.log||[]}),`Play log copied (${(save.log||[]).length} matches). Paste it in the chat.`)};
