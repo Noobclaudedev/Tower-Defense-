@@ -288,3 +288,6 @@ Ads: /tmp/rec/build_ads2.py (Ad_D_whitepaper best). Source recording upload Reco
 ## Version 37 — Dec 21 (ChatGPT deck menu return)
 - Deck screen: cards scroll on their own, selected card has a bottom action tray (Watch, Upgrade with cost, Swap), bigger art-first cards (4 deck columns, 3 collection), two-tap swap with a quick Swap button, 3D view collapsed by default (3D view / Hide 3D), deck swaps and deck-slot changes go through tx(). game.js, page.html, visual-refresh.css. See CHANGES_deck_menu.md.
 - Checked: npm test, integrity 68, flow 19/19, tx 11/11, inbox, 0 errors, layout 5 sizes, upgrade from bottom of list without scrolling at 390 and 320.
+
+## Version 38 — Dec 22 (ChatGPT v37 report core pass)
+- tx() skips unchanged writes; Deck/Rewards no tab swipe, one-finger swipes, off-board touches ignored; battle start = booster use + save.am marker in one tx, unsettled match refunds boosters on restart (owner policy), quit counts boosters used, comeback drop in the result save; 3D drawing skipped behind full menu panels (hid3/cover3). See CHANGES_v38.md, qa/v38.
