@@ -345,3 +345,112 @@ body[data-m=home] #home,body[data-m=pause] #pause,body[data-m=again] #again,body
 #rev.chest.summary .tc{min-height:44px}
 /* Non-modal toasts must not cover the drop title; save failures also have an inline retry. */
 body:has(#rev.chest.on) #note{z-index:6}
+
+/* V41: viewport-owned menu layout. Keep the navigation and main actions outside
+   the scroller. No browser chrome assumptions or negative modal offsets. */
+:root{--menu-time:180ms}
+#ver{display:none}
+#sheet{overscroll-behavior:contain}
+#sheet>div{overscroll-behavior:contain;touch-action:pan-y}
+#sheet nav{flex-shrink:0}
+#sheet>#go{display:none}
+body[data-t=B] #sheet>#go{display:flex;flex:none;align-items:center;justify-content:center;min-height:50px;margin:0}
+#home #go .ar{height:32px;width:32px}
+#home #go b{font-size:19px!important}
+#home #mission-actions{margin:4px 0}
+#home #mission-actions button{min-height:44px}
+#home #gear,#home .snd{min-width:44px!important;min-height:44px!important}
+#home #plv{min-height:44px}
+#home #tR .menu-heading{font-size:23px;margin:2px 0 9px}
+#home #cla{background:var(--menu-accent)!important;color:var(--menu-action-text)!important;min-height:44px}
+#home #daily-slot{margin-bottom:9px}
+#home #dly{margin:0}
+#home #dly .dn{color:var(--menu-muted)}
+#home #ex{margin:6px 0 10px}
+#home #tR .lb{margin:12px 0 6px}
+#home #tR button{min-height:44px}
+#home #tR .dd>div{min-width:0}
+#home #tR .dd{gap:3px}
+#home #tR .dd small{font-size:10px}
+#home #tR .dd span{font-size:11px}
+#home #tR .dd img{max-width:100%}
+#home #deck-tools{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:5px;flex:none}
+#home #deck-tools button,#home #buy-copies{border:1px solid var(--menu-edge);border-radius:9px;background:var(--menu-panel);color:var(--menu-text);font-size:13px;min-height:44px;padding:5px}
+#home #deck-tools button[aria-pressed=true]{background:#233c2c;border-color:var(--menu-accent);color:var(--menu-text)}
+#home #deck-tools #next-ready:not(:disabled){color:#b9eea7}
+#home #buy-copies{width:100%;margin:4px 0 0;color:#c6f1ff!important;background:#18374a!important;box-shadow:none!important;font-size:13px!important}
+#home #buy-copies[hidden]{display:none!important}
+#home #up:disabled{opacity:1!important;color:var(--menu-muted)!important}
+#deck-scroll[data-view=deck]  .deck-collection,#deck-scroll:not([data-view]) .deck-collection,#deck-scroll[data-view=collection] .deck-active{display:none}
+#deck-scroll.details-open :is(.deck-active,.deck-collection){display:none}
+#deck-scroll.details-open #cdd{margin:0}
+#deck-scroll #cdd>summary{min-height:44px;text-transform:none}
+#deck-scroll #cdd #ht{display:block}
+#deck-scroll #card-summary{display:none}
+#deck-scroll #cdd #fts{padding-bottom:5px}
+#deck-scroll #cdd #md1{padding:0 3px}
+#deck-scroll #cdd #upv{margin:5px}
+#deck-scroll #ros button{aspect-ratio:.9}
+#deck-scroll #ben button[data-k]{aspect-ratio:.82}
+#deck-scroll #ben .deck-quick-swap{min-height:44px}
+#tC.deck-swapping #deck-tools{display:none}
+#tC.deck-swapping #deck-scroll .deck-active{display:block}
+#tC.deck-swapping #deck-scroll :is(.deck-collection,#cdd){display:none}
+#deck-actions{padding:6px 8px}
+#deck-actions #deck-selected-art{width:40px;height:40px}
+#deck-actions #deck-preview{min-height:44px}
+#deck-actions #hr{font-size:12px}
+#deck-actions #cpy{margin:3px 0}
+#end{overflow:hidden!important;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));}
+body[data-m=end] #end{display:flex;align-items:center;justify-content:center}
+#end .bx{display:flex;flex-direction:column;max-height:100%;min-height:0;overflow:hidden;margin:0!important;padding:12px!important;gap:7px}
+#end .bx #et{flex:none;margin:0!important;font-size:clamp(22px,5vw,32px)!important}
+#end-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;padding:0 3px}
+#end-scroll .dm{margin:0 0 7px}
+#end-scroll #ss{margin:5px 0}
+#end-scroll #ss i{width:clamp(28px,12vw,55px);height:clamp(28px,12vw,55px)}
+#end .tw{flex:none;gap:6px;margin:0}
+#end .tw2{gap:5px}
+#end .tw button{min-height:44px;margin:0;font-size:14px!important;line-height:1.1;padding:6px 4px}
+#end .tw #ag{font-size:18px!important;min-height:48px}
+#again .bx{max-height:calc(100dvh - 20px);margin:10px auto;overflow:auto}
+#pause .bx{min-height:0}
+@media(orientation:portrait){
+  #home>header{height:calc(64px + env(safe-area-inset-top));min-height:0!important;padding:calc(7px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 7px max(8px,env(safe-area-inset-left))!important}
+  body[data-t=R] #sheet,body[data-t=P] #sheet,body[data-t=S] #sheet,body[data-t=C] #sheet:not(.deck-preview-open){top:calc(64px + env(safe-area-inset-top));bottom:0;max-height:none;height:auto;left:0;right:0;width:100%;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:6px;border-radius:0 0 12px 12px}
+  body[data-t=C] #sheet.deck-preview-open{top:clamp(150px,28dvh,250px)}
+  body[data-t=B] #sheet{--campaign-h:clamp(235px,43dvh,360px);height:var(--campaign-h);max-height:none;top:auto;bottom:0;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:6px}
+  body[data-m=home][data-t=B] #map{inset:calc(112px + env(safe-area-inset-top)) 8px calc(clamp(235px,43dvh,360px) + 5px) 8px}
+  #campaign-head{top:calc(65px + env(safe-area-inset-top));left:8px;right:8px}
+  #campaign-head #how{min-height:44px}
+  #campaign-head h2{font-size:18px}
+  #campaign-progress{font-size:11px}
+  #home #tB{padding:0 4px 6px}
+  #home #tB .lh{margin:0 0 4px}
+  #home #tB #mission-brief{margin:0 0 4px}
+  #home #sheet nav{height:54px!important}
+  #home #sheet nav button{height:44px!important}
+  #deck-scroll{padding:0 1px 6px}
+  #deck-scroll #ros{gap:5px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ body[data-t=C] #sheet>#tC{grid-template-rows:auto minmax(0,1fr)}
+ #deck-tools{grid-column:1/-1}
+ #deck-scroll{grid-column:1;min-height:0}
+ #deck-actions{grid-column:2;align-self:end;max-height:100%;overflow:auto}
+ #end .bx{width:min(540px,100%)}
+ #end .tw{grid-template-columns:1fr 1.6fr;align-items:center}
+ #end .tw #ag{min-height:44px}
+}
+@media(orientation:portrait) and (max-height:640px){
+ #deck-scroll .dkh{flex-wrap:nowrap}
+ #deck-scroll #dkl{font-size:13px;display:grid;gap:2px}
+ #deck-scroll .avg{margin:0;font-size:10px}
+ #deck-scroll #ros button{aspect-ratio:1.08;min-height:64px}
+ #deck-scroll #ros .card-title{bottom:17px;font-size:11px}
+ #deck-scroll #ros em{font-size:10px}
+}
+#pause .version-info{font-size:11px;color:var(--menu-muted);margin:6px 0;text-align:center}
+@media(orientation:portrait) and (min-height:740px){
+ #deck-scroll #ros button{aspect-ratio:.74}
+}
