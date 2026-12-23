@@ -1,0 +1,22 @@
+# Tower Defense V40 — Reward experience (first private-playtest pass)
+
+Base: V39 private playability build (preview commit e35ae136ad686f57bedc9392e7f931c705ecec83). Owner feedback: combat 7/10, rewards 2/10, characters 3/10, menus 3/10, return intent 5/10. This pass focuses on rewards and one concrete pause-menu problem, not a whole-game redesign.
+
+## Changes
+- One tap on **Open drop** now animates the existing four predetermined tier steps, opens the chest and reveals its first reward. Manual taps on the chest still work. The **Reveal all** button jumps straight to the summary, including after the first reveal, without replaying every effect or granting twice. All existing drop odds, amounts, saved contents, inbox IDs, level-up rewards and save format stay the same. The actual credit still uses `credit()` / `claimInbox()`; a rejected save leaves the same drop waiting with a Retry saving action. Pending timers are canceled when skipping; the summary can close even if the chest was opened via skip before the four taps.
+- Reward artwork is larger; amounts, item names and progress are clearly labeled. The summary shows XP, existing card portraits and individually affordable upgrade markers (using the same `M.canUp` as Deck). It has its own scrollable content and persistent Continue. The illustrated chest/vault assets stay unchanged and the V39 lid headroom/foot anchor still apply. Effects are bounded and cleared when skipping or leaving a chest, with reduced-motion support. Existing music and sounds remain.
+- Pause/settings scroll only the list of options, keeping the Resume and Quit commands at the bottom. Chest toasts no longer cover the title; unsuccessful storage is communicated by the inline retry button.
+- Version 40 visible branding; optional BUNDLE=1 embeds all HD art and MP3s, so a single HTML file can run without separate assets via a browser that supports WebGL/audio/storage. Normal network builds retain cached external MP3s and HD assets. The Claude app's actual artifact sandbox and physical iPhone still need human verification.
+
+## Rules retained
+No changes to sim.js, meta.js, persistence.js, cards, campaign, economy, costs, AI, save format, or monetization. Do not edit dist directly. No new external dependencies, images or font. All visuals use original project assets.
+
+## Claude handoff
+Use the packaged single-file HTML for an interactive preview if your environment supports it; do not regenerate the game from the text. For source edits use the zip or the Git branch, then `npm ci && npm run build`. `npm run build:offline` emits the single HTML version. Local HTTP server: `python3 -m http.server 8000 --directory dist`. Keep the user's `ps-save` backup before switching origins; a preview domain or Claude may have separate local storage. Request human feedback on rewards, small-screen layouts, touch response and music. Do not promote to production automatically.
+
+## Verification
+- `npm ci`, normal build and BUNDLE=1 build succeeded. Final Node suite: 53 rule/save/fairness checks plus 3,000 corrupt-save cases with zero crashes; 8/8 existing V39 playability checks passed.
+- Browser regression on the first V40 revision after fixing the skip-state bug: 19/19 app flow, 16/16 inbox, 11/11 transaction checks. The final revision adds correct upgrade affordability indicators, transient particle cleanup, a 44px landscape summary CTA and keeps toasts beneath the reward modal.
+- Final focused browser checks: 46/46 across 390×844 and 844×390 normal build; 46/46 across 320×568 and 430×932 self-contained build. Covers all five starting drop tiers, the single-tap opening, direct and mid-opening skip, exact-once saved coin credit, storage refusal and retry, on-screen actions and pause buttons. No page exceptions. A prior landscape pass revealed a 40px legacy minimum-height override; raised to 44px and re-tested.
+- Ten repeated chest openings, eight sampled rendered frames each, checked alpha content remains inside the 480×550 canvas and the rendered canvas stays within a 390×844 viewport (80 frames; 10/10 passed). Test samples actual randomized tier upgrades; the checks are not a substitute for native iPhone rendering or verifying every frame.
+- Chromium/SwiftShader simulated phones, not physical iOS devices. Audio files are included, but sound quality, actual artifact runtime in Claude, physical touch latency, battery and FPS still need playtesting. This pass does not implement new character models or redesign other menus.

@@ -23,7 +23,7 @@ export function musicStyle(){scene.reset=1;mus.mode='';scene()}
 const hype=()=>cfg.mst!=='classic';
 const HMIX={menu:[.34,0,0],battle:[.3,.3,0],hot:[.3,.32,.22],drop:[.3,.34,.4]};
 const stopAll=t=>{if(mus.src){try{mus.src.stop(t)}catch{}mus.src=null;mus.w=-1}if(mus.hs){for(const x of mus.hs)try{x.stop(t)}catch{}mus.hs=null;mus.hk=-1}};
-async function load(url){const b=await(await fetch(url)).arrayBuffer();return await new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))}
+async function load(url){const b=await(await fetch((typeof BUNDLED_AUDIO!=='undefined'&&BUNDLED_AUDIO[url])||url)).arrayBuffer();return await new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))}
 async function scene(){if(!ac||ac.state!=='running')return;const on=cfg.snd&&cfg.mus!==false&&mus.want!=='off',n=ac.currentTime;if(!on){mg.gain.setTargetAtTime(0,n,.12);mus.mode='off';return}
  if(scene.reset){scene.reset=0;stopAll(n+.05)}
  if(hype()){const k=mus.boss?4:mus.ww%4;if(mus.hk!==k){const key='h'+k;if(!bufs[key]){if(bufs[key]===null)return;bufs[key]=null;try{bufs[key]=await Promise.all([0,1,2].map(s=>load(`hype-${k}-${s}.mp3`)))}catch{delete bufs[key];return}for(const q in bufs)if(q!==key&&q[0]==='h'&&bufs[q])delete bufs[q];return scene()}

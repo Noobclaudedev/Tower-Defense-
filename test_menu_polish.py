@@ -12,7 +12,7 @@ def test(pg,w,h):
     E("""()=>{const S=__t.save;S.L=24;S.cur=24;S.tut=1;S.got=Object.values(__t.M.UNLOCK).slice(0,8);__t.home('B');for(let i=0;i<25&&__t.RV.on;i++)__t.nextRv();document.getElementById('note').className=''}""")
     for t,b in [('C','tcd'),('P','tps'),('R','trw'),('S','tsh'),('B','tbt')]:
         valid=E("""([t,b])=>{for(let i=0;i<4;i++){document.getElementById('tbt').click();document.getElementById(b).click();document.getElementById(b).click()}
-        const nav=document.querySelector('#sheet nav'),q=nav.querySelectorAll('[aria-current=page]'),r=nav.getBoundingClientRect(),p=document.getElementById('t'+t);return q.length===1&&q[0].id===b&&getComputedStyle(p).display!=='none'&&r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&getComputedStyle(q[0]).fontFamily.includes('system-ui')&&r.height>=44}""",[t,b])
+        const nav=document.querySelector('#sheet nav'),q=nav.querySelectorAll('[aria-current=page]'),r=nav.getBoundingClientRect(),p=document.getElementById('t'+t);return q.length===1&&q[0].id===(t==='P'||t==='S'?'more-nav':b)&&getComputedStyle(p).display!=='none'&&r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&getComputedStyle(q[0]).fontFamily.includes('system-ui')&&r.height>=44}""",[t,b])
         check(valid,f'{w}x{h} {t} rapid selection, nav fits, system font')
         pg.wait_for_timeout(250)
         if w==390 or (w==320 and t=='C'):

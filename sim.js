@@ -33,6 +33,13 @@ export const KEYS=Object.keys(K).filter(k=>!K[k].tok);
 // what each card is a hard answer to
 export const BEATS={grimm:[],shade:['havoc','grimm'],havoc:['bone'],volt:['bone'],kage:['shade','volt','havoc'],bone:['grimm','kage','gaff','brunt'],meteor:['shade','volt','bone','balm','morrow','mortar'],frost:['bone','kage','brunt'],brunt:['mortar'],balm:[],bramble:['bone','morrow'],gaff:['shade','volt','balm','morrow'],mortar:['bone','morrow'],anthem:[],morrow:['grimm'],well:[],imp:[],spark:['bone','shade','balm'],leech:['well','morrow'],gust:['brunt','kage','colossus','bone'],aegis:['shade','havoc','leech'],ember:['bone','morrow','balm'],burrow:['mortar','well','shade','volt'],colossus:[],cub:[],brine:['bone','shade','kage'],moss:['bone','morrow','grimm'],fang:['bone','spark','kage']};
 export const MATCH=180,OVER=120;
+// Optional campaign playtest profiles. Both sides get the same energy multiplier.
+export const PACE=Object.freeze({
+ classic:Object.freeze({energy:1,match:MATCH,over:OVER}),
+ swift:Object.freeze({energy:1.25,match:153,over:102}),
+ surge:Object.freeze({energy:1.5,match:126,over:84})
+});
+const paceOf=G=>Object.hasOwn(PACE,G.pace)?PACE[G.pace]:PACE.classic;
 export const rateOf=q=>2.8*(1.4-.4*Math.min(1,q));
 export const DOME=52;
 export const mul=l=>{l=l||1;return l<=10?1+.08*(l-1):1.72+.035*(l-10)};
@@ -69,7 +76,11 @@ function read(G,s,o){const[i,x,y]=o,k=G.hand[s][i],d=K[k],me=s?-1:1,own=(y-R)*me
  if(d.spell){const hit=G.u.filter(u=>u.s!==s&&!u.decoy&&Math.hypot(u.x-x,u.y-y)<d.rad).reduce((n,u)=>n+worth(u),0);if(hit<d.c*.9&&!(k==='meteor'&&G.w.some(w=>w.s!==s&&w.hp>0&&Math.hypot(w.x-x,w.y-y)<d.rad)))v-=250}
  return v}
 function planTaste(G,s,o){if(!s||!o)return 0;const[i,x,y]=o,k=G.hand[s][i],l=x<180?0:1,atk=(y-R)*-1<95&&!K[k].spell;let v=0;if(G.pl==='rush')v=atk&&l===G.side?90:0;if(G.pl==='wall')v=atk?-60:K[k].bl?110:20;if(G.pl==='push')v=K[k].tw||K[k].hp>700?110:0;if(G.pl==='split'&&atk)v=G.lastL===l?-70:80;return v+(rnd()-.5)*70}
-export function fresh(o={}){return twist(fresh0(o),o.tw)}
+export function fresh(o={}){
+ const G=twist(fresh0(o),o.tw),p=paceOf(o);
+ if(p!==PACE.classic){G.pace=o.pace;G.t=p.match;G.rate=G.rate.map(r=>r/p.energy)}
+ return G
+}
 function fresh0(o){const L=[o.lv||{},o.elv||{}],m=[mul(o.tl),mul(o.etl)],q=[o.deck||BASE,o.edeck||BASE].map(shuf);
  return{ln:[o.pln?[...o.pln]:[0,0],[0,0]],TL:[o.tl||1,o.etl||1],A1:o.A1,stage:o.stage||0,E:[o.evo||[],o.eevo||[]],au:{},pl:o.pl||PLANS[rnd()*PLANS.length|0],side:rnd()*2|0,lag:rnd()*2.2,bst:{hot:o.hot||0},free:o.free||'',kd:{},tk:{},dk:{},leak:0,id:10,t:MATCH,ot:0,en:[o.full?10:5,5],rate:[2.8,rateOf(o.q??.5)],q:o.q??.5,bot:[!!o.auto,true],think:[2,2],want:[6,6],L,hand:q.map(a=>a.slice(0,4)),dq:q.map(a=>a.slice(4)),over:'',why:'',ev:[],fi:[],dealt:[0,0],u:[],p:[],z:[],
  w:[tower(1,0,90,425,0,m[0]),tower(2,0,270,425,0,m[0]),tower(3,0,180,480,1,m[0]),tower(4,1,90,95,0,m[1]),tower(5,1,270,95,0,m[1]),tower(6,1,180,40,1,m[1]*(o.boss?1.3:1))].map(w=>(o.ward&&!w.s&&(w.wd=w.wx=Math.round(w.mx*.5)),w))}}
@@ -169,14 +180,17 @@ function ponder(G,s,n){const P=G.plan;if(G.t2-P.t0>4||alive(G)!==P.tw){G.plan=nu
  if(P.n>=LOOK||g.over){const o=P.L[P.i];let v=score(g,s);if(g.over)v+=g.over===(s?'lose':'win')?2e4:-2e4;const F=P.snap;v+=o?(rnd()-.5)*P.noise+planTaste(F,s,o)+read(F,s,o):(F.en[s]>=9?-450:F.en[s]>=7?-120:P.wait*.4)+planWait(F,s);/* every score from the same frozen snapshot (v36) */if(v>P.bs){P.bs=v;P.b=o}(P.sc??=[]).push(Math.round(v));P.g=null;P.i++}}}finally{rnd=r0;const d=NOW()-t0;if(BUD)WU+=d;const S=stat(G);S.ms.push(d);if(S.ms.length>400)S.ms.shift()}}
 // clears fighters, shots, pending spells, ground effects and any half-made rival plan (tiebreak, revive, exit)
 export function clearCombat(G,keep){if(keep){G.u=G.u.filter(keep)}else G.u=[];G.p=[];G.z=[];G.fi=[];G.plan=null}
-export const boost=G=>G.ot?(G.t<=60?3:2):G.t<=60?2:1;
+export const boost=G=>{
+ const p=paceOf(G),last=60*(G.ot?p.over/OVER:p.match/MATCH);
+ return G.ot?(G.t<=last?3:2):G.t<=last?2:1
+};
 function skill(G,o,dt,A){const k=o.k,up=(t,c)=>{if(o.tk<=0){o.tk=t;c()}};
  if(o.bl){o.hp-=dt*o.mx/ab(G,o.s,'mortar')*(k==='well'?28/30:1);if(o.hp<=0){G.ev.push({e:'die',id:o.id,k,x:o.x,y:o.y,s:o.s});return}if(k==='well'&&o.tk<=0){const n=ab(G,o.s,'well');o.tk+=30/n;did(G,o.s,'well',1);G.en[o.s]=Math.min(10,G.en[o.s]+1);au(G,o.s,'well');G.ev.push({e:'mint',id:o.id,x:o.x,y:o.y,s:o.s})}}
  else if(k==='balm')up(1.5,()=>{let n=0;const h=ab(G,o.s,'balm');for(const a of G.u)if(a.s===o.s&&!a.bl&&!a.decoy&&a.in<=0&&dist(a,o)<66)n+=heal(G,a,h);did(G,o.s,'balm',n);if(n)au(G,o.s,'balm');if(n)G.ev.push({e:'heal',x:o.x,y:o.y,s:o.s})});
  else if(k==='anthem'){const v=ab(G,o.s,'anthem')/100;let n=0;for(const a of G.u)if(a.s===o.s&&a!==o&&!a.decoy&&dist(a,o)<64){a.hst=.15;a.hv=v;n++}if(n&&o.tk<=0){o.tk=1;au(G,o.s,'anthem',n)}}
  else if(k==='morrow')up(ab(G,o.s,'morrow'),()=>{for(const q of[-1,1]){add(G,'imp',o.s,o.x+q*15,o.y+(o.s?9:-9),.35);const u=G.u[G.u.length-1],m=o.m;u.m=m;u.hp=u.mx=K.imp.hp*m}G.ev.push({e:'raise',x:o.x,y:o.y,s:o.s});au(G,o.s,'morrow',2)});
  else if(k==='gaff'&&o.tk<=0){let q=null,m=128;for(const e of A)if(!e.tw&&!e.bl&&!e.decoy&&!e.leap&&e.s!==o.s&&e.hp>0&&e.in<=0&&e.k!=='grimm'){const z=dist(e,o);if(z>34&&z<m){m=z;q=e}}if(q){o.tk=6;const a=Math.atan2(q.x-o.x,q.y-o.y);let x=o.x+Math.sin(a)*(o.rad+q.rad+3),y=o.y+Math.cos(a)*(o.rad+q.rad+3);if(Math.abs(y-R)<26)x=clamp(x,LX[x<180?0:1]-15,LX[x<180?0:1]+15);q.pull={x0:q.x,y0:q.y,x1:x,y1:y,t:0,by:o.id,st:ab(G,o.s,'gaff')-.15};q.zap=null;o.ang=a;o.at=.35;o.cd=.4;au(G,o.s,'gaff');G.ev.push({e:'hook',id:o.id,to:q.id,x:o.x,y:o.y,x2:q.x,y2:q.y,s:o.s})}}}
-export function step(G,dt){if(G.over)return;if(!G.sim&&G.t<95&&!G.turn){G.turn=1;if(rnd()<.45){G.pl=PLANS[rnd()*PLANS.length|0];G.side=rnd()*2|0}}if(G.tb)G.t=0;else G.t-=dt;G.t2=(G.t2||0)+dt;const x=boost(G);if(!G.sim&&G.bot[1]&&(!G.bot[0]||G.adapt))adapt(G,dt);
+export function step(G,dt){if(G.over)return;if(!G.sim&&G.t<95*paceOf(G).match/MATCH&&!G.turn){G.turn=1;if(rnd()<.45){G.pl=PLANS[rnd()*PLANS.length|0];G.side=rnd()*2|0}}if(G.tb)G.t=0;else G.t-=dt;G.t2=(G.t2||0)+dt;const x=boost(G);if(!G.sim&&G.bot[1]&&(!G.bot[0]||G.adapt))adapt(G,dt);
  if(!G.tb)for(const s of[0,1]){if(!s&&G.en[0]>=10)G.leak+=dt;G.en[s]=Math.min(10,G.en[s]+dt/G.rate[s]*x*(!s&&G.bst.hot>G.t2?1.6:1)*(s?G.ex||1:1));if(s&&G.t2<G.lag)continue;if(G.plan&&G.plan.s===s){ponder(G,s,G.fast||1);continue}if(G.bot[s]&&(G.think[s]-=dt)<0){G.think[s]=((s?Math.max(.25,2.1-1.85*G.q):.5)+rnd()*(s?Math.max(.4,1.6-1.2*G.q):.6))*(s?G.tx||1:1);const A=(s?G.A1:G.A0)??(s?clamp((G.q-.12)/.95,0,.8):0);if(rnd()<A&&!G.sim&&!G.plan)G.plan={s,L:options(G,s),h:[...G.hand[s]],i:0,b:null,bs:-1e9,wait:150,noise:420*(1-A),snap:fairView(G,s),seed:rnd()*4294967296>>>0,t0:G.t2||0,tw:alive(G)};else bot(G,s)}}
  const A=all(G);sep(A,dt);for(const u of A)if(u.acd>0)u.acd-=dt;for(const s of[0,1])if(G.bot[s]&&!G.sim)heroBrain(G,s);
  for(const o of A){if(o.hp<=0)continue;if(o.fz>0){o.fz-=dt;continue}if(o.st>0){o.st-=dt;continue}o.cd-=dt;
@@ -225,4 +239,4 @@ export function step(G,dt){if(G.over)return;if(!G.sim&&G.t<95&&!G.turn){G.turn=1
  if(a||b)G.over=a&&b?'draw':a?'lose':'win';
  else if(G.ot&&df&&!G.tb)G.over=df>0?'win':'lose',G.why='First tower in overtime wins it.';
  else if(G.tb){const d=dt*260,alive=G.w.filter(w=>w.hp>0);for(const w of alive)w.hp-=d;const L=s=>Math.min(...alive.filter(w=>w.s===s).map(w=>w.hp)),l0=L(0),l1=L(1);if(Math.min(l0,l1)<=0){G.over=Math.abs(l0-l1)<1?'draw':l0>l1?'win':'lose';G.why='Decided by tiebreaker: the weakest surviving tower fell first.'}}
- else if(G.t<=0){if(df)G.over=df>0?'win':'lose',G.why='Time ran out with more crowns on one side.';else if(!G.ot){G.ot=1;G.t=OVER;G.ev.push({e:'ot'})}else{const a=G.w.filter(w=>w.hp>0);G.tb=1;G.t=0;clearCombat(G);for(const w of a)w.on=1;G.ev.push({e:'tb'})}}}
+ else if(G.t<=0){if(df)G.over=df>0?'win':'lose',G.why='Time ran out with more crowns on one side.';else if(!G.ot){G.ot=1;G.t=paceOf(G).over;G.ev.push({e:'ot'})}else{const a=G.w.filter(w=>w.hp>0);G.tb=1;G.t=0;clearCombat(G);for(const w of a)w.on=1;G.ev.push({e:'tb'})}}}

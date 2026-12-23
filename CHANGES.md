@@ -1,79 +1,35 @@
-# Changes: v34 integrity (rewards, saves, fair rival, truthful QA)
+# Tower Defense V39 — private playability pass
 
-Based on: the v33 red-team report (`TowerDefense_v33_Red_Team_Report.md`), implemented in passes A → B → C → D.
+Based on the V39 polished complete source, not a rebuild. The attached readiness report was assessed as a development backlog; there is no market launch, analytics SDK, monetization, account system, deployment or store wrapper in this pass.
 
-## Summary
-Drops can no longer be lost or rerolled, saves are checked before use and before writing, there is one daily schedule, and the rival no longer looks at the player's hidden cards. QA now plays through the game's own match setup with seeds. No card was nerfed and no level was retuned: the one level that looked like a true wall (50) did not respond to the only safe tuning, so it is listed for an owner decision.
+## Changes and reasons
 
-## Pass A — player trust
+1. Replay economy: once a level has been beaten, losing on that level pays at most 75% of replay victory coins (before the common player-level multiplier). Example level 49, 80% damage: 795 → 397 base coins; replay victory remains 530. Loss money during a first-clear attempt is unchanged, including the existing comeback drop. This removes the intentional-loss incentive without punishing a player trying to advance.
+2. Boss farming: boss and normal replay wins share the existing five daily replay-drop allowance. First clears, including bosses, still guarantee their original drop, even after the daily cap. Replays still pay coins and XP. The preview, reward summary and daily allowance text use the shared rule. Existing inbox contents, stored drops, gems and purchased items are unchanged.
+3. Level 50: before its first clear and before the existing third-loss deck relief takes over, replace rival Shade with Grimm. The removed Shade evolution is not transferred to Grimm. The original rival had 2/20 starter-policy wins in the historical matched-seed run; the revised rival had 10/20. The ranked-deck bot remained 0/20. Stored beaten-rival snapshots override this change, just as before. No global card stats or costs changed.
+4. Stuck-level help: after four losses on the current frontier, additional existing difficulty relief gradually increases up to 2.8 effective card levels (previous maximum 2.0); the campaign comparison explicitly tells the player when extra help is active. Fresh levels and stored replays remain unchanged. This is not a global difficulty reduction.
+5. Weekly events: award modest level-scaled coins and XP (win 80–220 coins and 40–60 XP; loss/draw 25–65 coins and 15 XP). Combat and win quests now progress in events, but campaign stars/unlocks do not. The three-win weekly gem/drop reward is still once per week and the existing pass points remain. Added a castle-destruction quest and a weekly event win quest, eligible only once Rewards unlocks. Existing same-day quests are retained.
+6. Startup: 20 procedural base portraits were exported from the unchanged V39 renderer and served as versioned WebPs alongside the six existing illustrated sets. No commissioned/new/external art and no new dependencies. The original 3D portrait generator remains available for cosmetics without a pre-rendered portrait. Warm-up now covers the current player/rival deck and player ghosts rather than every available model; later models use existing lazy creation. Apply the selected skin before warm-up so freshly warmed player units are not immediately discarded.
+7. Graphics interruption: on WebGL context loss, show an accessible recovery screen, freeze the live match and deployment input, and keep the battle marker and saved balances intact. On restoration, rebuild the GPU-only environment and ground target and restore renderer sizing. If the device cannot restore, Reload uses the existing interruption-recovery path. This does not promise to persist the in-progress match across reloads.
 
-### RT-01 Drops lost on app close
-- **Files:** `game.js` `grant`, `credit`, `dropLater`, `openChest`, `RVT.chest`, startup, every drop source (shop, win, comeback, boss/medal, weekly, daily, pass, pass carry-over, free, star, quests, old drops).
-- **Cause:** a drop lived only in the in-memory reveal queue; contents were rolled and credited at the last tap.
-- **Fix:** a saved reward inbox (`save.inbox`). A drop is written the moment it is earned, with its tap upgrades and contents decided then. `credit()` adds the contents and removes the drop in one save. Waiting drops reopen at startup.
-- **Risk:** rolling at earn time moves the drop "pity" counter earlier; it is saved with the drop, so nothing is lost.
-- **Evidence:** `test_inbox.py` (browser): buy → restart before opening, after 2 taps, after opening; 3 queued drops; carry-over; all credited exactly once, never rerolled.
+## Concrete tests and evidence
+All original source and existing V39 polished features are retained. Node rules/save/fairness/fuzz suite passed (53 PASS lines, 3,000 invalid/damaged save cases, zero crashes). Dedicated unit checks (8/8) include all 60 levels and 101 damage samples with four player level multipliers; first-clear/replay caps, event payout and quest logic, and exact legacy replay preservation. Browser test used the actual WEBGL_lose_context extension: 7/7 checks passed after fixing a test that initially checked the result before the existing victory animation timer completed. The event result granted 143 coins/48 XP at level 24 and the quest counters changed correctly without advancing campaign stars or level. All 26 base portraits decoded. The existing app-flow suite had 19 passes on the revised renderer/economy before the final portrait export and extra comeback adjustment. The final transaction/browser tests and final climb results are recorded below.
 
-### RT-02 Weak save checks, silent write failures
-- **Files:** `meta.js` `saveProblem`, `deckOk`, `fixDeck`, `toV13`; `game.js` `okSave`, `keep`, restore.
-- **Fix:** rejects null card levels/stars, fractional or out-of-range map levels, bad balances, broken inbox; a bad main save loses to a good backup; only checked saves are written and only good saves rotate into backups; a refused write warns the player once; restore uses the same checks and previews the backup's level, stars, coins and gems. Decks are repaired (one hero, owned cards), never reset.
-- **Migration:** save version 13 adds `inbox`, `rd`, merges the two login schedules. `ps-save` key unchanged.
-- **Evidence:** `test_saves.mjs` (24 checks incl. v6 and v12 saves round-trip); browser: bad main + good backup loads the backup; a v12 save at level 23 keeps level, coins, gems, XP and stars.
+The before cold home measurement was 15.638 s and final integration runs were 11.197 s and 8.690 s on simulated Chromium, with unequal background CPU load; these are indicative observations, not a controlled benchmark or an iPhone claim. Actual native hardware startup/fps, battery and memory remain unknown. The browser recovered the same match in simulation; older mobile WebViews may require reload. The two extra quest keys are compatible with new code and existing saves; a downgrade to old V39 during a day containing one of the new quests may not recognize it. Make a backup before testing a different build on the same storage origin.
 
-### RT-08 Season, daily streak, Claim all
-- **Fix:** season carry-over grants every carried drop (was: only the biggest). One daily schedule (the Rewards-tab one, missed day pauses); the startup pop-up now claims that same schedule; the old streak's progress carries over without granting anything. Claim all calls the same claim functions as the buttons and counts exactly what it grants (login + finished quests). Rewards tab timers update text instead of rebuilding the list every second. All gem purchases use a real Buy / Cancel dialog.
-- **Evidence:** `test_inbox.py`: carry-over 2+2+3 stars all granted; pop-up and tab share one claim; Claim all (4) = login + 3 quests; Cancel spends nothing.
+## What to do next (not implemented)
+- Fix landscape combat board: prototype a two-column HUD with larger active battlefield and test real touches.
+- Make the first 10 minutes and middle campaign less repetitive with optional tactical objectives, readable enemy intent and quick rematch; avoid changing economy or difficulty blindly.
+- Complete original illustrated portrait concepts for the other 20 cards (base images are identical to previous procedural art), with two style samples for approval before production.
+- Make a post-level-60 optional mastery/challenge mode, not another 60-level grind. Define progression and XP/drop limits before adding it.
+- Measure on an actual iPhone and older Android: cold/warm startup, busy battle frame pacing, memory, heat, battery, context recovery, touch and safe-area layout. Use opt-in private feedback rather than installing market analytics prematurely.
 
-## Pass B — fair rival, shared setup, rules
+Run the supplied build: from extracted root, `python3 -m http.server 8000 --directory dist`, then open http://127.0.0.1:8000/. Build: `npm ci && npm run build`. Tests: `npm test`, `node test_tangible.mjs`, `python3 test_tangible_browser.py`, `python3 test_portraits_tangible.py`, `node qa_climb.mjs 2 60 qa/tangible_free_climb_final.json`. Browser tests require Playwright and Chromium (CHROME_BIN if necessary). QA logs live under qa/tangible.
 
-### RT-03 QA did not represent the campaign
-- **Files:** `meta.js` `levelInfo`, `matchOpts`, `replayOf`; `sim.js` `twist`, `seed`/`rng`/`mulberry`; `game.js` `lvInfo`, `opts`, `battle`; new `qa_campaign.mjs`, `qa_sweep_old.mjs`, `qa_climb.mjs`.
-- **Fix:** the game and QA build matches through the same functions (rival level from the player's deck, loss relief, replay snapshot, mixed card levels, twists, evolutions). Twists moved into the rules. Seeded randomness (test only; live play still uses `Math.random`). QA writes separate JSON per run with seeds, decks, twist, dt, adapt flag, draws and timeouts.
+### Final validation results
+- Transaction suite: 11/11 pass, including simulated storage refusal and retry.
+- Final free-player simulation: both runs reached level 60 without boosters, 173 and 179 matches, worst individual level 8 and 7 attempts. Original report's comparable old runs were 151 and 171 matches; the first economy revision without extra comeback help took 157 and 188 matches (worst 7 and 9 attempts). Thus the final version reduces the worst retry spike relative to the first patch but increases total simulated match count versus old balance. The game is not established to be faster to finish. Treat as a private-playtest tradeoff; tune first-clear rewards/late-level band after human feedback if the extra grind is felt.
+- Level 50 final no-boost free-player runs took 4 attempts each, with realistic progression. Starter even-card-level bot improved from 2/20 to 10/20; ranked-deck bot still 0/20. This supports one targeted change rather than claiming the boss is solved.
+- The browser tests and simulator are not evidence of actual mobile FPS, human player retention, or launch readiness.
 
-### RT-04 Rival planner saw hidden cards
-- **File:** `sim.js` `fairView`, `ponder`, plan creation.
-- **Fix:** the plan works from one frozen snapshot where the player's hand and next cards are replaced by cards already played plus the public starter set; every option uses the same random numbers; stale plans (tower fell or older than 4 s) fall back to the quick bot; the 2 ms budget is shared per screen frame.
-- **Evidence:** `test_fairness.mjs`: shuffling only the player's hidden hand leaves the rival's choice and every score identical (the test fails if the rival is allowed to see the hand).
-
-### RT-05 Evolved spells
-- `sim.js` `eff()` used for troops and direct spells. Level 10 Meteor on a tower: 227.04 → evolved 249.744 (was 227.04 both). Free Meteor booster keeps its own rule (your average card level).
-
-### RT-06 Hero powers and decks
-- `act()` refuses after the match, in a tiebreak or for a bad side; the hero button is blocked during the intro. One hero of a kind on the field at a time (no energy spent on a refused play; the player sees "already on the field"). Rival decks (levels 22 and 35 had two heroes) and drafts follow the one-hero rule (`oneHero`, `fixDeck`).
-
-### RT-07 Replays and loss relief
-- First win stores the exact rival (`save.rd`: level, skill, deck, evolutions, twist, card levels); replays use it, old saves fall back to `rl`. Frontier losses only reset when the frontier is cleared. Play log records the boosters actually used, deck, twist, revive and result.
-
-### RT-09 Wellspring and tiebreak
-- The planner checks its own live Wellspring. One reset path (`clearCombat`) for tiebreak and revive clears fighters, shots, pending spells, ground fire and plans.
-
-## Pass C — measured balance (no global nerfs)
-
-| Run (bot, not human) | 1–10 | 11–20 | 21–30 | 31–40 | 41–50 | 51–60 |
-|---|---|---|---|---|---|---|
-| Old mode, seeded, v33 rules (`before_old_mode.json`, 10/level) | 88% | 48% | 46% | 52% | 39% | 24% |
-| Old mode, seeded, v34 rules (`after_old_mode.json`) | 95% | 58% | 76% | 74% | 63% | 49% |
-| Realistic, v33 rules (`before_realistic.json`, 6/level) | 92% | 30% | 38% | 38% | 18% | 3% |
-| Realistic, v34 rules (`after_realistic.json`) | 92% | 62% | 43% | 47% | 27% | 15% |
-
-Zero-win levels in old mode: 47, 50, 53, 54, 60 → none. Draws and timeouts: 0.
-
-- **Suspect levels, 30 seeds** (`suspects_30.json`): 24 (10%) and 50–52, 59 (0%). With the starter deck (`suspects_starter.json`) 24 → 60%, 52 → 50%, 51 → 25%, 59 → 20%: these are mostly deck-policy effects of the test bot, so they were **not** tuned.
-- **Level 50 boss** stayed near 0% for every deck and card offset. Easing its skill by 0.08 did nothing (`l50_after_*.json`), so that change was reverted. Its deck is the cause; changing a boss's deck needs the owner's approval.
-- **Free-player climb, no boosters** (`after_free_climb.json`, lower-bound income): both runs reached level 60 (151 and 171 matches); the most tries on any level was 7 (23, 25, 45).
-
-## Pass D — phone layout and speed
-- Five sizes (320×568, 360×640, 390×844, 430×932, 844×390): no control off-screen (`test_layout.py`). Fixed: drop title ran under Skip on small phones.
-- Crowded battle (simulated phone): frame work median 0.20 ms, 99% 5.9 ms (v33: 0.30 / 7.3). Rival planner per call P50 0.3 ms, P95 1.2 ms, max 8.7 ms; 40 plans, 0 fallbacks.
-
-## Tests
-- `npm test` → `test_guards.mjs` (10, false-success line fixed), `test_saves.mjs` (24), `test_fairness.mjs` (16): all pass.
-- Browser (Playwright, simulated phone): `test_app.py flow` 19/19 (now exits non-zero on a failure), `test_inbox.py` 17/17, `test_layout.py` 5 sizes clean, 0 console errors, tab unlocks, daily, weekly event.
-- Not tested: a real iPhone/Android device, iOS Safari, WebGL context loss, memory across long sessions.
-
-## Remaining issues and owner decisions
-1. **Level 50 boss deck** is a wall for the test bot at even card levels. Options: swap one card, or keep it as a deliberate gate (the free climb still passes it in ~4 tries thanks to loss relief).
-2. The test bot plays the strongest ranked decks worse than the starter deck, so per-level bot win rates are a rough guide only. Real play logs are the next source of truth.
-3. **Landscape battle** fits but the board is small; a side tray for landscape would be a layout change.
-4. **Character clarity**: fighters already have ink outlines and team rings; further work needs a real-phone look.
-5. Boss replay farming (RT-11) and post-60 progression are design questions, unchanged.
+Do not deploy automatically. Review this local build first.
