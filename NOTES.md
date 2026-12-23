@@ -305,3 +305,10 @@ Ads: /tmp/rec/build_ads2.py (Ad_D_whitepaper best). Source recording upload Reco
 
 ## V43 preview (December 23, 2026)
 Classic pace remains the default. Fast and Surge are session-only choices for ordinary campaign battles. Tutorials, all bosses (including level 50) and weekly events retain Classic. The relative late-game energy phase is preserved. This is an experiment, not a final balance recommendation; compare identical levels on the owner's real iPhone. Rewards, save schema, card stats and deck generation remain unchanged. No new art, libraries, or fonts.
+
+## V44 follow-up (owner decisions still required)
+- Surge has explicit approval. The early bot screen is not a human playtest and is not sufficient to justify altering difficulty.
+- Keep level 50 unchanged. No changes to rewards/coins/gems/level stats, boss decks, quests or events without written approval.
+- For the next iPhone playtest, ask the owner to track three signals: how quickly their first meaningful deployment happens, whether they can identify units from behind, and whether the combat tempo feels enjoyable over five consecutive matches.
+- Future ideas only: more distinctive chapter scenery, a short optional first-match control lesson, and an obvious next-chapter preview after a win. Any gameplay or reward changes need a separate approval.
+- Remaining fighters beyond level 15 still use their prior models. Real-device frame pacing, thermal behavior, and Claude artifact storage are open.

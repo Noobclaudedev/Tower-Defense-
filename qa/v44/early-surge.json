@@ -1,0 +1,156 @@
+{
+  "note": "Paired starter-deck bots of equal level to baseline rival, 1/30 fixed dt, no boosts, two sides play automatically",
+  "pace": "surge",
+  "rows": [
+    {
+      "level": 1,
+      "pace": "surge",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 126,
+      "avgActionEvents": 49
+    },
+    {
+      "level": 2,
+      "pace": "surge",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 125,
+      "avgActionEvents": 49
+    },
+    {
+      "level": 3,
+      "pace": "surge",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 126,
+      "avgActionEvents": 52
+    },
+    {
+      "level": 4,
+      "pace": "surge",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 126,
+      "avgActionEvents": 48
+    },
+    {
+      "level": 5,
+      "pace": "surge",
+      "n": 2,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 126,
+      "avgActionEvents": 51
+    },
+    {
+      "level": 6,
+      "pace": "surge",
+      "n": 2,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 126,
+      "avgActionEvents": 54
+    },
+    {
+      "level": 7,
+      "pace": "surge",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 126,
+      "avgActionEvents": 51
+    },
+    {
+      "level": 8,
+      "pace": "surge",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 126,
+      "avgActionEvents": 53
+    },
+    {
+      "level": 9,
+      "pace": "surge",
+      "n": 2,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 126,
+      "avgActionEvents": 51
+    },
+    {
+      "level": 10,
+      "pace": "surge",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 136,
+      "avgActionEvents": 55
+    },
+    {
+      "level": 11,
+      "pace": "surge",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 163,
+      "avgActionEvents": 84
+    },
+    {
+      "level": 12,
+      "pace": "surge",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 113,
+      "avgActionEvents": 46
+    },
+    {
+      "level": 13,
+      "pace": "surge",
+      "n": 2,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 99,
+      "avgActionEvents": 47
+    },
+    {
+      "level": 14,
+      "pace": "surge",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 126,
+      "avgActionEvents": 53
+    },
+    {
+      "level": 15,
+      "pace": "surge",
+      "n": 2,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 132,
+      "avgActionEvents": 69
+    }
+  ]
+}

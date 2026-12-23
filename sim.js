@@ -33,7 +33,7 @@ export const KEYS=Object.keys(K).filter(k=>!K[k].tok);
 // what each card is a hard answer to
 export const BEATS={grimm:[],shade:['havoc','grimm'],havoc:['bone'],volt:['bone'],kage:['shade','volt','havoc'],bone:['grimm','kage','gaff','brunt'],meteor:['shade','volt','bone','balm','morrow','mortar'],frost:['bone','kage','brunt'],brunt:['mortar'],balm:[],bramble:['bone','morrow'],gaff:['shade','volt','balm','morrow'],mortar:['bone','morrow'],anthem:[],morrow:['grimm'],well:[],imp:[],spark:['bone','shade','balm'],leech:['well','morrow'],gust:['brunt','kage','colossus','bone'],aegis:['shade','havoc','leech'],ember:['bone','morrow','balm'],burrow:['mortar','well','shade','volt'],colossus:[],cub:[],brine:['bone','shade','kage'],moss:['bone','morrow','grimm'],fang:['bone','spark','kage']};
 export const MATCH=180,OVER=120;
-// Optional campaign playtest profiles. Both sides get the same energy multiplier.
+// Surge is the standard. Classic/Fast remain explicit QA-only comparison profiles.
 export const PACE=Object.freeze({
  classic:Object.freeze({energy:1,match:MATCH,over:OVER}),
  swift:Object.freeze({energy:1.25,match:153,over:102}),
@@ -77,8 +77,8 @@ function read(G,s,o){const[i,x,y]=o,k=G.hand[s][i],d=K[k],me=s?-1:1,own=(y-R)*me
  return v}
 function planTaste(G,s,o){if(!s||!o)return 0;const[i,x,y]=o,k=G.hand[s][i],l=x<180?0:1,atk=(y-R)*-1<95&&!K[k].spell;let v=0;if(G.pl==='rush')v=atk&&l===G.side?90:0;if(G.pl==='wall')v=atk?-60:K[k].bl?110:20;if(G.pl==='push')v=K[k].tw||K[k].hp>700?110:0;if(G.pl==='split'&&atk)v=G.lastL===l?-70:80;return v+(rnd()-.5)*70}
 export function fresh(o={}){
- const G=twist(fresh0(o),o.tw),p=paceOf(o);
- if(p!==PACE.classic){G.pace=o.pace;G.t=p.match;G.rate=G.rate.map(r=>r/p.energy)}
+ const G=twist(fresh0(o),o.tw),mode=Object.hasOwn(PACE,o.pace)?o.pace:'surge',p=PACE[mode];
+ if(p!==PACE.classic){G.pace=mode;G.t=p.match;G.rate=G.rate.map(r=>r/p.energy)}
  return G
 }
 function fresh0(o){const L=[o.lv||{},o.elv||{}],m=[mul(o.tl),mul(o.etl)],q=[o.deck||BASE,o.edeck||BASE].map(shuf);

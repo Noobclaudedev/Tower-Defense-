@@ -1,4 +1,0 @@
-{"environment":"Playwright Chromium, simulated 390x844 phone, software WebGL. Not a real iPhone.",
- "v37":{"startup_ms":8727,"saves_per_30_card_taps":30,"card_tap_ms_p50":11.6,"card_tap_ms_p95":15.7,"card_tap_ms_max":46.4,"deck_idle_3d_draws_5s":"not counted"},
- "v38":{"startup_ms":9159,"saves_per_30_card_taps":0,"card_tap_ms_p50":7.4,"card_tap_ms_p95":15.1,"card_tap_ms_max":43.1,"deck_idle_3d_draws_5s":0},
- "notes":"Startup difference is within run-to-run noise. Idle CPU (CDP TaskDuration) did not separate the builds in headless Chromium, so it is not claimed."}

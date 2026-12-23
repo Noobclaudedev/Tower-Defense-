@@ -1,0 +1,156 @@
+{
+  "note": "Paired starter-deck bots of equal level to baseline rival, 1/30 fixed dt, no boosts, two sides play automatically",
+  "pace": "swift",
+  "rows": [
+    {
+      "level": 1,
+      "pace": "swift",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 146,
+      "avgActionEvents": 45
+    },
+    {
+      "level": 2,
+      "pace": "swift",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 124,
+      "avgActionEvents": 38
+    },
+    {
+      "level": 3,
+      "pace": "swift",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 118,
+      "avgActionEvents": 37
+    },
+    {
+      "level": 4,
+      "pace": "swift",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 143,
+      "avgActionEvents": 44
+    },
+    {
+      "level": 5,
+      "pace": "swift",
+      "n": 2,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 159,
+      "avgActionEvents": 55
+    },
+    {
+      "level": 6,
+      "pace": "swift",
+      "n": 2,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 153,
+      "avgActionEvents": 53
+    },
+    {
+      "level": 7,
+      "pace": "swift",
+      "n": 2,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 150,
+      "avgActionEvents": 51
+    },
+    {
+      "level": 8,
+      "pace": "swift",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 172,
+      "avgActionEvents": 64
+    },
+    {
+      "level": 9,
+      "pace": "swift",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 166,
+      "avgActionEvents": 60
+    },
+    {
+      "level": 10,
+      "pace": "swift",
+      "n": 2,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 153,
+      "avgActionEvents": 51
+    },
+    {
+      "level": 11,
+      "pace": "swift",
+      "n": 2,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 107,
+      "avgActionEvents": 37
+    },
+    {
+      "level": 12,
+      "pace": "swift",
+      "n": 2,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 186,
+      "avgActionEvents": 73
+    },
+    {
+      "level": 13,
+      "pace": "swift",
+      "n": 2,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 153,
+      "avgActionEvents": 58
+    },
+    {
+      "level": 14,
+      "pace": "swift",
+      "n": 2,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 153,
+      "avgActionEvents": 54
+    },
+    {
+      "level": 15,
+      "pace": "swift",
+      "n": 2,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 0,
+      "avgSeconds": 137,
+      "avgActionEvents": 49
+    }
+  ]
+}
