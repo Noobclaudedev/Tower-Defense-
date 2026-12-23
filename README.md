@@ -2,6 +2,16 @@
 
 A lane-battle tower defense game that runs in the browser (Three.js, WebGL). Free to play, single page, no server.
 
+## Play the supplied build
+
+From the extracted project directory, run:
+
+```sh
+python3 -m http.server 8000 --directory dist
+```
+
+Open http://127.0.0.1:8000/ in a WebGL-capable browser. See CHANGES.md for the V39 polish and QA report. The included build does not require installing Node dependencies to play.
+
 ## Run it
 
 ```sh

@@ -295,5 +295,13 @@ Ads: /tmp/rec/build_ads2.py (Ad_D_whitepaper best). Source recording upload Reco
 ## Version 39 — Dec 22 (ChatGPT v38 review)
 - amOk/tidy for save.am; launch intent; settled() and unsaved() result gate; revive gems in the note and refunded (owner); pointer-id drags; snapshot checks am id + EVT; HD art split to dist/hd (BUNDLE=1 for offline); lazy Deck 3D model; Open all / Open one in Rewards (#ibr), drops wait, Play again skips openings. See CHANGES_v39.md, qa/v39.
 
-## Version 39 polish — Dec 22 (ChatGPT return)
-- Smoother 200 ms opacity-only tab and panel transitions, 56 px nav, new menu palette, native system font for menus (replaces Lilita One there), chest opening never cut off (taller stage, foot-aligned frames, lid-only rotation, particles kept on screen). game.js, visual-refresh.css. See CHANGES_v39_polish.md, qa/polish. Kept our vercel.json (hd cache rule).
+## Version 42 — private review (Dec 23)
+- Built from the owner's corrected V41 clean source, not a prior ChatGPT branch. OWNER_RULES.md remains authoritative.
+- Collection now has its own bottom navigation button; unlock timing of Rewards, Season and Shop is unchanged. Season and Shop live in More; upgrade-ready shortcut stays in thumb reach.
+- Campaign level and Start Battle remain fixed while optional boosters and rival details open within a separate region. Deck/Collection remember selection and scroll context in memory.
+- 3D inspection is a full-screen modal with a camera sized for the available area and additional preview-only lighting; outfits can be tried explicitly using the existing 3D action. No models or combat lighting changed.
+- Chest presentation polish (vault contrast, glow, particles/summary look); card upgrade feedback. Existing reward credit, contents, probabilities and timing are retained. No new economy or balance decisions.
+- See CHANGES_v42.md and QA logs. No GitHub push; wait for the owner.
+
+## V43 preview (December 23, 2026)
+Classic pace remains the default. Fast and Surge are session-only choices for ordinary campaign battles. Tutorials, all bosses (including level 50) and weekly events retain Classic. The relative late-game energy phase is preserved. This is an experiment, not a final balance recommendation; compare identical levels on the owner's real iPhone. Rewards, save schema, card stats and deck generation remain unchanged. No new art, libraries, or fonts.

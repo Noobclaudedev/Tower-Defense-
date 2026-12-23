@@ -454,3 +454,130 @@ body[data-m=end] #end{display:flex;align-items:center;justify-content:center}
 @media(orientation:portrait) and (min-height:740px){
  #deck-scroll #ros button{aspect-ratio:.74}
 }
+
+/* V42: one primary navigation row and fixed campaign actions. */
+#home #sheet nav{display:flex!important;gap:4px!important}
+#home #sheet nav button{flex:1 1 0;min-width:0;padding:2px!important;font-size:clamp(9px,2.7vw,11px)!important}
+#home #sheet nav button[hidden],#home #more-menu[hidden],#home #next-ready[hidden]{display:none!important}
+#home #more-nav .more-icon{font:800 20px/24px system-ui,sans-serif;letter-spacing:1px}
+#home #more-menu{position:absolute;bottom:calc(62px + env(safe-area-inset-bottom));right:8px;width:min(230px,calc(100% - 16px));display:flex;flex-direction:column;gap:6px;padding:8px;background:#101d32;border:1px solid #52708c;border-radius:12px;box-shadow:0 12px 24px #0009;z-index:12;animation:menu-fade .18s ease-out}
+#home #more-menu button{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;background:#1b2a42;color:#f4f7ff;border:1px solid #354b67;border-radius:8px;font:700 14px system-ui,sans-serif}
+#home #more-menu button[hidden]{display:none!important}
+#home #more-menu .ci{width:26px;height:26px}
+#home #more-menu button[aria-current=page]{border-color:var(--menu-accent)}
+#home #deck-tools{display:block}
+#home #deck-tools:has(#next-ready[hidden]){display:none}
+#home #next-ready{width:100%;border-color:#536d4e!important;color:#bdeba9!important;background:#1b3028!important;font-weight:750}
+#home #tB{display:flex;flex-direction:column;min-height:0;overflow:hidden!important}
+body:not([data-t=B]) #home #tB{display:none!important}
+#home #tB .lh,#home #mission-brief{flex:none}
+#campaign-options{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;padding:0 2px 5px}
+#home #campaign-options details{margin:4px 0;border:1px solid var(--menu-edge);border-radius:9px;background:#131f36}
+#home #campaign-options summary{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;padding:6px 9px;color:#ecf1fb;font-size:13px;font-weight:700;list-style:none;cursor:pointer}
+#home #campaign-options summary::after{content:'⌄';font-size:16px;margin-left:auto}
+#home #campaign-options details[open] summary::after{content:'⌃'}
+#home #campaign-options summary::-webkit-details-marker{display:none}
+#boost-count{font-size:11px;color:#b7ed9c}
+#home #campaign-options #scene{display:none}
+#home #campaign-options #cmp{margin:4px 6px}
+#home #campaign-options details>.dk{padding:5px 7px}
+#home #campaign-options #ldt summary .ar{width:28px;height:28px}
+#home #deck-scroll #ben .lock img{filter:brightness(.65) saturate(.76)!important}
+#home #deck-scroll #ben .lock em{background:#10192ae8;color:#fff;border-radius:4px;padding:1px 4px}
+#home #deck-actions{background:linear-gradient(155deg,#1b2944,#101a30);box-shadow:0 -4px 12px #050b1844,inset 0 1px 0 #6679a22b}
+#home #deck-scroll button[data-k][aria-pressed=true]{box-shadow:inset 0 0 0 2px #93eb76,0 0 9px #70d64b33}
+#home button:focus-visible,#inspect button:focus-visible{outline:2px solid #b5ddff;outline-offset:2px}
+#home #go:active{box-shadow:inset 0 3px 8px #284c2780!important}
+#home .upgrade-flare{animation:upgrade-flare .48s ease-out}
+@keyframes upgrade-flare{0%{filter:brightness(1)}30%{filter:brightness(1.45);box-shadow:0 0 15px #b5fa91}100%{filter:brightness(1)}}
+/* Full-screen inspection, no movement or resizing of the underlying grid. */
+#inspect[hidden]{display:none!important}
+body.inspecting #home{visibility:hidden}
+#inspect{position:fixed;inset:0;z-index:20;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0;pointer-events:auto;font:700 15px system-ui,sans-serif;color:#f4f7ff;background:transparent;animation:menu-fade .18s ease-out}
+#inspect header,#inspect footer{display:flex;align-items:center;gap:12px;background:#101c31;border-bottom:1px solid #46617f;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left))}
+#inspect header{justify-content:space-between}
+#inspect-name{font:800 25px/1.15 system-ui,sans-serif;margin:0}
+#inspect-info{color:#b7c9e2;font-size:13px;margin:4px 0 0}
+#inspect-close{min-height:44px;padding:8px 12px;background:#223450;color:#fff;border:1px solid #566e8c;border-radius:9px}
+#inspect-stage{min-height:0;box-shadow:inset 0 0 40px #0b15255e;pointer-events:none}
+#inspect footer{border:0;border-top:1px solid #46617f;justify-content:center;padding:10px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#inspect-back{min-height:48px;width:min(100%,400px);background:#80dc59;color:#102510;border-radius:10px;font:800 16px system-ui,sans-serif;border:1px solid #a7ed89}
+@keyframes menu-fade{from{opacity:0}to{opacity:1}}
+/* Reward art is unchanged: add warm lighting, legible rarity and a clear pressed state. */
+#rev.chest .vault-backdrop{opacity:.72}
+#rev.chest .cb{position:relative;isolation:isolate}
+#rev.chest .cb::before{content:'';position:absolute;inset:9% 5% 3%;z-index:-1;background:radial-gradient(ellipse at 50% 62%,color-mix(in srgb,var(--a) 34%,transparent),transparent 70%);pointer-events:none}
+#rev.chest .cb.opd::before{animation:vault-glow .7s ease-out both}
+@keyframes vault-glow{from{opacity:.35}40%{opacity:1}to{opacity:.75}}
+#rev.chest .tc:active{filter:brightness(.9);box-shadow:inset 0 3px 7px #24491d88}
+#rev.chest[data-phase=reward] .reward-halo{background:radial-gradient(ellipse,color-mix(in srgb,var(--reward) 65%,transparent),transparent 70%)}
+#rev.chest.summary .it{background:linear-gradient(145deg,#1f2d44,#101b30);border:1px solid #665a42;box-shadow:inset 0 1px 0 #e6cb8d30}
+@media(prefers-reduced-motion:reduce){#inspect,#home #more-menu,#home .upgrade-flare,#rev.chest .cb.opd::before{animation:none!important}}
+@media(orientation:landscape){body[data-t=C] #sheet{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));width:auto;max-width:none;margin:0}body[data-t=C] #sheet>#tC{grid-template-rows:auto minmax(0,1fr)}#deck-tools:has(#next-ready[hidden])+ #deck-scroll{grid-row:1/-1}#deck-tools:has(#next-ready[hidden])~#deck-actions{grid-row:1/-1}}
+/* Keep both shortcut buttons in the same row and allow secondary options to scroll. */
+#home #mission-actions{display:flex;flex-wrap:nowrap;gap:5px;margin:0 0 4px}
+#home #mission-actions button{flex:1 1 auto;min-width:0;padding:4px 5px!important;font-size:11px!important;line-height:1.15}
+#home #mission-actions #upg .ar{width:23px;height:23px;flex:none}
+#home #campaign-options #ldt summary{justify-content:flex-start}
+#home #campaign-options #ldt summary::after{margin-left:auto}
+#inspect header{background:#101c31!important}
+#inspect footer #inspect-back{background:#80dc59!important;color:#102510!important;font-family:system-ui,sans-serif!important;box-shadow:none!important}
+#home #deck-actions #deck-tools{margin-top:5px}
+#home #deck-actions #next-ready{min-height:44px}
+@media(orientation:landscape){body[data-t=C] #sheet>#tC{grid-template-rows:minmax(0,1fr)}#deck-scroll,#deck-actions{grid-row:1}}
+/* On the shortest phones, leave enough height for the level header and the two
+   optional actions. Opening an expander scrolls only this options region. */
+#home #campaign-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:4px}
+#home #campaign-options #mission-actions{grid-column:1/-1}
+#home #campaign-options details{margin:0}
+#home #campaign-options details[open]{grid-column:1/-1}
+#home #campaign-options #ldt summary .ar{display:none}
+#home #campaign-options summary{font-size:12px;line-height:1.12;padding:5px 7px;min-height:44px}
+#home #campaign-options #boost-count{font-size:10px}
+#home #tB .lh{min-height:40px}
+@media(orientation:portrait) and (max-height:650px){
+ body[data-t=B] #sheet{height:clamp(300px,55dvh,345px)}
+ body[data-m=home][data-t=B] #map{bottom:calc(clamp(300px,55dvh,345px) + 5px)}
+ #home #tB #mission-brief{font-size:11px;line-height:1.2}
+ #home #tB #ln{font-size:20px!important}
+}
+body.inspecting #note{top:auto;bottom:calc(72px + env(safe-area-inset-bottom))}
+@media(orientation:portrait) and (max-height:650px){
+ body[data-t=B] #sheet{height:clamp(340px,55dvh,355px)}
+ body[data-m=home][data-t=B] #map{bottom:calc(clamp(340px,55dvh,355px) + 5px)}
+ #home #tB #mission-brief{font-size:11px!important;line-height:1.2}
+}
+#home #campaign-options #ldt>summary{padding:5px 7px!important;font:700 12px/1.12 system-ui,sans-serif!important;text-transform:none;letter-spacing:0;gap:4px}
+#home #campaign-options #ldt>summary::after{font:700 16px/1 system-ui,sans-serif;transform:none}
+#home #campaign-options #ldt[open]>summary::after{transform:none}
+#home #campaign-options{flex:1 1 auto}
+@media(orientation:portrait) and (max-height:650px){
+ #home #tB{padding-bottom:0}
+ #home #tB .lh{margin-bottom:2px;min-height:34px}
+ #home #tB #mission-brief{margin-bottom:2px}
+ #home #mission-actions{margin-bottom:0}
+ #home #campaign-options{padding-bottom:0;gap:2px}
+ #home #campaign-options details{border-width:1px!important}
+ #home #go{min-height:50px!important;height:50px!important;padding:4px!important}
+}
+
+/* V43: session-only pace control and non-interactive deployment preview. */
+#pace-picker{flex:none;padding:0 2px 4px}
+#pace-cycle{display:flex;align-items:center;gap:8px;min-height:44px;width:100%;padding:5px 12px;border:1px solid #42566f;border-radius:9px;background:#18283c;color:#b8c6d8;font:700 12px/1.2 system-ui;text-transform:none;box-shadow:none}
+#pace-cycle b{margin-left:auto;color:#e7f5ff;font-size:13px}
+#pace-cycle span{font-size:19px;line-height:1;color:#9ce6ad}
+#pace-cycle:disabled{opacity:.65}
+#pace-cycle:active:not(:disabled){background:#243c50}
+#pace-cycle:focus-visible{outline:2px solid #a6e9ba;outline-offset:2px}
+#drag-card{position:fixed;top:0;left:0;width:56px;height:68px;pointer-events:none;z-index:1001;border-radius:9px;border:2px solid #a6e9ba;background:#122135;box-shadow:0 5px 18px #0009;overflow:hidden;will-change:transform}
+#drag-card img{width:100%;height:100%;object-fit:cover}
+#drag-card span{position:absolute;bottom:1px;right:2px;border-radius:7px;min-width:21px;padding:2px;background:#18243d;color:white;text-align:center;font:800 13px/1 system-ui}
+#drag-card[data-state=bad]{border-color:#e98d84;opacity:.75}
+#drag-card[data-state=wait]{border-color:#f1cf81}
+#drag-card[hidden]{display:none!important}
+/* Short landscape: scroll the entire mission information area, not a zero-height
+   nested options box. The primary battle button and bottom nav stay outside. */
+@media (orientation:landscape) and (max-height:610px){
+ #home #tB{overflow-y:auto!important;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
+ #home #campaign-options{flex:none;overflow:visible}
+}

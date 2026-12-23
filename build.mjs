@@ -1,6 +1,6 @@
 // node build.mjs  -> dist/
 import fs from 'fs';import {PurgeCSS} from 'purgecss';import {minify} from 'csso';import {build} from 'esbuild';
-const V=41;fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist');
+const V=43;fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist');
 const PSA=fs.readFileSync('assets.js','utf8').replace(/^window.PSA=/,'').trim().replace(/;$/,'');JSON.parse(PSA);
 // music ships as plain mp3 files and the code and data sit inside the page, so sharing can review every file
 const HLEN=JSON.parse(fs.readFileSync('assets_music/hype.json','utf8')),HL=[0,1,2,3,4].map(i=>HLEN[i]);for(let i=0;i<5;i++)for(let s=0;s<3;s++)fs.copyFileSync(`assets_music/hype-${i}-${s}.mp3`,`dist/hype-${i}-${s}.mp3`);const LEN=[];for(let i=0;i<8;i++){const m=JSON.parse(fs.readFileSync(`assets_music/${i}.json`,'utf8'));LEN.push(m.len);fs.writeFileSync(`dist/music-${i}.mp3`,Buffer.from(m.mp3,'base64'))}

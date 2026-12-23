@@ -13,7 +13,10 @@ class T:
     def mode(s,m,t=20000):s.pg.wait_for_function(f"document.body.dataset.m==='{m}'",timeout=t,polling=100)
     def fx(s,n=6):
         for _ in range(n):s.J("window.__nr=1;__t.tick(.03);window.__nr=0")
-    def tap(s,q):s.pg.click(q,force=True);s.pg.wait_for_timeout(60)
+    def tap(s,q):
+        if q in ('#tsh','#tps') and s.pg.locator('#more-menu').is_hidden():s.pg.click('#more-nav')
+        if q.startswith('#bts ') and not s.J("document.querySelector('#booster-details').open"):s.pg.click('#booster-details summary')
+        s.pg.click(q,force=True);s.pg.wait_for_timeout(60)
     def skip(s):
         for _ in range(25):
             if not s.J("__t.RV.on"):return

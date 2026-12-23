@@ -18,6 +18,7 @@ def f(pg,w,h):
     check('map not covered by campaign panel',E("()=>{const a=document.querySelector('#map').getBoundingClientRect(),b=document.querySelector('#sheet').getBoundingClientRect();return a.bottom<=b.top+1||a.right<=b.left+1}"))
     shot('campaign')
     for tab in ['tcd','trw','tps','tsh','tbt']:
+        if tab in ('tps','tsh'):pg.click('#more-nav')
         pg.locator('#'+tab).click(timeout=20000)
     E("()=>{for(let i=0;i<10;i++)for(const id of ['tcd','trw','tps','tsh','tbt'])document.getElementById(id).click()}")
     check('rapid switch returns to campaign',E("document.body.dataset.t")== 'B')
