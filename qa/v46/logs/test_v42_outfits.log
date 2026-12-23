@@ -1,0 +1,5 @@
+PASS outfit selection leaves Buy accessible
+PASS preview returns to same outfit purchase
+PASS cancel is free; confirmation equips outfit
+PASS quick swap uses two taps
+PASS short campaign both optional controls fully visible

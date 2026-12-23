@@ -1,0 +1,26 @@
+PASS grimm 8420 triangles/body 2 draws
+PASS shade 7100 triangles/body 2 draws
+PASS havoc 8544 triangles/body 3 draws
+PASS volt 7444 triangles/body 2 draws
+PASS kage 7284 triangles/body 2 draws
+PASS bone 5952 triangles/body 2 draws
+PASS brunt 10988 triangles/body 2 draws
+PASS balm 9672 triangles/body 2 draws
+PASS brine 10072 triangles/body 2 draws
+PASS gaff 8376 triangles/body 2 draws
+PASS anthem 8056 triangles/body 2 draws
+PASS morrow 8860 triangles/body 2 draws
+PASS spark 7656 triangles/body 2 draws
+PASS leech 9404 triangles/body 2 draws
+PASS aegis 8360 triangles/body 2 draws
+PASS ember 9672 triangles/body 2 draws
+PASS burrow 7972 triangles/body 2 draws
+PASS colossus 14108 triangles/body 2 draws
+PASS moss 9680 triangles/body 2 draws
+PASS fang 14164 triangles/body 2 draws
+PASS imp 12160 triangles/body 2 draws
+PASS cub 12540 triangles/body 2 draws
+31 geometry/animation groups passed
+PASS 44 team/model combinations and 110 outfit combinations
+Full body triangles 412968 compact 155384 reduction 62.4%
+PASS legal-region equivalence, hero lock, full fighter roster, compact draw budget

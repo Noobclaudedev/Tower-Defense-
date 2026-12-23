@@ -1,0 +1,3 @@
+SPAWN {'engine': 12, 'rendered': 12, 'visible': 12}
+RENDER 106 calls 247646 tris
+PASS Rattler group of 3 visible on pooled deployment

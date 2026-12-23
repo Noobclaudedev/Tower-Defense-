@@ -574,3 +574,17 @@ body.inspecting #note{top:auto;bottom:calc(72px + env(safe-area-inset-bottom))}
  #home #tB{overflow-y:auto!important;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
  #home #campaign-options{flex:none;overflow:visible}
 }
+
+/* V46: compact battle hand, preserve full card touch surfaces and lane actions. */
+@media (orientation:portrait) {
+  body[data-m=play] #tray,body[data-m=pause] #tray {padding-top:6px;padding-bottom:8px}
+  #hand .cd {height:clamp(66px,11vh,98px)!important}
+  #hand .cd b {padding:8px 2px 8px!important;font-size:12px!important}
+  #hand .cd .lv {bottom:3px}
+  #deploy-buttons button {min-height:44px!important;min-width:44px}
+  #command {min-height:44px!important}
+}
+.castle-health>.health-meter {height:8px!important;background:#111a2a!important;box-shadow:0 0 0 1px #88a2b26b}
+.castle-health .health-meter>i {background:#62b9ff!important}
+.sd.e .castle-health .health-meter>i {background:#ff7581!important}
+#deploy-status {line-height:1.15;text-wrap:balance}

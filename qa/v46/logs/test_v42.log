@@ -1,0 +1,53 @@
+390 844
+PASS battle CTA visible
+PASS campaign extras start collapsed
+PASS booster opened by tap
+PASS booster expansion does not move CTA
+PASS upgrade and primary nav fit
+PASS upgrade exactly one level
+PASS inspection opened without reflow
+PASS inspection closes, restores exact grid geometry
+PASS collection is primary tab
+PASS collection scroll restored
+PASS more shows unlocked secondary tabs
+PASS shop retained
+PASS rewards directly accessible
+PASS rapid primary nav stable
+PASS chest 1 opening visible
+PASS chest 1 credited and reveal closed
+PASS chest 2 opening visible
+PASS chest 2 credited and reveal closed
+PASS chest 3 opening visible
+PASS chest 3 credited and reveal closed
+PASS chest 4 opening visible
+PASS chest 4 credited and reveal closed
+PASS chest 5 opening visible
+PASS chest 5 credited and reveal closed
+PASS chest 6 opening visible
+PASS chest 6 credited and reveal closed
+PASS chest 7 opening visible
+PASS chest 7 credited and reveal closed
+PASS chest 8 opening visible
+PASS chest 8 credited and reveal closed
+PASS chest 9 opening visible
+PASS chest 9 credited and reveal closed
+PASS chest 10 opening visible
+PASS chest 10 credited and reveal closed
+PASS no page errors
+320 568
+PASS battle CTA visible
+PASS campaign extras start collapsed
+PASS booster opened by tap
+PASS booster expansion does not move CTA
+PASS upgrade and primary nav fit
+PASS upgrade exactly one level
+PASS inspection opened without reflow
+PASS inspection closes, restores exact grid geometry
+PASS collection is primary tab
+PASS collection scroll restored
+PASS more shows unlocked secondary tabs
+PASS shop retained
+PASS rewards directly accessible
+PASS rapid primary nav stable
+PASS no page errors
+430 932

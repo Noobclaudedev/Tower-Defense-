@@ -1,0 +1,3 @@
+HIGH 71 calls 126650 tris LOW 68 calls 109002 tris
+FEEDBACK {'regions': 0, 'aim': False, 'nums': 2, 'tip': 'Surge: energy fills faster', 'low': True, 'stage': False}
+PASS default damage numbers, legal area, aim, rings, lower draw workload and combat feedback

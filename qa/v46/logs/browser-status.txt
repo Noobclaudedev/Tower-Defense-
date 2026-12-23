@@ -1,0 +1,11 @@
+test_tx.py exit=0
+test_app.py flow exit=124
+test_layout.py exit=124
+test_v42_layout.py exit=0
+test_v42_compact.py exit=0
+test_v42.py exit=124
+test_v42_outfits.py exit=0
+test_v45_phone.py exit=0
+app-retry exit=0
+test_v45_cosmetics.py exit=0
+test_menu_polish.py exit=0

@@ -1,0 +1,11 @@
+PASS 1 Surge is standard; explicit Classic remains for comparison
+PASS 2 classic both sides receive equal multiplier, including rush twist
+PASS 3 classic proportional final phase and overtime
+PASS 4 classic generation and no extra cost
+PASS 5 swift both sides receive equal multiplier, including rush twist
+PASS 6 swift proportional final phase and overtime
+PASS 7 swift generation and no extra cost
+PASS 8 surge both sides receive equal multiplier, including rush twist
+PASS 9 surge proportional final phase and overtime
+PASS 10 surge generation and no extra cost
+10 pace tests passed

@@ -1,0 +1,4 @@
+SPAWN {'engine': 12, 'rendered': 12, 'visible': 12}
+RENDER 106 calls 167330 tris
+PASS Rattler group of 3 visible on pooled deployment
+PASS V45 pause version and zero page errors

@@ -1,0 +1,11 @@
+PASS grimm 5172 triangles/body 2 draws
+PASS shade 4332 triangles/body 2 draws
+PASS havoc 5056 triangles/body 3 draws
+PASS volt 4556 triangles/body 2 draws
+PASS kage 4516 triangles/body 2 draws
+PASS bone 3664 triangles/body 2 draws
+PASS brunt 6444 triangles/body 2 draws
+PASS balm 5824 triangles/body 2 draws
+PASS brine 6008 triangles/body 2 draws
+PASS gaff 5008 triangles/body 2 draws
+19 geometry/animation groups passed

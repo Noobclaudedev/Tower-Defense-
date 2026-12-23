@@ -1,0 +1,41 @@
+PASS 390x844 campaign CTA and level header visible
+PASS 390x844 campaign option row reachable
+PASS 390x844 expander stable
+PASS 390x844 upgrade, ready shortcut and nav visible
+PASS 390x844 inspect visible and grid unchanged
+PASS 390x844 close restores grid
+PASS 390x844 collection bottom tab selected
+PASS 390x844 secondary actions available
+PASS 320x568 campaign CTA and level header visible
+PASS 320x568 campaign option row reachable
+PASS 320x568 expander stable
+PASS 320x568 upgrade, ready shortcut and nav visible
+PASS 320x568 inspect visible and grid unchanged
+PASS 320x568 close restores grid
+PASS 320x568 collection bottom tab selected
+PASS 320x568 secondary actions available
+PASS 430x932 campaign CTA and level header visible
+PASS 430x932 campaign option row reachable
+PASS 430x932 expander stable
+PASS 430x932 upgrade, ready shortcut and nav visible
+PASS 430x932 inspect visible and grid unchanged
+PASS 430x932 close restores grid
+PASS 430x932 collection bottom tab selected
+PASS 430x932 secondary actions available
+PASS 360x640 campaign CTA and level header visible
+PASS 360x640 campaign option row reachable
+PASS 360x640 expander stable
+PASS 360x640 upgrade, ready shortcut and nav visible
+PASS 360x640 inspect visible and grid unchanged
+PASS 360x640 close restores grid
+PASS 360x640 collection bottom tab selected
+PASS 360x640 secondary actions available
+PASS 844x390 campaign CTA and level header visible
+PASS 844x390 campaign option row reachable
+PASS 844x390 expander stable
+PASS 844x390 upgrade, ready shortcut and nav visible
+PASS 844x390 inspect visible and grid unchanged
+PASS 844x390 close restores grid
+PASS 844x390 collection bottom tab selected
+PASS 844x390 secondary actions available
+PASS 844x390 no page errors

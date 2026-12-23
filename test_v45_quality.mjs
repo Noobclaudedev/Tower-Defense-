@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {cadence,nextTier} from './frame-quality.js';
+const frames=(ms)=>Array.from({length:60},(_,i)=>ms[i%ms.length]/1000);
+const steady30=cadence(frames([33,34,33])),steady60=cadence(frames([16,17,17]));
+assert.equal(steady30.hz,30);assert.equal(steady30.late,0);assert.equal(steady30.unstable,false);
+assert.equal(steady60.hz,60);assert.equal(steady60.late,0);assert.equal(steady60.unstable,false);
+const bad=cadence(frames([16,17,33,50]));assert.equal(bad.hz,60);assert.equal(bad.unstable,true);
+const bad30=cadence(frames([33,34,67,50]));assert.equal(bad30.hz,30);assert.equal(bad30.unstable,true);
+let s={tier:2};for(let i=0;i<12;i++)s=nextTier(s,steady30);assert.equal(s.tier,3);assert.equal(s.probe,true);
+for(let i=0;i<4;i++)s=nextTier(s,bad30);assert.equal(s.tier,4);
+for(let i=0;i<20;i++)s=nextTier(s,steady60);assert.equal(s.tier,2);
+assert.equal(cadence([0,Infinity,-1,.5]),null);
+console.log('PASS stable 30/60, missed callbacks, bounded quality probe, recovery and invalid samples');

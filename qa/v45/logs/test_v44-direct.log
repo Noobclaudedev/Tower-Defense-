@@ -1,0 +1,7 @@
+PASS pace selector removed
+PASS tutorial battle uses Surge
+PASS boss battle uses Surge
+PASS weekly event uses Surge
+PASS custom fighter renderer active
+PASS live troops and spells rendered
+RENDER 90 calls 137922 tris
