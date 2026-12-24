@@ -33,13 +33,13 @@ export const KEYS=Object.keys(K).filter(k=>!K[k].tok);
 // what each card is a hard answer to
 export const BEATS={grimm:[],shade:['havoc','grimm'],havoc:['bone'],volt:['bone'],kage:['shade','volt','havoc'],bone:['grimm','kage','gaff','brunt'],meteor:['shade','volt','bone','balm','morrow','mortar'],frost:['bone','kage','brunt'],brunt:['mortar'],balm:[],bramble:['bone','morrow'],gaff:['shade','volt','balm','morrow'],mortar:['bone','morrow'],anthem:[],morrow:['grimm'],well:[],imp:[],spark:['bone','shade','balm'],leech:['well','morrow'],gust:['brunt','kage','colossus','bone'],aegis:['shade','havoc','leech'],ember:['bone','morrow','balm'],burrow:['mortar','well','shade','volt'],colossus:[],cub:[],brine:['bone','shade','kage'],moss:['bone','morrow','grimm'],fang:['bone','spark','kage']};
 export const MATCH=180,OVER=120;
-// Optional campaign playtest profiles. Both sides get the same energy multiplier.
+// Surge is the standard. Classic/Fast remain explicit QA-only comparison profiles.
 export const PACE=Object.freeze({
  classic:Object.freeze({energy:1,match:MATCH,over:OVER}),
  swift:Object.freeze({energy:1.25,match:153,over:102}),
- surge:Object.freeze({energy:1.5,match:126,over:84})
+ surge:Object.freeze({energy:1.8,match:120,over:80}),std:Object.freeze({energy:1.5,match:120,over:80})
 });
-const paceOf=G=>Object.hasOwn(PACE,G.pace)?PACE[G.pace]:PACE.classic;
+export const paceOf=G=>Object.hasOwn(PACE,G.pace)?PACE[G.pace]:PACE.classic;
 export const rateOf=q=>2.8*(1.4-.4*Math.min(1,q));
 export const DOME=52;
 export const mul=l=>{l=l||1;return l<=10?1+.08*(l-1):1.72+.035*(l-10)};
@@ -77,18 +77,19 @@ function read(G,s,o){const[i,x,y]=o,k=G.hand[s][i],d=K[k],me=s?-1:1,own=(y-R)*me
  return v}
 function planTaste(G,s,o){if(!s||!o)return 0;const[i,x,y]=o,k=G.hand[s][i],l=x<180?0:1,atk=(y-R)*-1<95&&!K[k].spell;let v=0;if(G.pl==='rush')v=atk&&l===G.side?90:0;if(G.pl==='wall')v=atk?-60:K[k].bl?110:20;if(G.pl==='push')v=K[k].tw||K[k].hp>700?110:0;if(G.pl==='split'&&atk)v=G.lastL===l?-70:80;return v+(rnd()-.5)*70}
 export function fresh(o={}){
- const G=twist(fresh0(o),o.tw),p=paceOf(o);
- if(p!==PACE.classic){G.pace=o.pace;G.t=p.match;G.rate=G.rate.map(r=>r/p.energy)}
+ const G=twist(fresh0(o),o.tw),mode=Object.hasOwn(PACE,o.pace)?o.pace:globalThis.__pace||'surge',p=PACE[mode];
+ if(p!==PACE.classic){G.pace=mode;G.t=p.match;G.rate=G.rate.map(r=>r/p.energy)}
  return G
 }
 function fresh0(o){const L=[o.lv||{},o.elv||{}],m=[mul(o.tl),mul(o.etl)],q=[o.deck||BASE,o.edeck||BASE].map(shuf);
- return{ln:[o.pln?[...o.pln]:[0,0],[0,0]],TL:[o.tl||1,o.etl||1],A1:o.A1,stage:o.stage||0,E:[o.evo||[],o.eevo||[]],au:{},pl:o.pl||PLANS[rnd()*PLANS.length|0],side:rnd()*2|0,lag:rnd()*2.2,bst:{hot:o.hot||0},free:o.free||'',kd:{},tk:{},dk:{},leak:0,id:10,t:MATCH,ot:0,en:[o.full?10:5,5],rate:[2.8,rateOf(o.q??.5)],q:o.q??.5,bot:[!!o.auto,true],think:[2,2],want:[6,6],L,hand:q.map(a=>a.slice(0,4)),dq:q.map(a=>a.slice(4)),over:'',why:'',ev:[],fi:[],dealt:[0,0],u:[],p:[],z:[],
+ return{ln:[o.pln?[...o.pln]:[0,0],[0,0]],TL:[o.tl||1,o.etl||1],A1:o.A1,stage:o.stage||0,E:[o.evo||[],o.eevo||[]],au:{},pl:o.pl||PLANS[rnd()*PLANS.length|0],side:rnd()*2|0,lag:rnd()*2.2,bst:{hot:o.hot||0},free:o.free||'',kd:{},tk:{},dk:{},leak:0,id:10,t:MATCH,ot:0,en:[o.full?10:5,5],rate:[2.8,2.8],q:o.q??.5,bot:[!!o.auto,true],think:[2,2],want:[6,6],L,hand:q.map(a=>a.slice(0,4)),dq:q.map(a=>a.slice(4)),over:'',why:'',ev:[],fi:[],dealt:[0,0],u:[],p:[],z:[],
  w:[tower(1,0,90,425,0,m[0]),tower(2,0,270,425,0,m[0]),tower(3,0,180,480,1,m[0]),tower(4,1,90,95,0,m[1]),tower(5,1,270,95,0,m[1]),tower(6,1,180,40,1,m[1]*(o.boss?1.3:1))].map(w=>(o.ward&&!w.s&&(w.wd=w.wx=Math.round(w.mx*.5)),w))}}
 // level twists live in the rules, so the game and the tests play the same match: rush = double energy for both, heavy = thick walls
 export function twist(G,tw){if(tw==='rush')G.rate=G.rate.map(q=>q/2);if(tw==='heavy')for(const w of G.w){w.hp=w.mx=Math.round(w.mx*1.4)}G.tw=tw||'';return G}
 export function freeCast(G,x,y){const k=G.free;if(!k||G.over||G.tb||!onBoard(x,y))return false;G.free='';G.z.push({k,s:0,x,y,t:.7,m:mul(Math.max(1,G.TL[0])),id:G.id++});G.kd[G.id-1]=k;G.ev.push({e:'cast',k,s:0,x,y});return true}
 const all=G=>[...G.u,...G.w].filter(o=>o.hp>0);
-export const eff=(G,s,k)=>mul(G.L[s][k])*(G.E?.[s]?.includes(k)?1.1:1);
+// early rivals play as often as you do, with weaker fighters: 80% on level 1, full strength by level 20
+export const eff=(G,s,k)=>(s&&G.stage?Math.min(1,.8+.2*(G.stage-1)/19):1)*mul(G.L[s][k])*(G.E?.[s]?.includes(k)?1.1:1);
 function add(G,k,s,x,y,dl=0){const d=K[k],m=eff(G,s,k);G.kd[G.id]=k;G.u.push({id:G.id++,k,s,x:clamp(x,14,W-14),y:clamp(y,24,H-12),hp:d.hp*m,mx:d.hp*m,m,rad:d.rad,cd:.05,in:.38+dl+(d.dig?1.1:0),dig:d.dig?1:0,n:0,slow:0,fz:0,st:0,run:0,tk:k==='gaff'?.4:1.2,wd:k==='aegis'?ab(G,s,'aegis'):0,bl:d.bl,tok:d.tok,sh:0,used:0,born:G.t2||0,dash:0,ang:s?0:Math.PI,mv:0,at:0})}
 const onBoard=(x,y)=>Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=360&&y>=0&&y<=520;
 export const heroUp=(G,s,k)=>!!K[k]?.hero&&G.u.some(u=>u.s===s&&u.k===k&&u.hp>0);
@@ -98,7 +99,7 @@ export function play(G,s,i,x,y){if(!G||(s!==0&&s!==1)||!Number.isInteger(i)||i<0
  const k=G.hand[s][i],d=K[k];if(!d||G.tb||G.over||G.en[s]<d.c||!canDrop(G,s,k,x,y))return false;
  if(d.bl){const w=G.w.find(w=>w.hp>0&&Math.hypot(w.x-x,w.y-y)<w.rad+14);if(w){y=w.y-(s?-1:1)*(w.rad+20);if(!canDrop(G,s,k,x,y))return false}}
  if(!G.sim){(G.seen??=[new Set,new Set])[s].add(k);if(!d.spell)(G.ln??=[[0,0],[0,0]])[s][x<180?0:1]++}
- if(s)G.lastL=x<180?0:1;G.en[s]-=d.c;G.hand[s][i]=G.dq[s].shift();G.dq[s].push(k);
+ if(s)G.lastL=x<180?0:1;G.en[s]-=d.c;if(!G.sim)(G.np??=[0,0])[s]++;G.hand[s][i]=G.dq[s].shift();G.dq[s].push(k);
  if(d.spell){G.z.push({k,s,x,y,t:k==='meteor'?.7:k==='bramble'?.3:.2,m:eff(G,s,k),id:G.id++});G.kd[G.id-1]=k;G.ev.push({e:'cast',k,s,x,y})}
  else{const n=d.num||1;for(let j=0;j<n;j++)add(G,k,s,x+(n>1?[-12,12,0][j]:0),y+(n>1?[-8,-8,11][j]:0),j*.08);G.ev.push({e:'spawn',k,s,x,y})}return true}
 function wake(G,c){c.on=1;c.cd=2.5;G.ev.push({e:'wake',s:c.s,x:c.x,y:c.y})}
@@ -172,7 +173,8 @@ const alive=G=>G.w.filter(w=>w.hp>0).length;
 export function fairView(G,s){const g=copy(G),o=1-s,seen=[...(G.seen?.[o]||[])].filter(k=>K[k]&&!K[k].tok),pool=[...seen,...BASE.filter(k=>!seen.includes(k))].slice(0,8);g.hand[o]=pool.slice(0,4);g.dq[o]=pool.slice(4,8);return g}
 const stat=G=>G.pst??={n:0,fall:0,ms:[]};
 // every option is tried from the same frozen snapshot with the same random numbers, so options are compared fairly
-function ponder(G,s,n){const P=G.plan;if(G.t2-P.t0>4||alive(G)!==P.tw){G.plan=null;stat(G).fall++;return bot(G,s)}
+// a slow phone must not hold the rival back: after 1.8 seconds it plays the best idea found so far
+function ponder(G,s,n){const P=G.plan;if(G.t2-P.t0>1.8&&P.i>3&&alive(G)===P.tw){G.plan=null;stat(G).n++;if(P.b){const[i,x,y]=P.b;G.hand[s][i]===P.h[i]&&play(G,s,i,x,y)||bot(G,s)}return}if(G.t2-P.t0>4||alive(G)!==P.tw){G.plan=null;stat(G).fall++;return bot(G,s)}
  const t0=NOW(),lim=BUD?budget():Infinity,r0=rnd;
  try{while(n-->0&&(!BUD||NOW()-t0<lim)){if(!P.g){if(P.i>=P.L.length){G.plan=null;stat(G).n++;if(P.b){const[i,x,y]=P.b;if(!(G.hand[s][i]===P.h[i]&&play(G,s,i,x,y))){stat(G).fall++;bot(G,s)}}return}
   const o=P.L[P.i];P.g=copy(P.snap);P.r=mulberry(P.seed);P.n=0;rnd=P.r;const okp=!o||play(P.g,s,...o);rnd=r0;if(!okp){P.g=null;P.i++;continue}P.g.think=[99,99];{P.g.bot=[s===1,s===0];P.g.think[1-s]=.6;P.g.q=Math.max(P.g.q,.8)}}
@@ -191,7 +193,7 @@ function skill(G,o,dt,A){const k=o.k,up=(t,c)=>{if(o.tk<=0){o.tk=t;c()}};
  else if(k==='morrow')up(ab(G,o.s,'morrow'),()=>{for(const q of[-1,1]){add(G,'imp',o.s,o.x+q*15,o.y+(o.s?9:-9),.35);const u=G.u[G.u.length-1],m=o.m;u.m=m;u.hp=u.mx=K.imp.hp*m}G.ev.push({e:'raise',x:o.x,y:o.y,s:o.s});au(G,o.s,'morrow',2)});
  else if(k==='gaff'&&o.tk<=0){let q=null,m=128;for(const e of A)if(!e.tw&&!e.bl&&!e.decoy&&!e.leap&&e.s!==o.s&&e.hp>0&&e.in<=0&&e.k!=='grimm'){const z=dist(e,o);if(z>34&&z<m){m=z;q=e}}if(q){o.tk=6;const a=Math.atan2(q.x-o.x,q.y-o.y);let x=o.x+Math.sin(a)*(o.rad+q.rad+3),y=o.y+Math.cos(a)*(o.rad+q.rad+3);if(Math.abs(y-R)<26)x=clamp(x,LX[x<180?0:1]-15,LX[x<180?0:1]+15);q.pull={x0:q.x,y0:q.y,x1:x,y1:y,t:0,by:o.id,st:ab(G,o.s,'gaff')-.15};q.zap=null;o.ang=a;o.at=.35;o.cd=.4;au(G,o.s,'gaff');G.ev.push({e:'hook',id:o.id,to:q.id,x:o.x,y:o.y,x2:q.x,y2:q.y,s:o.s})}}}
 export function step(G,dt){if(G.over)return;if(!G.sim&&G.t<95*paceOf(G).match/MATCH&&!G.turn){G.turn=1;if(rnd()<.45){G.pl=PLANS[rnd()*PLANS.length|0];G.side=rnd()*2|0}}if(G.tb)G.t=0;else G.t-=dt;G.t2=(G.t2||0)+dt;const x=boost(G);if(!G.sim&&G.bot[1]&&(!G.bot[0]||G.adapt))adapt(G,dt);
- if(!G.tb)for(const s of[0,1]){if(!s&&G.en[0]>=10)G.leak+=dt;G.en[s]=Math.min(10,G.en[s]+dt/G.rate[s]*x*(!s&&G.bst.hot>G.t2?1.6:1)*(s?G.ex||1:1));if(s&&G.t2<G.lag)continue;if(G.plan&&G.plan.s===s){ponder(G,s,G.fast||1);continue}if(G.bot[s]&&(G.think[s]-=dt)<0){G.think[s]=((s?Math.max(.25,2.1-1.85*G.q):.5)+rnd()*(s?Math.max(.4,1.6-1.2*G.q):.6))*(s?G.tx||1:1);const A=(s?G.A1:G.A0)??(s?clamp((G.q-.12)/.95,0,.8):0);if(rnd()<A&&!G.sim&&!G.plan)G.plan={s,L:options(G,s),h:[...G.hand[s]],i:0,b:null,bs:-1e9,wait:150,noise:420*(1-A),snap:fairView(G,s),seed:rnd()*4294967296>>>0,t0:G.t2||0,tw:alive(G)};else bot(G,s)}}
+ if(!G.tb)for(const s of[0,1]){if(!s&&G.en[0]>=10)G.leak+=dt;G.en[s]=Math.min(10,G.en[s]+dt/G.rate[s]*x*(!s&&G.bst.hot>G.t2?1.6:1)*(s?G.ex||1:1));if(s&&G.t2<G.lag)continue;if(G.plan&&G.plan.s===s){ponder(G,s,G.fast||1);continue}if(G.bot[s]&&(G.think[s]-=dt)<0){G.think[s]=((s?Math.max(.25,2.1-1.85*G.q):.5)+rnd()*(s?Math.max(.4,1.6-1.2*G.q):.6))*(s?G.tx||1:1)/(s?paceOf(G).energy:1);const A=(s?G.A1:G.A0)??(s?clamp((G.q-.12)/.95,0,.8):0);if(rnd()<A&&!G.sim&&!G.plan)G.plan={s,L:shuf(options(G,s)),h:[...G.hand[s]],i:0,b:null,bs:-1e9,wait:150,noise:420*(1-A),snap:fairView(G,s),seed:rnd()*4294967296>>>0,t0:G.t2||0,tw:alive(G)};else bot(G,s)}}
  const A=all(G);sep(A,dt);for(const u of A)if(u.acd>0)u.acd-=dt;for(const s of[0,1])if(G.bot[s]&&!G.sim)heroBrain(G,s);
  for(const o of A){if(o.hp<=0)continue;if(o.fz>0){o.fz-=dt;continue}if(o.st>0){o.st-=dt;continue}o.cd-=dt;
   if(o.tw){

@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node test_guards.mjs && node test_saves.mjs && node test_fairness.mjs && node test_fuzz.mjs",
+    "test": "node test_guards.mjs && node test_saves.mjs && node test_fairness.mjs && node test_fuzz.mjs && node test_v48.mjs",
     "test:browser": "python3 test_app.py flow && python3 test_inbox.py && python3 test_tx.py && python3 test_v38.py && python3 test_v39.py && python3 test_layout.py",
     "qa": "node qa_campaign.mjs --levels 1-60 --n 6",
     "qa:old": "node qa_sweep_old.mjs 10 1-60",

@@ -27,7 +27,7 @@ export const deckFor=i=>{const r=rng(i*7919+11);for(let j=0;j<4;j++)r();const ow
 export const RIVAL=[1,1,2,2,3, 4,4,5,5,6, 5,6,6,7,7, 7,7,8,7,8, 8,8,8,8,9, 8,9,9,9,9, 9,9,10,9,10, 9,10,10,10,10, 10,10,10,10,10, 10,10,10,10,10, 10,10,10,10,10, 10,10,10,10,10];
 // the rival never falls far behind a strong player: from world 4 on it plays at about your level, bosses and hard levels a little above
 // Rival card level follows a fixed curve by map level (never chases your cards). Safety net: never more than GAP above your deck.
-export const curve=i=>i<=20?RIVAL[i-1]:8+2.2*Math.log(i/20);
+export const curve=i=>i<=20?RIVAL[i-1]:8+2.2*Math.log(i/20)+(i===50?0:2*Math.min(1,(i-20)/21));
 export const GAP={n:1,h:1.5,b:2};
 // Levels 4-15 match your cards (+ a little); 16-20 blend into the fixed curve; 21+ follow the curve with the safety net.
 export const rivalLv=(V,a)=>{if(V.i<2)return V.e;if(V.i<4)return Math.round(easier(Math.max(V.e,a))*10)/10;const od=Math.max(V.e,a+(V.boss?.7:V.hard?.4:.1)),nw=Math.min(TOP,V.e,a+(V.boss?GAP.b:V.hard?GAP.h:GAP.n)),r=V.i<=15?od:V.i<=20?od+(nw-od)*(V.i-15)/5:nw;return Math.round(easier(Math.max(1,Math.min(TOP,r)-Math.min(2,.3*(V.f||0))))*10)/10};
